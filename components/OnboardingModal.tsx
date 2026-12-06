@@ -50,7 +50,7 @@ export function OnboardingModal() {
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4">
       <div className="w-full max-w-lg rounded-2xl border border-slate-800 bg-[#080D1A] p-6">
         <div className="mb-4">
-          <p className="text-xs text-slate-500 uppercase tracking-widest font-[family-name:var(--font-syne)]">
+          <p className="text-xs text-ink-secondary uppercase tracking-widest font-[family-name:var(--font-syne)]">
             Bienvenue sur TMS
           </p>
           <h2 className="text-lg font-bold text-white font-[family-name:var(--font-syne)] mt-1">
@@ -64,13 +64,13 @@ export function OnboardingModal() {
               <span className="text-xl flex-shrink-0">{p.icon}</span>
               <div>
                 <p className="text-sm font-bold text-white font-[family-name:var(--font-syne)]">{p.label}</p>
-                <p className="text-xs text-slate-500 mt-0.5">{p.description}</p>
+                <p className="text-xs text-ink-secondary mt-0.5">{p.description}</p>
               </div>
             </div>
           ))}
         </div>
 
-        <p className="text-[11px] text-slate-600 mt-4">
+        <p className="text-[11px] text-ink-secondary mt-4">
           💡 Une carte "Mes congés" est aussi disponible sur votre tableau de bord pour demander un congé à tout moment.
         </p>
 

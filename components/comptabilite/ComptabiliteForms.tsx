@@ -204,7 +204,7 @@ export function FormManualJournalEntry({ accounts, onSuccess }: ComptaFormsProps
               type="button"
               onClick={() => setLines(lines.filter((_, idx) => idx !== i))}
               disabled={lines.length <= 2}
-              className="col-span-1 text-slate-500 hover:text-red-400 disabled:opacity-30 text-xs"
+              className="col-span-1 text-ink-secondary hover:text-red-400 disabled:opacity-30 text-xs"
             >
               ✕
             </button>
@@ -368,7 +368,7 @@ export function FormEditPayslipLines({ payslip, accounts, onSuccess }: ComptaFor
             <button
               type="button"
               onClick={() => setLines(lines.filter((_, idx) => idx !== i))}
-              className="col-span-1 text-slate-500 hover:text-red-400 text-xs"
+              className="col-span-1 text-ink-secondary hover:text-red-400 text-xs"
             >
               ✕
             </button>

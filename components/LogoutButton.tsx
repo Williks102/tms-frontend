@@ -33,14 +33,14 @@ export default function LogoutButton() {
           <p className="text-[11px] text-slate-400 font-semibold font-[family-name:var(--font-syne)] truncate">
             {user?.name ?? 'Manager'}
           </p>
-          <p className="text-[9px] text-slate-600 font-[family-name:var(--font-mono)] truncate">
+          <p className="text-[9px] text-ink-secondary font-[family-name:var(--font-mono)] truncate">
             {user?.role ? ROLE_LABELS[user.role] : ''}
           </p>
         </div>
         <button
           onClick={() => logout()}
           title="Se déconnecter"
-          className="ml-2 p-1.5 rounded-lg text-slate-600 hover:text-red-400 hover:bg-red-500/10 transition-all flex-shrink-0"
+          className="ml-2 p-1.5 rounded-lg text-ink-secondary hover:text-red-400 hover:bg-red-500/10 transition-all flex-shrink-0"
         >
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />

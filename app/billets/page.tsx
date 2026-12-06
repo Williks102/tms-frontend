@@ -87,7 +87,7 @@ export default function BilletsPage() {
     <div className="min-h-screen bg-[#060A14] p-4 sm:p-6">
       <div className="max-w-2xl mx-auto">
         <div className="text-center mb-8 pt-4">
-          <p className="text-xs text-slate-500 uppercase tracking-widest font-[family-name:var(--font-syne)]">{APP_FULL_NAME}</p>
+          <p className="text-xs text-ink-secondary uppercase tracking-widest font-[family-name:var(--font-syne)]">{APP_FULL_NAME}</p>
           <h1 className="text-2xl font-bold text-white font-[family-name:var(--font-syne)] mt-1">
             Achetez votre billet en ligne
           </h1>
@@ -95,7 +95,7 @@ export default function BilletsPage() {
 
         {/* Étape 1 — Ligne */}
         <section className="mb-6">
-          <p className="text-[11px] text-slate-500 uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">
+          <p className="text-[11px] text-ink-secondary uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">
             1. Choisissez votre ligne
           </p>
           {routesLoading ? (
@@ -115,10 +115,10 @@ export default function BilletsPage() {
                 >
                   <div className="flex items-center gap-1.5 mb-1">
                     <span className="text-sm font-bold text-white font-[family-name:var(--font-syne)]">{r.origin_city}</span>
-                    <span className="text-slate-600 text-xs">→</span>
+                    <span className="text-ink-secondary text-xs">→</span>
                     <span className="text-sm font-bold text-white font-[family-name:var(--font-syne)]">{r.destination_city}</span>
                   </div>
-                  <div className="flex items-center gap-3 text-[11px] text-slate-500">
+                  <div className="flex items-center gap-3 text-[11px] text-ink-secondary">
                     <span>{durationLabel(r.estimated_duration_min)}</span>
                     <span>·</span>
                     <span className="text-emerald-400 font-[family-name:var(--font-mono)]">{formatFCFA(r.base_fare)}</span>
@@ -132,7 +132,7 @@ export default function BilletsPage() {
         {/* Étape 2 — Date + départ */}
         {selectedRoute && (
           <section className="mb-6">
-            <p className="text-[11px] text-slate-500 uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">
+            <p className="text-[11px] text-ink-secondary uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">
               2. Choisissez votre départ
             </p>
             <input
@@ -145,7 +145,7 @@ export default function BilletsPage() {
             {departuresLoading ? (
               <div className="space-y-2">{Array.from({ length: 3 }).map((_, i) => <div key={i} className="h-14 rounded-xl bg-slate-800/40 animate-pulse" />)}</div>
             ) : departures.length === 0 ? (
-              <p className="text-slate-600 text-sm text-center py-6">Aucun départ disponible à cette date pour cette ligne</p>
+              <p className="text-ink-secondary text-sm text-center py-6">Aucun départ disponible à cette date pour cette ligne</p>
             ) : (
               <div className="space-y-2">
                 {departures.map(d => (
@@ -158,7 +158,7 @@ export default function BilletsPage() {
                         : 'bg-[#080D1A] border-slate-800/60 hover:border-slate-700'}`}
                   >
                     <span className="text-base font-bold text-white font-[family-name:var(--font-mono)]">{formatTime(d.departure_datetime)}</span>
-                    <span className="text-xs text-slate-500">{d.seats_available} place{d.seats_available > 1 ? 's' : ''} restante{d.seats_available > 1 ? 's' : ''}</span>
+                    <span className="text-xs text-ink-secondary">{d.seats_available} place{d.seats_available > 1 ? 's' : ''} restante{d.seats_available > 1 ? 's' : ''}</span>
                     {d.boarding_gate && <span className="text-[11px] text-blue-400 font-[family-name:var(--font-mono)]">{d.boarding_gate}</span>}
                   </button>
                 ))}
@@ -170,7 +170,7 @@ export default function BilletsPage() {
         {/* Étape 3 — Destination (lignes dynamiques uniquement) */}
         {selectedDepartureId && selectedRoute?.is_dynamic && selectedRoute.stops.length > 0 && (
           <section className="mb-6">
-            <p className="text-[11px] text-slate-500 uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">
+            <p className="text-[11px] text-ink-secondary uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">
               3. Votre destination
             </p>
             <select className="input" value={destinationStopId} onChange={(e) => setDestinationStopId(e.target.value)}>
@@ -185,7 +185,7 @@ export default function BilletsPage() {
         {/* Étape 4 — Informations passager */}
         {selectedDepartureId && (
           <section className="bg-[#080D1A] border border-slate-800/60 rounded-xl p-4 space-y-3">
-            <p className="text-[11px] text-slate-500 uppercase tracking-widest mb-1 font-[family-name:var(--font-syne)]">
+            <p className="text-[11px] text-ink-secondary uppercase tracking-widest mb-1 font-[family-name:var(--font-syne)]">
               4. Vos informations
             </p>
             {error && <p className="text-xs text-red-400">{error}</p>}
@@ -218,7 +218,7 @@ export default function BilletsPage() {
             </Field>
 
             <div className="flex items-center justify-between pt-2 border-t border-slate-800/60">
-              <span className="text-xs text-slate-500">Total à payer</span>
+              <span className="text-xs text-ink-secondary">Total à payer</span>
               <span className="text-xl font-bold text-emerald-400 font-[family-name:var(--font-syne)]">{formatFCFA(price)}</span>
             </div>
 

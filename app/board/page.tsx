@@ -19,7 +19,7 @@ const STATUS_CFG: Record<string, { label: string; dot: string; text: string; bg:
   scheduled: { label: 'Programmé',    dot: 'bg-sky-400',     text: 'text-sky-400',     bg: 'bg-sky-500/10',     border: 'border-sky-500/20'    },
   boarding:  { label: 'Embarquement', dot: 'bg-amber-400',   text: 'text-amber-400',   bg: 'bg-amber-500/10',   border: 'border-amber-500/20'  },
   departed:  { label: 'En route',     dot: 'bg-emerald-400', text: 'text-emerald-400', bg: 'bg-emerald-500/10', border: 'border-emerald-500/20'},
-  arrived:   { label: 'Arrivé',       dot: 'bg-slate-500',   text: 'text-slate-500',   bg: 'bg-slate-500/10',   border: 'border-slate-700'     },
+  arrived:   { label: 'Arrivé',       dot: 'bg-slate-500',   text: 'text-ink-secondary',   bg: 'bg-slate-500/10',   border: 'border-slate-700'     },
 };
 
 function StatusBadge({ status }: { status: string }) {
@@ -43,7 +43,7 @@ function BoardPanel({ title, rows, mode }: { title: string; rows: BoardDeparture
       </div>
 
       <div className="divide-y divide-slate-800/60">
-        <div className="grid grid-cols-[100px_1fr_100px_180px] gap-4 px-6 py-3 text-xs uppercase tracking-wider text-slate-600 font-[family-name:var(--font-syne)]">
+        <div className="grid grid-cols-[100px_1fr_100px_180px] gap-4 px-6 py-3 text-xs uppercase tracking-wider text-ink-secondary font-[family-name:var(--font-syne)]">
           <span>Heure</span>
           <span>Ligne</span>
           <span>Quai</span>
@@ -51,7 +51,7 @@ function BoardPanel({ title, rows, mode }: { title: string; rows: BoardDeparture
         </div>
 
         {rows.length === 0 && (
-          <div className="px-6 py-10 text-center text-slate-600 text-lg">
+          <div className="px-6 py-10 text-center text-ink-secondary text-lg">
             Aucun {mode === 'departures' ? 'départ' : 'arrivée'} prévu(e)
           </div>
         )}
@@ -65,7 +65,7 @@ function BoardPanel({ title, rows, mode }: { title: string; rows: BoardDeparture
               <div className="text-xl font-bold text-white font-[family-name:var(--font-syne)]">
                 {mode === 'departures' ? d.route.destination_city : d.route.origin_city}
               </div>
-              <div className="text-sm text-slate-500 font-[family-name:var(--font-mono)]">
+              <div className="text-sm text-ink-secondary font-[family-name:var(--font-mono)]">
                 {d.route.code}
                 {d.delay_minutes !== null && d.delay_minutes > 0 && (
                   <span className="ml-2 text-amber-400">+{d.delay_minutes}min</span>
@@ -97,7 +97,7 @@ function BoardContent() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <div className="text-sm text-slate-500 uppercase tracking-widest font-[family-name:var(--font-syne)]">{APP_FULL_NAME}</div>
+          <div className="text-sm text-ink-secondary uppercase tracking-widest font-[family-name:var(--font-syne)]">{APP_FULL_NAME}</div>
           <h1 className="text-4xl font-bold text-white font-[family-name:var(--font-syne)] mt-1">
             {data?.station?.name ?? 'Toutes les gares'}
           </h1>
@@ -106,7 +106,7 @@ function BoardContent() {
             <Link
               href="/board"
               className={`px-3 py-1.5 rounded-full text-sm font-semibold border transition-all
-                ${!stationId ? 'bg-blue-500/10 border-blue-500/30 text-blue-400' : 'border-slate-800 text-slate-500 hover:text-slate-300'}`}
+                ${!stationId ? 'bg-blue-500/10 border-blue-500/30 text-blue-400' : 'border-slate-800 text-ink-secondary hover:text-slate-300'}`}
             >
               Toutes
             </Link>
@@ -115,7 +115,7 @@ function BoardContent() {
                 key={s.id}
                 href={`/board?station_id=${s.id}`}
                 className={`px-3 py-1.5 rounded-full text-sm font-semibold border transition-all
-                  ${stationId === s.id ? 'bg-blue-500/10 border-blue-500/30 text-blue-400' : 'border-slate-800 text-slate-500 hover:text-slate-300'}`}
+                  ${stationId === s.id ? 'bg-blue-500/10 border-blue-500/30 text-blue-400' : 'border-slate-800 text-ink-secondary hover:text-slate-300'}`}
               >
                 {s.name}
               </Link>
@@ -128,7 +128,7 @@ function BoardContent() {
 
       {/* Panneaux */}
       {isLoading ? (
-        <div className="flex-1 flex items-center justify-center text-slate-600 text-xl">Chargement…</div>
+        <div className="flex-1 flex items-center justify-center text-ink-secondary text-xl">Chargement…</div>
       ) : (
         <div className="flex flex-col lg:flex-row gap-8 flex-1 min-h-0">
           <BoardPanel title="Départs" rows={data?.departures ?? []} mode="departures" />

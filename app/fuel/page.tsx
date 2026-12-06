@@ -76,7 +76,7 @@ function FuelRatioBar({ requested, theoretical }: { requested: number; theoretic
   return (
     <div>
       <div className="flex items-center justify-between text-[10px] mb-1">
-        <span className="text-slate-600">Théorique</span>
+        <span className="text-ink-secondary">Théorique</span>
         <span className={`font-bold font-[family-name:var(--font-mono)] ${isAnomaly ? 'text-amber-400' : 'text-slate-400'}`}>
           {requested}L / {theoretical}L
           {isAnomaly && <span className="ml-1 text-amber-500">+{Math.round((ratio - 1) * 100)}%</span>}
@@ -126,7 +126,7 @@ function VoucherCard({ voucher, selected, onClick }: {
             <p className="text-xs font-bold text-white font-[family-name:var(--font-syne)] truncate max-w-[140px]">
               {voucher.departure?.route.name ?? `Départ #${voucher.departure_id}`}
             </p>
-            <p className="text-[10px] text-slate-600 font-[family-name:var(--font-mono)] mt-0.5">
+            <p className="text-[10px] text-ink-secondary font-[family-name:var(--font-mono)] mt-0.5">
               {formatDateTime(voucher.requested_at)}
             </p>
           </div>
@@ -142,7 +142,7 @@ function VoucherCard({ voucher, selected, onClick }: {
       </div>
 
       <div className="flex items-center justify-between text-[11px]">
-        <span className="text-slate-500">
+        <span className="text-ink-secondary">
           {voucher.vehicle?.plate_number} · {voucher.driver?.first_name} {voucher.driver?.last_name}
         </span>
         {voucher.total_cost && (
@@ -170,7 +170,7 @@ function VoucherDetail({ voucher }: { voucher: FuelVoucher }) {
             <p className="text-base font-bold text-white font-[family-name:var(--font-syne)]">
               {voucher.departure?.route.name ?? `Départ #${voucher.departure_id}`}
             </p>
-            <p className="text-xs text-slate-500 font-[family-name:var(--font-mono)] mt-0.5">
+            <p className="text-xs text-ink-secondary font-[family-name:var(--font-mono)] mt-0.5">
               {voucher.departure?.route.code} · {voucher.departure?.route.distance_km} km
             </p>
           </div>
@@ -214,7 +214,7 @@ function VoucherDetail({ voucher }: { voucher: FuelVoucher }) {
             { label: 'Approuvé le', value: voucher.approved_at ? formatDateTime(voucher.approved_at) : '—' },
           ].map(item => (
             <div key={item.label}>
-              <p className="text-slate-600 text-[10px] uppercase tracking-wider mb-0.5">{item.label}</p>
+              <p className="text-ink-secondary text-[10px] uppercase tracking-wider mb-0.5">{item.label}</p>
               <p className="text-slate-300 font-[family-name:var(--font-mono)]">{item.value}</p>
             </div>
           ))}
@@ -223,7 +223,7 @@ function VoucherDetail({ voucher }: { voucher: FuelVoucher }) {
 
       {/* Carburant détaillé */}
       <div className="bg-[#080D1A] border border-slate-800/60 rounded-xl p-4">
-        <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">
+        <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">
           Carburant
         </p>
         <div className="space-y-3">
@@ -235,7 +235,7 @@ function VoucherDetail({ voucher }: { voucher: FuelVoucher }) {
             { label: 'Coût total',          value: voucher.total_cost ? formatFCFA(voucher.total_cost) : '—', color: 'text-orange-400' },
           ].map(item => (
             <div key={item.label} className="flex items-center justify-between">
-              <span className="text-xs text-slate-500">{item.label}</span>
+              <span className="text-xs text-ink-secondary">{item.label}</span>
               <span className={`text-sm font-bold font-[family-name:var(--font-mono)] ${item.color}`}>
                 {item.value}
               </span>
@@ -285,7 +285,7 @@ function MaintenanceCard({ plan }: { plan: MaintenancePlan }) {
             <p className="text-sm font-bold text-white font-[family-name:var(--font-syne)]">
               {type.label}
             </p>
-            <p className="text-[11px] text-slate-500 font-[family-name:var(--font-mono)] mt-0.5">
+            <p className="text-[11px] text-ink-secondary font-[family-name:var(--font-mono)] mt-0.5">
               {plan.vehicle?.plate_number} · {plan.vehicle?.model}
             </p>
           </div>
@@ -298,7 +298,7 @@ function MaintenanceCard({ plan }: { plan: MaintenancePlan }) {
       <div className="grid grid-cols-2 gap-3 text-xs mb-3">
         {plan.trigger_km && (
           <div>
-            <p className="text-slate-600 text-[10px] mb-0.5">Seuil déclencheur</p>
+            <p className="text-ink-secondary text-[10px] mb-0.5">Seuil déclencheur</p>
             <p className="text-slate-300 font-[family-name:var(--font-mono)]">
               {new Intl.NumberFormat('fr-FR').format(plan.trigger_km)} km
             </p>
@@ -306,7 +306,7 @@ function MaintenanceCard({ plan }: { plan: MaintenancePlan }) {
         )}
         {plan.vehicle && (
           <div>
-            <p className="text-slate-600 text-[10px] mb-0.5">Kilométrage actuel</p>
+            <p className="text-ink-secondary text-[10px] mb-0.5">Kilométrage actuel</p>
             <p className="text-slate-300 font-[family-name:var(--font-mono)]">
               {new Intl.NumberFormat('fr-FR').format(plan.vehicle.current_mileage_km)} km
             </p>
@@ -314,7 +314,7 @@ function MaintenanceCard({ plan }: { plan: MaintenancePlan }) {
         )}
         {plan.interval_km && (
           <div>
-            <p className="text-slate-600 text-[10px] mb-0.5">Intervalle</p>
+            <p className="text-ink-secondary text-[10px] mb-0.5">Intervalle</p>
             <p className="text-slate-300 font-[family-name:var(--font-mono)]">
               tous les {new Intl.NumberFormat('fr-FR').format(plan.interval_km)} km
             </p>
@@ -322,7 +322,7 @@ function MaintenanceCard({ plan }: { plan: MaintenancePlan }) {
         )}
         {plan.estimated_cost && (
           <div>
-            <p className="text-slate-600 text-[10px] mb-0.5">Coût estimé</p>
+            <p className="text-ink-secondary text-[10px] mb-0.5">Coût estimé</p>
             <p className="text-orange-400 font-bold font-[family-name:var(--font-mono)]">
               {formatFCFA(plan.estimated_cost)}
             </p>
@@ -334,7 +334,7 @@ function MaintenanceCard({ plan }: { plan: MaintenancePlan }) {
       {kmRemaining !== null && plan.trigger_km && (
         <div>
           <div className="flex items-center justify-between text-[10px] mb-1">
-            <span className="text-slate-600">Km avant intervention</span>
+            <span className="text-ink-secondary">Km avant intervention</span>
             <span className={`font-bold font-[family-name:var(--font-mono)]
               ${kmRemaining <= 0 ? 'text-red-400' : kmRemaining <= 500 ? 'text-amber-400' : 'text-slate-400'}`}>
               {kmRemaining <= 0 ? `Dépassé de ${Math.abs(Math.round(kmRemaining))} km` : `${Math.round(kmRemaining)} km`}
@@ -351,7 +351,7 @@ function MaintenanceCard({ plan }: { plan: MaintenancePlan }) {
       )}
 
       {plan.notes && (
-        <p className="text-[10px] text-slate-600 mt-3 italic">{plan.notes}</p>
+        <p className="text-[10px] text-ink-secondary mt-3 italic">{plan.notes}</p>
       )}
     </div>
   );
@@ -385,12 +385,12 @@ function FuelSummaryPanel({ vouchers }: { vouchers: FuelVoucher[] }) {
         { label: 'Conso moyenne', value: avgL100 > 0 ? `${avgL100.toFixed(1)}` : '—', color: 'text-blue-400', border: 'border-t-blue-500', unit: 'L/100km' },
       ].map(kpi => (
         <div key={kpi.label} className={`bg-[#080D1A] border border-slate-800/60 border-t-2 ${kpi.border} rounded-xl p-4`}>
-          <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-2 font-[family-name:var(--font-syne)]">
+          <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-2 font-[family-name:var(--font-syne)]">
             {kpi.label}
           </p>
           <p className={`text-xl font-bold font-[family-name:var(--font-syne)] ${kpi.color}`}>
             {kpi.value}
-            {kpi.unit && <span className="text-xs text-slate-500 ml-1">{kpi.unit}</span>}
+            {kpi.unit && <span className="text-xs text-ink-secondary ml-1">{kpi.unit}</span>}
           </p>
         </div>
       ))}
@@ -447,7 +447,7 @@ export default function FuelPage() {
           <h1 className="text-sm font-bold text-white tracking-widest uppercase font-[family-name:var(--font-syne)]">
             Carburant & Maintenance
           </h1>
-          <p className="text-xs text-slate-600 truncate hidden sm:block">Gestion des bons et du parc</p>
+          <p className="text-xs text-ink-secondary truncate hidden sm:block">Gestion des bons et du parc</p>
         </div>
 
         <div className="ml-auto hidden lg:flex items-center gap-3">
@@ -459,7 +459,7 @@ export default function FuelPage() {
           ].map(s => (
             <div key={s.label} className="text-center px-3 border-l border-slate-800 first:border-0">
               <p className={`text-lg font-bold font-[family-name:var(--font-syne)] ${s.color}`}>{s.value}</p>
-              <p className="text-[10px] text-slate-600 uppercase tracking-wider">{s.label}</p>
+              <p className="text-[10px] text-ink-secondary uppercase tracking-wider">{s.label}</p>
             </div>
           ))}
         </div>
@@ -503,14 +503,14 @@ export default function FuelPage() {
             className={`flex items-center gap-2 px-4 py-3 text-xs font-bold uppercase tracking-wider border-b-2 transition-all font-[family-name:var(--font-syne)]
               ${activeTab === tab.id
                 ? tab.alert ? 'border-red-400 text-red-400' : 'border-orange-400 text-orange-400'
-                : 'border-transparent text-slate-500 hover:text-slate-300'
+                : 'border-transparent text-ink-secondary hover:text-slate-300'
               }`}
           >
             {tab.label}
             <span className={`text-[10px] px-1.5 py-0.5 rounded font-[family-name:var(--font-mono)]
               ${activeTab === tab.id
                 ? tab.alert ? 'bg-red-500/20 text-red-400' : 'bg-orange-500/20 text-orange-400'
-                : 'bg-slate-800 text-slate-500'
+                : 'bg-slate-800 text-ink-secondary'
               }`}>
               {tab.count}
             </span>
@@ -545,7 +545,7 @@ export default function FuelPage() {
                 Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-28" />)
               ) : vouchers.length === 0 ? (
                 <div className="text-center py-10">
-                  <p className="text-slate-600 text-xs">Aucun bon trouvé</p>
+                  <p className="text-ink-secondary text-xs">Aucun bon trouvé</p>
                 </div>
               ) : (
                 vouchers.map(v => (
@@ -592,7 +592,7 @@ export default function FuelPage() {
                             <p className="text-xs text-white font-[family-name:var(--font-syne)] truncate">
                               {v.departure?.route.name}
                             </p>
-                            <p className="text-[10px] text-slate-600">
+                            <p className="text-[10px] text-ink-secondary">
                               {v.vehicle?.plate_number} · {v.requested_liters}L demandé
                             </p>
                           </div>
@@ -649,7 +649,7 @@ export default function FuelPage() {
                     <div className="w-16 h-16 rounded-2xl bg-slate-800/60 flex items-center justify-center text-2xl mb-4">
                       ⛽
                     </div>
-                    <p className="text-slate-500 text-sm font-[family-name:var(--font-syne)]">
+                    <p className="text-ink-secondary text-sm font-[family-name:var(--font-syne)]">
                       Sélectionner un bon
                     </p>
                     <p className="text-slate-700 text-xs mt-1">
@@ -682,7 +682,7 @@ export default function FuelPage() {
 
           {/* Filtre + liste complète */}
           <div className="flex items-center gap-3 mb-4">
-            <p className="text-xs text-slate-500 font-[family-name:var(--font-syne)] uppercase tracking-widest">
+            <p className="text-xs text-ink-secondary font-[family-name:var(--font-syne)] uppercase tracking-widest">
               Tous les plans
             </p>
             <select
@@ -696,7 +696,7 @@ export default function FuelPage() {
               <option value="overdue">Dépassé</option>
               <option value="completed">Effectué</option>
             </select>
-            <span className="text-[10px] text-slate-600 font-[family-name:var(--font-mono)] ml-auto">
+            <span className="text-[10px] text-ink-secondary font-[family-name:var(--font-mono)] ml-auto">
               {plans.length} plan{plans.length > 1 ? 's' : ''}
             </span>
           </div>
@@ -708,7 +708,7 @@ export default function FuelPage() {
           ) : plans.length === 0 ? (
             <div className="text-center py-16">
               <p className="text-2xl mb-3">🔧</p>
-              <p className="text-slate-500 text-sm font-[family-name:var(--font-syne)]">
+              <p className="text-ink-secondary text-sm font-[family-name:var(--font-syne)]">
                 Aucun plan de maintenance
               </p>
             </div>

@@ -24,7 +24,7 @@ const STATUS_CFG: Record<string, { label: string; color: string; bg: string; bor
   retire:     { label: 'Retiré',     color: 'text-emerald-400', bg: 'bg-emerald-500/10', border: 'border-emerald-500/20' },
   retourne:   { label: 'Retourné',   color: 'text-orange-400',  bg: 'bg-orange-500/10',  border: 'border-orange-500/20'  },
   perdu:      { label: 'Perdu',      color: 'text-red-400',     bg: 'bg-red-500/10',     border: 'border-red-500/20'     },
-  annule:     { label: 'Annulé',     color: 'text-slate-500',   bg: 'bg-slate-800/40',   border: 'border-slate-700'      },
+  annule:     { label: 'Annulé',     color: 'text-ink-secondary',   bg: 'bg-slate-800/40',   border: 'border-slate-700'      },
 };
 
 function Sk({ className = '' }: { className?: string }) {
@@ -38,7 +38,7 @@ function Modal({ title, subtitle, onClose, children }: { title: string; subtitle
         <div className="mb-4 flex items-center justify-between">
           <div>
             <h3 className="text-sm font-semibold text-white">{title}</h3>
-            {subtitle && <p className="text-xs text-slate-500">{subtitle}</p>}
+            {subtitle && <p className="text-xs text-ink-secondary">{subtitle}</p>}
           </div>
           <button onClick={onClose} className="text-sm text-slate-400">✕</button>
         </div>
@@ -84,11 +84,11 @@ function ParcelDetail({ parcelId, canManage, isManager, onClose, onChanged }: {
         <div>
           <p className="text-xs font-mono text-indigo-400">{parcel.tracking_number}</p>
           <h3 className="text-lg font-bold text-white font-[family-name:var(--font-syne)]">{parcel.sender_name} → {parcel.recipient_name}</h3>
-          <p className="text-xs text-slate-500 mt-1">{parcel.departure?.route.origin_city} → {parcel.departure?.route.destination_city}</p>
+          <p className="text-xs text-ink-secondary mt-1">{parcel.departure?.route.origin_city} → {parcel.departure?.route.destination_city}</p>
         </div>
         <div className="flex items-center gap-2">
           <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border ${cfg.bg} ${cfg.color} ${cfg.border}`}>{cfg.label}</span>
-          <button onClick={onClose} className="text-xs text-slate-500 hover:text-slate-300">Fermer ✕</button>
+          <button onClick={onClose} className="text-xs text-ink-secondary hover:text-slate-300">Fermer ✕</button>
         </div>
       </div>
 
@@ -104,7 +104,7 @@ function ParcelDetail({ parcelId, canManage, isManager, onClose, onChanged }: {
           { label: 'Arrivé le', value: parcel.arrived_at ? formatDateTime(parcel.arrived_at) : '—' },
         ].map(item => (
           <div key={item.label}>
-            <p className="text-slate-600 text-[10px] uppercase tracking-wider mb-0.5">{item.label}</p>
+            <p className="text-ink-secondary text-[10px] uppercase tracking-wider mb-0.5">{item.label}</p>
             <p className="text-slate-300">{item.value}</p>
           </div>
         ))}
@@ -194,7 +194,7 @@ export default function ColisPage() {
       <header className="h-14 border-b border-slate-800/60 bg-[#080D1A] flex items-center px-4 sm:px-6">
         <div className="min-w-0">
           <h1 className="text-sm font-bold text-white tracking-widest uppercase font-[family-name:var(--font-syne)]">Colis</h1>
-          <p className="text-xs text-slate-600 truncate hidden sm:block">Service courrier — enregistrement, arrivée, retrait</p>
+          <p className="text-xs text-ink-secondary truncate hidden sm:block">Service courrier — enregistrement, arrivée, retrait</p>
         </div>
       </header>
 
@@ -233,12 +233,12 @@ export default function ColisPage() {
                       <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${cfg.bg} ${cfg.color} ${cfg.border}`}>{cfg.label}</span>
                     </div>
                     <p className="text-xs text-slate-300 mt-1 truncate">{p.sender_name} → {p.recipient_name}</p>
-                    <p className="text-[11px] text-slate-500 mt-0.5">{formatFCFA(p.total_fee_fcfa)}</p>
+                    <p className="text-[11px] text-ink-secondary mt-0.5">{formatFCFA(p.total_fee_fcfa)}</p>
                   </button>
                 );
               })
             }
-            {!isLoading && !parcels.length && <p className="text-slate-600 text-xs text-center py-8">Aucun colis</p>}
+            {!isLoading && !parcels.length && <p className="text-ink-secondary text-xs text-center py-8">Aucun colis</p>}
           </div>
         </div>
 
@@ -252,7 +252,7 @@ export default function ColisPage() {
               onClose={() => { setSelected(null); setMobileShowList(true); }} onChanged={() => mutate()} />
           ) : (
             <div className="flex items-center justify-center h-full">
-              <p className="text-slate-500 text-sm">Sélectionner un colis</p>
+              <p className="text-ink-secondary text-sm">Sélectionner un colis</p>
             </div>
           )}
         </div>

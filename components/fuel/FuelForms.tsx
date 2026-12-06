@@ -80,7 +80,7 @@ function TrajetDepartFields({ departureId, onChange }: {
       </div>
 
       {selectedDeparture && (
-        <div className="text-[11px] text-slate-500 bg-slate-900/40 rounded-lg px-3 py-2">
+        <div className="text-[11px] text-ink-secondary bg-slate-900/40 rounded-lg px-3 py-2">
           Véhicule <span className="text-slate-300 font-[family-name:var(--font-mono)]">{selectedDeparture.vehicle?.plate_number}</span>
           {' · '}Chauffeur <span className="text-slate-300">{selectedDeparture.driver?.full_name}</span>
         </div>
@@ -333,7 +333,7 @@ function TrajetDepartVehicleFields({ departureId, onChange }: {
       </div>
 
       {selectedDeparture && (
-        <div className="text-[11px] text-slate-500 bg-slate-900/40 rounded-lg px-3 py-2">
+        <div className="text-[11px] text-ink-secondary bg-slate-900/40 rounded-lg px-3 py-2">
           Véhicule <span className="text-slate-300 font-[family-name:var(--font-mono)]">{selectedDeparture.vehicle?.plate_number}</span> · {selectedDeparture.vehicle?.model}
         </div>
       )}

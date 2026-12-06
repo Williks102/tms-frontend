@@ -129,7 +129,7 @@ export function FormRegisterParcel({ onSuccess }: ColisFormsProps) {
             Ce véhicule n&apos;a pas de capacité fret configurée — impossible d&apos;enregistrer un colis sur ce départ.
           </p>
         ) : (
-          <p className="text-[11px] text-slate-500">Capacité fret restante : {cargoRemaining} kg</p>
+          <p className="text-[11px] text-ink-secondary">Capacité fret restante : {cargoRemaining} kg</p>
         )
       )}
 

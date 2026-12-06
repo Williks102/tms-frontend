@@ -82,7 +82,7 @@ function ManifestDeparturePicker({ departureId, onSelect }: { departureId: numbe
   return (
     <div className="space-y-3">
       <div>
-        <label className="block text-[10px] text-slate-500 uppercase tracking-wider mb-2 font-[family-name:var(--font-syne)]">
+        <label className="block text-[10px] text-ink-secondary uppercase tracking-wider mb-2 font-[family-name:var(--font-syne)]">
           Trajet
         </label>
         <select
@@ -97,7 +97,7 @@ function ManifestDeparturePicker({ departureId, onSelect }: { departureId: numbe
         </select>
       </div>
       <div>
-        <label className="block text-[10px] text-slate-500 uppercase tracking-wider mb-2 font-[family-name:var(--font-syne)]">
+        <label className="block text-[10px] text-ink-secondary uppercase tracking-wider mb-2 font-[family-name:var(--font-syne)]">
           Départ
         </label>
         <select
@@ -134,14 +134,14 @@ function ManifestPanel({ departureId, canWrite }: { departureId: number | null; 
     return (
       <div className="flex flex-col items-center justify-center h-full text-center p-8">
         <p className="text-4xl mb-3">🧾</p>
-        <p className="text-slate-500 text-sm font-[family-name:var(--font-syne)]">Choisir un trajet et un départ</p>
+        <p className="text-ink-secondary text-sm font-[family-name:var(--font-syne)]">Choisir un trajet et un départ</p>
         <p className="text-slate-700 text-xs mt-1">pour afficher la liste d'embarquement</p>
       </div>
     );
   }
 
   if (isLoading) return <div className="p-6 space-y-3">{Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-16" />)}</div>;
-  if (!data) return <p className="p-6 text-sm text-slate-500">Départ introuvable</p>;
+  if (!data) return <p className="p-6 text-sm text-ink-secondary">Départ introuvable</p>;
 
   const canBoard = data.departure.status === 'boarding' || data.departure.status === 'departed';
 
@@ -151,7 +151,7 @@ function ManifestPanel({ departureId, canWrite }: { departureId: number | null; 
         <p className="text-sm font-bold text-white font-[family-name:var(--font-syne)]">
           {data.departure.route.name} · {data.departure.route.code}
         </p>
-        <p className="text-xs text-slate-500 mt-1">
+        <p className="text-xs text-ink-secondary mt-1">
           {formatDateTime(data.departure.departure_datetime)}
           {data.departure.boarding_gate && ` · Quai ${data.departure.boarding_gate}`}
           {' · '}Statut: {data.departure.status}
@@ -170,7 +170,7 @@ function ManifestPanel({ departureId, canWrite }: { departureId: number | null; 
           ].map(s => (
             <div key={s.label} className="bg-slate-900/40 rounded-lg p-2">
               <p className="text-sm font-bold text-white font-[family-name:var(--font-syne)]">{s.value}</p>
-              <p className="text-[10px] text-slate-600">{s.label}</p>
+              <p className="text-[10px] text-ink-secondary">{s.label}</p>
             </div>
           ))}
         </div>
@@ -178,15 +178,15 @@ function ManifestPanel({ departureId, canWrite }: { departureId: number | null; 
 
       <div className="space-y-2">
         {data.data.length === 0 ? (
-          <p className="text-center text-slate-600 text-xs py-8">Aucun billet actif sur ce départ</p>
+          <p className="text-center text-ink-secondary text-xs py-8">Aucun billet actif sur ce départ</p>
         ) : data.data.map(ticket => (
           <div key={ticket.id} className="flex items-center gap-3 p-3 bg-[#080D1A] border border-slate-800/60 rounded-xl">
-            <span className="text-sm w-8 text-center text-slate-500 font-[family-name:var(--font-mono)]">
+            <span className="text-sm w-8 text-center text-ink-secondary font-[family-name:var(--font-mono)]">
               {ticket.seat_number ?? '—'}
             </span>
             <div className="flex-1 min-w-0">
               <p className="text-xs font-semibold text-slate-200 truncate">{ticket.passenger_name}</p>
-              <p className="text-[10px] text-slate-600">{CHANNEL_CFG[ticket.channel]} · {ticket.reference}</p>
+              <p className="text-[10px] text-ink-secondary">{CHANNEL_CFG[ticket.channel]} · {ticket.reference}</p>
             </div>
             <StatusBadge status={ticket.status} />
             {canWrite && ticket.status === 'paid' && canBoard && (
@@ -256,23 +256,23 @@ export default function ControlePage() {
       <header className="h-14 border-b border-slate-800/60 bg-[#080D1A] flex items-center px-4 sm:px-6 gap-4">
         <div className="min-w-0">
           <h1 className="text-sm font-bold text-white tracking-widest uppercase font-[family-name:var(--font-syne)]">Contrôle</h1>
-          <p className="text-xs text-slate-600 truncate hidden sm:block">Scan d'embarquement</p>
+          <p className="text-xs text-ink-secondary truncate hidden sm:block">Scan d'embarquement</p>
         </div>
         <div className="ml-auto flex items-center gap-3">
           <div className="text-center px-3 border-l border-slate-800">
             <p className="text-lg font-bold text-emerald-400 font-[family-name:var(--font-syne)]">{stats?.today_total ?? 0}</p>
-            <p className="text-[10px] text-slate-600 uppercase tracking-wider">Embarqués aujourd'hui</p>
+            <p className="text-[10px] text-ink-secondary uppercase tracking-wider">Embarqués aujourd'hui</p>
           </div>
           <div className="text-center px-3 border-l border-slate-800">
             <p className="text-lg font-bold text-blue-400 font-[family-name:var(--font-syne)]">{stats?.today_by_me ?? 0}</p>
-            <p className="text-[10px] text-slate-600 uppercase tracking-wider">Par moi</p>
+            <p className="text-[10px] text-ink-secondary uppercase tracking-wider">Par moi</p>
           </div>
         </div>
       </header>
 
       <div className="p-4 sm:p-6 max-w-xl mx-auto space-y-4">
         <div className="bg-[#080D1A] border border-slate-800/60 rounded-xl p-4">
-          <p className="text-[10px] text-slate-500 uppercase tracking-wider mb-3 font-[family-name:var(--font-syne)]">
+          <p className="text-[10px] text-ink-secondary uppercase tracking-wider mb-3 font-[family-name:var(--font-syne)]">
             Départ en embarquement (obligatoire avant de scanner)
           </p>
           <ManifestDeparturePicker departureId={departureId} onSelect={setDepartureId} />
@@ -289,7 +289,7 @@ export default function ControlePage() {
       </div>
 
       <div className="border-t border-slate-800/60 mt-2">
-        <p className="text-[10px] text-slate-500 uppercase tracking-widest px-4 sm:px-6 pt-4 font-[family-name:var(--font-syne)]">
+        <p className="text-[10px] text-ink-secondary uppercase tracking-widest px-4 sm:px-6 pt-4 font-[family-name:var(--font-syne)]">
           Manifeste d'embarquement
         </p>
         <div className="flex-1 bg-[#060A14]">

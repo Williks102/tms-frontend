@@ -14,7 +14,7 @@ const STATUS_CFG: Record<string, { label: string; color: string; bg: string; bor
   retire:     { label: 'Retiré par le destinataire',           color: 'text-emerald-400',bg: 'bg-emerald-500/10', border: 'border-emerald-500/20' },
   retourne:   { label: 'Retourné — non réclamé',               color: 'text-orange-400', bg: 'bg-orange-500/10',  border: 'border-orange-500/20'  },
   perdu:      { label: 'Signalé perdu',                        color: 'text-red-400',    bg: 'bg-red-500/10',     border: 'border-red-500/20'     },
-  annule:     { label: 'Annulé',                                color: 'text-slate-500',  bg: 'bg-slate-800/40',   border: 'border-slate-700'      },
+  annule:     { label: 'Annulé',                                color: 'text-ink-secondary',  bg: 'bg-slate-800/40',   border: 'border-slate-700'      },
 };
 
 const CATEGORY_LABEL: Record<string, string> = {
@@ -47,7 +47,7 @@ export default function SuiviColisPage() {
         <div className="text-center mb-8">
           <p className="text-xs font-black text-white tracking-widest uppercase font-[family-name:var(--font-syne)]">{APP_FULL_NAME}</p>
           <h1 className="text-xl font-bold text-white mt-2 font-[family-name:var(--font-syne)]">Suivi de colis</h1>
-          <p className="text-xs text-slate-500 mt-1">Entrez votre numéro de suivi pour connaître le statut de votre envoi</p>
+          <p className="text-xs text-ink-secondary mt-1">Entrez votre numéro de suivi pour connaître le statut de votre envoi</p>
         </div>
 
         <form onSubmit={handleSubmit} className="flex gap-2 mb-6">
@@ -63,7 +63,7 @@ export default function SuiviColisPage() {
           </button>
         </form>
 
-        {isLoading && <p className="text-xs text-slate-500 text-center">Recherche...</p>}
+        {isLoading && <p className="text-xs text-ink-secondary text-center">Recherche...</p>}
         {error && trackingNumber && (
           <p className="text-xs text-red-400 text-center">Aucun colis trouvé avec ce numéro de suivi.</p>
         )}
@@ -81,16 +81,16 @@ export default function SuiviColisPage() {
 
             <div className="grid grid-cols-2 gap-3 text-xs pt-2 border-t border-slate-800/60">
               <div>
-                <p className="text-slate-600 text-[10px] uppercase tracking-wider mb-0.5">Expéditeur</p>
+                <p className="text-ink-secondary text-[10px] uppercase tracking-wider mb-0.5">Expéditeur</p>
                 <p className="text-slate-300">{parcel.sender_name}</p>
               </div>
               <div>
-                <p className="text-slate-600 text-[10px] uppercase tracking-wider mb-0.5">Destinataire</p>
+                <p className="text-ink-secondary text-[10px] uppercase tracking-wider mb-0.5">Destinataire</p>
                 <p className="text-slate-300">{parcel.recipient_name}</p>
-                {parcel.recipient_phone_masked && <p className="text-slate-600 font-[family-name:var(--font-mono)]">{parcel.recipient_phone_masked}</p>}
+                {parcel.recipient_phone_masked && <p className="text-ink-secondary font-[family-name:var(--font-mono)]">{parcel.recipient_phone_masked}</p>}
               </div>
               <div>
-                <p className="text-slate-600 text-[10px] uppercase tracking-wider mb-0.5">Catégorie</p>
+                <p className="text-ink-secondary text-[10px] uppercase tracking-wider mb-0.5">Catégorie</p>
                 <p className="text-slate-300">{CATEGORY_LABEL[parcel.category]}</p>
               </div>
             </div>
@@ -99,7 +99,7 @@ export default function SuiviColisPage() {
               {steps.filter(s => s.at).map(s => (
                 <div key={s.label} className="flex items-center justify-between text-xs">
                   <span className="text-slate-400">{s.label}</span>
-                  <span className="text-slate-500 font-[family-name:var(--font-mono)]">{formatDateTime(s.at as string)}</span>
+                  <span className="text-ink-secondary font-[family-name:var(--font-mono)]">{formatDateTime(s.at as string)}</span>
                 </div>
               ))}
             </div>

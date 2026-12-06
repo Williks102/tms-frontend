@@ -37,12 +37,12 @@ function Skeleton({ className = '' }: { className?: string }) {
 function SoldTicketRow({ ticket }: { ticket: Ticket }) {
   return (
     <div className="flex items-center gap-3 p-3 bg-[#080D1A] border border-slate-800/60 rounded-xl">
-      <span className="text-sm w-14 flex-shrink-0 text-slate-500 font-[family-name:var(--font-mono)]">
+      <span className="text-sm w-14 flex-shrink-0 text-ink-secondary font-[family-name:var(--font-mono)]">
         {formatTime(ticket.purchased_at)}
       </span>
       <div className="flex-1 min-w-0">
         <p className="text-xs font-semibold text-slate-200 truncate">{ticket.passenger_name}</p>
-        <p className="text-[10px] text-slate-600 font-[family-name:var(--font-mono)]">
+        <p className="text-[10px] text-ink-secondary font-[family-name:var(--font-mono)]">
           {ticket.reference} · {ticket.departure?.route.name ?? `Départ #${ticket.departure_id}`}
         </p>
       </div>
@@ -69,18 +69,18 @@ export default function CaissePage() {
       <header className="h-14 border-b border-slate-800/60 bg-[#080D1A] flex items-center px-4 sm:px-6 gap-4">
         <div className="min-w-0">
           <h1 className="text-sm font-bold text-white tracking-widest uppercase font-[family-name:var(--font-syne)]">Ma caisse</h1>
-          <p className="text-xs text-slate-600 truncate hidden sm:block">Mes ventes du jour</p>
+          <p className="text-xs text-ink-secondary truncate hidden sm:block">Mes ventes du jour</p>
         </div>
         <div className="ml-auto flex items-center gap-3">
           <div className="text-center px-3 border-l border-slate-800">
             <p className="text-lg font-bold text-purple-400 font-[family-name:var(--font-syne)]">{data?.summary.count ?? 0}</p>
-            <p className="text-[10px] text-slate-600 uppercase tracking-wider">Billets vendus</p>
+            <p className="text-[10px] text-ink-secondary uppercase tracking-wider">Billets vendus</p>
           </div>
           <div className="text-center px-3 border-l border-slate-800">
             <p className="text-lg font-bold text-emerald-400 font-[family-name:var(--font-syne)]">
               {data ? formatFCFA(data.summary.revenue_fcfa) : '—'}
             </p>
-            <p className="text-[10px] text-slate-600 uppercase tracking-wider">Recette</p>
+            <p className="text-[10px] text-ink-secondary uppercase tracking-wider">Recette</p>
           </div>
         </div>
       </header>
@@ -100,7 +100,7 @@ export default function CaissePage() {
       </div>
 
       <div className="p-4 sm:p-6 max-w-3xl mx-auto space-y-2">
-        <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-1 font-[family-name:var(--font-syne)]">
+        <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-1 font-[family-name:var(--font-syne)]">
           Mes ventes aujourd'hui
         </p>
         {isLoading ? (
@@ -108,7 +108,7 @@ export default function CaissePage() {
         ) : tickets.length === 0 ? (
           <div className="text-center py-16">
             <p className="text-4xl mb-3">🎫</p>
-            <p className="text-slate-500 text-sm font-[family-name:var(--font-syne)]">Aucune vente aujourd'hui</p>
+            <p className="text-ink-secondary text-sm font-[family-name:var(--font-syne)]">Aucune vente aujourd'hui</p>
           </div>
         ) : (
           tickets.map(ticket => <SoldTicketRow key={ticket.id} ticket={ticket} />)

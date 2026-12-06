@@ -15,7 +15,7 @@ export function LiveClock() {
       <div className="text-4xl text-slate-100 tabular-nums">
         {now ? now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '--:--:--'}
       </div>
-      <div className="text-sm text-slate-500 capitalize">
+      <div className="text-sm text-ink-secondary capitalize">
         {now ? now.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) : ''}
       </div>
     </div>

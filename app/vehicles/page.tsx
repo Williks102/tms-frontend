@@ -23,7 +23,7 @@ const STATUS_CFG: Record<string, { label: string; dot: string; text: string; bg:
   on_trip:     { label: 'En route',      dot: 'bg-blue-400',    text: 'text-blue-400',    bg: 'bg-blue-500/10',    border: 'border-blue-500/20'    },
   boarding:    { label: 'Embarquement',  dot: 'bg-amber-400',   text: 'text-amber-400',   bg: 'bg-amber-500/10',   border: 'border-amber-500/20'   },
   maintenance: { label: 'Maintenance',   dot: 'bg-orange-400',  text: 'text-orange-400',  bg: 'bg-orange-500/10',  border: 'border-orange-500/20'  },
-  inactive:    { label: 'Inactif',       dot: 'bg-slate-500',   text: 'text-slate-500',   bg: 'bg-slate-800/40',   border: 'border-slate-700'      },
+  inactive:    { label: 'Inactif',       dot: 'bg-slate-500',   text: 'text-ink-secondary',   bg: 'bg-slate-800/40',   border: 'border-slate-700'      },
 };
 
 const SEVERITY_CFG: Record<string, string> = {
@@ -45,13 +45,13 @@ function VehicleCard({ vehicle, selected, onClick }: { vehicle: Vehicle; selecte
       <div className="flex items-start justify-between gap-2 mb-2">
         <div>
           <p className="text-sm font-bold text-white font-[family-name:var(--font-syne)] font-[family-name:var(--font-mono)]">{vehicle.plate_number}</p>
-          <p className="text-[11px] text-slate-500 mt-0.5">{vehicle.model}</p>
+          <p className="text-[11px] text-ink-secondary mt-0.5">{vehicle.model}</p>
         </div>
         <span className={`inline-flex items-center gap-1.5 text-[10px] font-semibold px-2 py-0.5 rounded-full border ${cfg.bg} ${cfg.text} ${cfg.border}`}>
           <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot}`} />{cfg.label}
         </span>
       </div>
-      <div className="flex items-center gap-3 text-[10px] text-slate-600 font-[family-name:var(--font-mono)]">
+      <div className="flex items-center gap-3 text-[10px] text-ink-secondary font-[family-name:var(--font-mono)]">
         <span>{vehicle.capacity} places</span>
         <span>·</span>
         <span>{formatKm(vehicle.current_mileage_km)}</span>
@@ -136,7 +136,7 @@ function VehiclePanel({ vehicleId, canWrite, onEdit }: { vehicleId: number; canW
         ].map(t => (
           <button key={t.id} onClick={() => setTab(t.id as any)}
             className={`px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 transition-all font-[family-name:var(--font-syne)]
-              ${tab === t.id ? 'border-blue-400 text-blue-400' : 'border-transparent text-slate-500 hover:text-slate-300'}`}>
+              ${tab === t.id ? 'border-blue-400 text-blue-400' : 'border-transparent text-ink-secondary hover:text-slate-300'}`}>
             {t.label}
           </button>
         ))}
@@ -146,7 +146,7 @@ function VehiclePanel({ vehicleId, canWrite, onEdit }: { vehicleId: number; canW
         {tab === 'overview' && (
           <div className="space-y-4">
             <div className="bg-[#0A1020] border border-slate-800/60 rounded-xl p-4">
-              <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">Informations</p>
+              <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">Informations</p>
               <div className="grid grid-cols-2 gap-4 text-xs">
                 {[
                   { label: 'Consommation théorique', value: `${vehicle.fuel_consumption_per_100km} L/100km` },
@@ -155,21 +155,21 @@ function VehiclePanel({ vehicleId, canWrite, onEdit }: { vehicleId: number; canW
                   { label: 'Intervalle maintenance',  value: formatKm(vehicle.maintenance_interval_km) },
                 ].map(item => (
                   <div key={item.label}>
-                    <p className="text-slate-600 mb-0.5">{item.label}</p>
+                    <p className="text-ink-secondary mb-0.5">{item.label}</p>
                     <p className="text-slate-300 font-[family-name:var(--font-mono)]">{item.value}</p>
                   </div>
                 ))}
               </div>
             </div>
             <div className={`rounded-xl p-4 border ${needs_maintenance ? 'bg-red-500/10 border-red-500/20' : 'bg-slate-900/40 border-slate-800/60'}`}>
-              <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-2 font-[family-name:var(--font-syne)]">Prochaine maintenance</p>
+              <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-2 font-[family-name:var(--font-syne)]">Prochaine maintenance</p>
               <p className={`text-lg font-bold font-[family-name:var(--font-syne)] ${needs_maintenance ? 'text-red-400' : 'text-slate-300'}`}>
                 {formatKm(km_before_maintenance)} restants
               </p>
             </div>
             {vehicle.notes && (
               <div className="bg-slate-900/40 border border-slate-800/60 rounded-xl p-4">
-                <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-2 font-[family-name:var(--font-syne)]">Notes</p>
+                <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-2 font-[family-name:var(--font-syne)]">Notes</p>
                 <p className="text-xs text-slate-300">{vehicle.notes}</p>
               </div>
             )}
@@ -179,16 +179,16 @@ function VehiclePanel({ vehicleId, canWrite, onEdit }: { vehicleId: number; canW
         {tab === 'maintenance' && (
           <div className="space-y-4">
             <div>
-              <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-2 font-[family-name:var(--font-syne)]">Plans actifs</p>
+              <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-2 font-[family-name:var(--font-syne)]">Plans actifs</p>
               {!vehicle.maintenance_plans?.length ? (
-                <p className="text-slate-600 text-xs py-4">Aucun plan de maintenance</p>
+                <p className="text-ink-secondary text-xs py-4">Aucun plan de maintenance</p>
               ) : (
                 <div className="space-y-2">
                   {vehicle.maintenance_plans.map(plan => (
                     <div key={plan.id} className="bg-[#0A1020] border border-slate-800/60 rounded-lg p-3 flex items-center justify-between text-xs">
                       <div>
                         <p className="text-slate-300 font-semibold">{plan.type}</p>
-                        <p className="text-slate-600 text-[10px] mt-0.5">
+                        <p className="text-ink-secondary text-[10px] mt-0.5">
                           {plan.trigger_km ? `Déclenché à ${formatKm(plan.trigger_km)}` : plan.trigger_date ? `Prévu le ${formatDate(plan.trigger_date)}` : '—'}
                         </p>
                       </div>
@@ -203,9 +203,9 @@ function VehiclePanel({ vehicleId, canWrite, onEdit }: { vehicleId: number; canW
               )}
             </div>
             <div>
-              <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-2 font-[family-name:var(--font-syne)]">Historique des interventions</p>
+              <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-2 font-[family-name:var(--font-syne)]">Historique des interventions</p>
               {!vehicle.maintenance_records?.length ? (
-                <p className="text-slate-600 text-xs py-4">Aucune intervention enregistrée</p>
+                <p className="text-ink-secondary text-xs py-4">Aucune intervention enregistrée</p>
               ) : (
                 <div className="space-y-2">
                   {vehicle.maintenance_records.map(rec => (
@@ -214,7 +214,7 @@ function VehiclePanel({ vehicleId, canWrite, onEdit }: { vehicleId: number; canW
                         <p className="text-slate-300 font-semibold">{rec.type} · {rec.garage_name}</p>
                         <p className="text-emerald-400 font-[family-name:var(--font-mono)]">{formatFCFA(rec.cost_fcfa)}</p>
                       </div>
-                      <p className="text-slate-600 text-[10px] mt-0.5">{formatDate(rec.performed_at)} · {formatKm(rec.mileage_at_service)}</p>
+                      <p className="text-ink-secondary text-[10px] mt-0.5">{formatDate(rec.performed_at)} · {formatKm(rec.mileage_at_service)}</p>
                     </div>
                   ))}
                 </div>
@@ -226,14 +226,14 @@ function VehiclePanel({ vehicleId, canWrite, onEdit }: { vehicleId: number; canW
         {tab === 'incidents' && (
           <div className="space-y-2">
             {!vehicle.incidents?.length ? (
-              <p className="text-slate-600 text-xs py-4">Aucun incident enregistré</p>
+              <p className="text-ink-secondary text-xs py-4">Aucun incident enregistré</p>
             ) : vehicle.incidents.map(inc => (
               <div key={inc.id} className="bg-[#0A1020] border border-slate-800/60 rounded-lg p-3 text-xs">
                 <div className="flex items-center justify-between mb-1">
                   <p className="text-slate-300 font-semibold">{inc.title}</p>
                   <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${SEVERITY_CFG[inc.severity]}`}>{inc.severity}</span>
                 </div>
-                <p className="text-slate-600 text-[10px] font-[family-name:var(--font-mono)]">{inc.reference} · {formatDate(inc.occurred_at)} · {inc.status}</p>
+                <p className="text-ink-secondary text-[10px] font-[family-name:var(--font-mono)]">{inc.reference} · {formatDate(inc.occurred_at)} · {inc.status}</p>
               </div>
             ))}
           </div>
@@ -242,12 +242,12 @@ function VehiclePanel({ vehicleId, canWrite, onEdit }: { vehicleId: number; canW
         {tab === 'fuel' && (
           <div className="space-y-2">
             {!vehicle.fuel_consumption_logs?.length ? (
-              <p className="text-slate-600 text-xs py-4">Aucune consommation enregistrée</p>
+              <p className="text-ink-secondary text-xs py-4">Aucune consommation enregistrée</p>
             ) : vehicle.fuel_consumption_logs.map(log => (
               <div key={log.id} className="bg-[#0A1020] border border-slate-800/60 rounded-lg p-3 flex items-center justify-between text-xs">
                 <div>
                   <p className="text-slate-300 font-semibold">{log.liters_consumed} L · {log.distance_km} km</p>
-                  <p className="text-slate-600 text-[10px] mt-0.5">{formatDate(log.recorded_at)}</p>
+                  <p className="text-ink-secondary text-[10px] mt-0.5">{formatDate(log.recorded_at)}</p>
                 </div>
                 <p className="text-slate-400 font-[family-name:var(--font-mono)]">{log.consumption_per_100km} L/100km</p>
               </div>
@@ -293,18 +293,18 @@ export default function VehiclesPage() {
       <header className="h-14 border-b border-slate-800/60 bg-[#080D1A] flex items-center px-4 sm:px-6 gap-4">
         <div className="min-w-0">
           <h1 className="text-sm font-bold text-white tracking-widest uppercase font-[family-name:var(--font-syne)]">Véhicules</h1>
-          <p className="text-xs text-slate-600 truncate hidden sm:block">Parc de véhicules — maintenance, incidents, carburant</p>
+          <p className="text-xs text-ink-secondary truncate hidden sm:block">Parc de véhicules — maintenance, incidents, carburant</p>
         </div>
         <div className="ml-auto hidden lg:flex items-center gap-1">
           {[
             { label: 'Disponibles', value: stats.available,   color: 'text-emerald-400' },
             { label: 'En route',    value: stats.on_trip,     color: 'text-blue-400'    },
             { label: 'Maintenance', value: stats.maintenance, color: 'text-orange-400'  },
-            { label: 'Inactifs',    value: stats.inactive,    color: 'text-slate-500'   },
+            { label: 'Inactifs',    value: stats.inactive,    color: 'text-ink-secondary'   },
           ].map(s => (
             <div key={s.label} className="text-center px-4 border-l border-slate-800 first:border-0">
               <p className={`text-xl font-bold font-[family-name:var(--font-syne)] ${s.color}`}>{s.value}</p>
-              <p className="text-[10px] text-slate-600 uppercase tracking-wider">{s.label}</p>
+              <p className="text-[10px] text-ink-secondary uppercase tracking-wider">{s.label}</p>
             </div>
           ))}
         </div>
@@ -338,14 +338,14 @@ export default function VehiclesPage() {
             {isLoading
               ? Array.from({ length: 6 }).map((_, i) => <Sk key={i} className="h-20" />)
               : vehicles.length === 0
-                ? <p className="text-center text-slate-600 text-xs py-10">Aucun véhicule trouvé</p>
+                ? <p className="text-center text-ink-secondary text-xs py-10">Aucun véhicule trouvé</p>
                 : vehicles.map(v => (
                   <VehicleCard key={v.id} vehicle={v} selected={selectedId === v.id} onClick={() => handleSelectVehicle(v.id)} />
                 ))
             }
           </div>
           <div className="p-3 border-t border-slate-800/60">
-            <p className="text-[11px] text-slate-600 text-center font-[family-name:var(--font-mono)]">
+            <p className="text-[11px] text-ink-secondary text-center font-[family-name:var(--font-mono)]">
               {vehicles.length} véhicule{vehicles.length > 1 ? 's' : ''}
             </p>
           </div>
@@ -364,7 +364,7 @@ export default function VehiclesPage() {
             <div className="flex items-center justify-center h-full">
               <div className="text-center">
                 <p className="text-4xl mb-3">🚌</p>
-                <p className="text-slate-500 text-sm font-[family-name:var(--font-syne)]">Sélectionner un véhicule</p>
+                <p className="text-ink-secondary text-sm font-[family-name:var(--font-syne)]">Sélectionner un véhicule</p>
               </div>
             </div>
           )}
@@ -377,7 +377,7 @@ export default function VehiclesPage() {
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-white">Nouveau véhicule</h3>
-                <p className="text-xs text-slate-500">Ajoutez un bus au parc</p>
+                <p className="text-xs text-ink-secondary">Ajoutez un bus au parc</p>
               </div>
               <button onClick={() => setShowCreate(false)} className="text-sm text-slate-400">✕</button>
             </div>
@@ -392,7 +392,7 @@ export default function VehiclesPage() {
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-white">Modifier le véhicule</h3>
-                <p className="text-xs text-slate-500">{editingVehicle.plate_number}</p>
+                <p className="text-xs text-ink-secondary">{editingVehicle.plate_number}</p>
               </div>
               <button onClick={() => setEditingVehicle(null)} className="text-sm text-slate-400">✕</button>
             </div>

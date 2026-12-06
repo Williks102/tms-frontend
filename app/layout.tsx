@@ -65,7 +65,7 @@ async function Sidebar() {
             <p className="text-xs font-black text-white tracking-wider font-[family-name:var(--font-syne)]">
               {APP_SHORT_CODE}
             </p>
-            <p className="text-[9px] text-slate-600 font-[family-name:var(--font-mono)]">
+            <p className="text-[9px] text-ink-secondary font-[family-name:var(--font-mono)]">
               Transport Management
             </p>
           </div>
@@ -78,7 +78,7 @@ async function Sidebar() {
           <a
             key={item.href}
             href={item.href}
-            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all text-slate-500 hover:text-slate-300 hover:bg-slate-800/40"
+            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all text-ink-secondary hover:text-slate-300 hover:bg-slate-800/40"
           >
             <span className="text-base flex-shrink-0">{item.icon}</span>
             <span className="font-[family-name:var(--font-syne)] font-semibold">

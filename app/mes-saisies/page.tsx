@@ -26,7 +26,7 @@ function IncidentsTab() {
   const incidents = data?.data ?? [];
 
   if (isLoading) return <div className="space-y-2">{Array.from({ length: 5 }).map((_, i) => <Sk key={i} className="h-20" />)}</div>;
-  if (!incidents.length) return <p className="text-slate-600 text-sm text-center py-12">Vous n&apos;avez signalé aucun incident</p>;
+  if (!incidents.length) return <p className="text-ink-secondary text-sm text-center py-12">Vous n&apos;avez signalé aucun incident</p>;
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -38,8 +38,8 @@ function IncidentsTab() {
               <p className="text-sm font-bold text-white">{inc.title}</p>
               <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${cfg.bg} ${cfg.color} ${cfg.border}`}>{cfg.label}</span>
             </div>
-            <p className="text-xs text-slate-500 mt-2">{inc.vehicle?.plate_number} · {inc.driver ? `${inc.driver.first_name} ${inc.driver.last_name}` : '—'}</p>
-            <p className="text-[11px] text-slate-600 mt-2">{formatDateTime(inc.occurred_at)} — statut: {inc.status}</p>
+            <p className="text-xs text-ink-secondary mt-2">{inc.vehicle?.plate_number} · {inc.driver ? `${inc.driver.first_name} ${inc.driver.last_name}` : '—'}</p>
+            <p className="text-[11px] text-ink-secondary mt-2">{formatDateTime(inc.occurred_at)} — statut: {inc.status}</p>
           </div>
         );
       })}
@@ -52,7 +52,7 @@ function ConsumptionTab() {
   const logs = data?.data ?? [];
 
   if (isLoading) return <div className="space-y-2">{Array.from({ length: 5 }).map((_, i) => <Sk key={i} className="h-16" />)}</div>;
-  if (!logs.length) return <p className="text-slate-600 text-sm text-center py-12">Vous n&apos;avez enregistré aucune consommation</p>;
+  if (!logs.length) return <p className="text-ink-secondary text-sm text-center py-12">Vous n&apos;avez enregistré aucune consommation</p>;
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -62,8 +62,8 @@ function ConsumptionTab() {
             <p className="text-sm font-bold text-white">{log.vehicle?.plate_number ?? `Véhicule #${log.vehicle_id}`}</p>
             <p className="text-xs font-mono text-orange-400">{log.consumption_per_100km} L/100km</p>
           </div>
-          <p className="text-xs text-slate-500 mt-2">{log.liters_consumed} L sur {log.distance_km} km</p>
-          <p className="text-[11px] text-slate-600 mt-2">{formatDateTime(log.recorded_at)}</p>
+          <p className="text-xs text-ink-secondary mt-2">{log.liters_consumed} L sur {log.distance_km} km</p>
+          <p className="text-[11px] text-ink-secondary mt-2">{formatDateTime(log.recorded_at)}</p>
         </div>
       ))}
     </div>
@@ -83,7 +83,7 @@ export default function MesSaisiesPage() {
       <header className="h-14 border-b border-slate-800/60 bg-[#080D1A] flex items-center px-4 sm:px-6">
         <div className="min-w-0">
           <h1 className="text-sm font-bold text-white tracking-widest uppercase font-[family-name:var(--font-syne)]">Mes saisies</h1>
-          <p className="text-xs text-slate-600 truncate hidden sm:block">Ce que vous avez personnellement enregistré</p>
+          <p className="text-xs text-ink-secondary truncate hidden sm:block">Ce que vous avez personnellement enregistré</p>
         </div>
       </header>
 
@@ -91,7 +91,7 @@ export default function MesSaisiesPage() {
         {tabs.map((t) => (
           <button key={t.id} onClick={() => setTab(t.id)}
             className={`px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 transition-all font-[family-name:var(--font-syne)] whitespace-nowrap
-              ${tab === t.id ? 'border-indigo-400 text-indigo-400' : 'border-transparent text-slate-500 hover:text-slate-300'}`}>
+              ${tab === t.id ? 'border-indigo-400 text-indigo-400' : 'border-transparent text-ink-secondary hover:text-slate-300'}`}>
             {t.label}
           </button>
         ))}

@@ -27,7 +27,7 @@ export function KpiCard({ label, value, unit, icon, color, trend, className = ''
       rounded-xl p-4 shadow-lg ${c.glow} ${className}
     `}>
       <div className="flex items-start justify-between mb-3">
-        <span className="text-[10px] text-slate-500 uppercase tracking-widest font-[family-name:var(--font-syne)]">
+        <span className="text-[10px] text-ink-secondary uppercase tracking-widest font-[family-name:var(--font-syne)]">
           {label}
         </span>
         <span className="text-lg">{icon}</span>
@@ -36,10 +36,10 @@ export function KpiCard({ label, value, unit, icon, color, trend, className = ''
         <span className={`text-3xl font-bold ${c.text} font-[family-name:var(--font-syne)]`}>
           {value}
         </span>
-        {unit && <span className="text-slate-500 text-xs mb-1">{unit}</span>}
+        {unit && <span className="text-ink-secondary text-xs mb-1">{unit}</span>}
       </div>
       {trend && (
-        <p className="text-xs text-slate-600 mt-1.5">{trend}</p>
+        <p className="text-xs text-ink-secondary mt-1.5">{trend}</p>
       )}
     </div>
   );

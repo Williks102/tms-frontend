@@ -18,7 +18,7 @@ function formatDate(iso: string | null): string {
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4">
-      <p className="text-[10px] text-slate-500 uppercase tracking-widest font-[family-name:var(--font-syne)]">{title}</p>
+      <p className="text-[10px] text-ink-secondary uppercase tracking-widest font-[family-name:var(--font-syne)]">{title}</p>
       {children}
     </div>
   );
@@ -27,7 +27,7 @@ function Card({ title, children }: { title: string; children: React.ReactNode })
 function Row({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="flex items-center justify-between text-sm">
-      <span className="text-slate-500">{label}</span>
+      <span className="text-ink-secondary">{label}</span>
       <span className="text-slate-900 font-[family-name:var(--font-mono)]">{value}</span>
     </div>
   );
@@ -68,7 +68,7 @@ export default function SuperAdminPage() {
       <header className="h-14 border-b border-slate-200 bg-slate-50 flex items-center px-4 sm:px-6">
         <div className="min-w-0">
           <h1 className="text-sm font-bold text-slate-900 tracking-widest uppercase font-[family-name:var(--font-syne)]">Super Admin</h1>
-          <p className="text-xs text-slate-500 truncate hidden sm:block">Abonnement et facturation de ce déploiement — usage interne uniquement</p>
+          <p className="text-xs text-ink-secondary truncate hidden sm:block">Abonnement et facturation de ce déploiement — usage interne uniquement</p>
         </div>
       </header>
 
@@ -77,7 +77,7 @@ export default function SuperAdminPage() {
         {/* Statut d'abonnement */}
         <Card title="Statut d'abonnement">
           {subLoading ? (
-            <p className="text-xs text-slate-500">Chargement...</p>
+            <p className="text-xs text-ink-secondary">Chargement...</p>
           ) : subscription ? (
             <>
               <div className="flex items-center gap-3">
@@ -101,12 +101,12 @@ export default function SuperAdminPage() {
               <div className="pt-3 border-t border-slate-200 space-y-3">
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[10px] text-slate-500 uppercase tracking-wider">Payé jusqu&apos;au (optionnel)</label>
+                    <label className="text-[10px] text-ink-secondary uppercase tracking-wider">Payé jusqu&apos;au (optionnel)</label>
                     <input type="date" value={paidUntil} onChange={(e) => setPaidUntil(e.target.value)}
                       className="mt-1 w-full bg-white border border-slate-300 text-slate-900 text-xs rounded-lg px-3 py-2 focus:outline-none focus:border-indigo-500/50" />
                   </div>
                   <div>
-                    <label className="text-[10px] text-slate-500 uppercase tracking-wider">Note (optionnel)</label>
+                    <label className="text-[10px] text-ink-secondary uppercase tracking-wider">Note (optionnel)</label>
                     <input type="text" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Ex: Payé Mobile Money le 20/07"
                       className="mt-1 w-full bg-white border border-slate-300 text-slate-900 text-xs rounded-lg px-3 py-2 placeholder-slate-400 focus:outline-none focus:border-indigo-500/50" />
                   </div>
@@ -137,10 +137,10 @@ export default function SuperAdminPage() {
             className="bg-white border border-slate-300 text-slate-900 text-xs rounded-lg px-3 py-2 focus:outline-none focus:border-indigo-500/50" />
 
           {reportLoading ? (
-            <p className="text-xs text-slate-500">Chargement...</p>
+            <p className="text-xs text-ink-secondary">Chargement...</p>
           ) : report ? (
             <div className="space-y-2 pt-2">
-              <p className="text-xs text-slate-500 uppercase tracking-wider">{report.month_label}</p>
+              <p className="text-xs text-ink-secondary uppercase tracking-wider">{report.month_label}</p>
               <Row label="Taille de flotte" value={`${report.fleet_size} véhicule(s)`} />
               <Row label="Palier" value={report.tier.label} />
               <Row label="Abonnement mensuel" value={formatFCFA(report.tier.monthly_fcfa)} />

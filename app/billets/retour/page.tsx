@@ -41,7 +41,7 @@ function BilletsRetourContent() {
         <h1 className="text-lg font-bold text-white font-[family-name:var(--font-syne)] mb-1 text-center">
           Paiement introuvable
         </h1>
-        <p className="text-sm text-slate-500 text-center">
+        <p className="text-sm text-ink-secondary text-center">
           Impossible de retrouver cette tentative de paiement. Si le montant a été débité, contactez-nous avec la référence <span className="font-[family-name:var(--font-mono)]">{ref}</span>.
         </p>
       </Shell>
@@ -55,7 +55,7 @@ function BilletsRetourContent() {
         <h1 className="text-lg font-bold text-white font-[family-name:var(--font-syne)] mb-1 text-center">
           Paiement non confirmé
         </h1>
-        <p className="text-sm text-slate-500 text-center mb-6">
+        <p className="text-sm text-ink-secondary text-center mb-6">
           Le paiement n&apos;a pas abouti et la réservation a été libérée. Vous pouvez retenter votre achat.
         </p>
         <a href="/billets" className="w-full rounded-lg bg-blue-600 hover:bg-blue-500 px-4 py-2.5 text-sm font-semibold text-white text-center block">
@@ -76,7 +76,7 @@ function BilletsRetourContent() {
         <p className="text-sm text-slate-400 mb-1 text-center">
           Référence <span className="font-[family-name:var(--font-mono)] text-emerald-400">{ticket.reference}</span>
         </p>
-        <p className="text-xs text-slate-600 mb-6 text-center">
+        <p className="text-xs text-ink-secondary mb-6 text-center">
           {ticket.departure?.route.name} · {ticket.departure && formatTime(ticket.departure.departure_datetime)}
         </p>
         <PrintTicketButton
@@ -96,7 +96,7 @@ function BilletsRetourContent() {
         <h1 className="text-lg font-bold text-white font-[family-name:var(--font-syne)] mb-1 text-center">
           Confirmation plus longue que prévu
         </h1>
-        <p className="text-sm text-slate-500 text-center">
+        <p className="text-sm text-ink-secondary text-center">
           Votre paiement est peut-être passé mais la confirmation tarde. Conservez votre référence <span className="font-[family-name:var(--font-mono)] text-slate-300">{ref}</span> et consultez <a href="/mes-achats" className="text-blue-400 underline">Mes achats</a> dans quelques minutes.
         </p>
       </Shell>
@@ -109,7 +109,7 @@ function BilletsRetourContent() {
       <h1 className="text-lg font-bold text-white font-[family-name:var(--font-syne)] mb-1 text-center">
         Confirmation du paiement...
       </h1>
-      <p className="text-sm text-slate-500 text-center">Merci de patienter, ne fermez pas cette page.</p>
+      <p className="text-sm text-ink-secondary text-center">Merci de patienter, ne fermez pas cette page.</p>
     </Shell>
   );
 }

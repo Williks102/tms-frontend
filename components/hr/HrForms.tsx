@@ -372,7 +372,7 @@ export function FormImportEmployeesCsv({ onSuccess }: HrFormsProps) {
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
       {message && <p className="text-xs text-red-400">{message}</p>}
-      <p className="text-[11px] text-slate-500">
+      <p className="text-[11px] text-ink-secondary">
         Colonnes attendues (première ligne) : <span className="font-[family-name:var(--font-mono)]">name, email, role</span> (obligatoires),
         puis <span className="font-[family-name:var(--font-mono)]">phone, hired_at, contract_type, contract_end_date, base_salary_fcfa</span> (optionnelles).
         Rôles valides : {ROLE_OPTIONS.map(r => r.value).join(', ')}.
