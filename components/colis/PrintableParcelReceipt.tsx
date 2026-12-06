@@ -24,7 +24,9 @@ interface PrintableParcelReceiptProps {
 // Rendu papier — pas de thème sombre ici, toujours noir sur blanc pour
 // l'impression (même convention que PrintableTicket/PrintableVoucher).
 export function PrintableParcelReceipt({ parcel, qrDataUrl, variant }: PrintableParcelReceiptProps) {
-  const route = parcel.departure?.route;
+  // parcel.route (toujours connue, même colis 'a_affecter' sans départ) en
+  // priorité ; repli sur route.departure pour compatibilité ascendante.
+  const route = parcel.route ?? parcel.departure?.route;
 
   if (variant === 'etiquette') {
     // Collée sur le colis — voyage physiquement, visible de tous en transit :

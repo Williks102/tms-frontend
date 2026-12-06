@@ -16,7 +16,7 @@ const DialogOverlay = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Overlay
     ref={ref}
-    className={cn('fixed inset-0 z-50 bg-black/70', className)}
+    className={cn('fixed inset-0 z-50 bg-black/70 print:hidden', className)}
     {...props}
   />
 ));
@@ -34,7 +34,14 @@ const DialogContent = React.forwardRef<
         // Animation d'entrée/sortie volontairement omise ici : objet de
         // l'étape 4 du plan UX (≤200ms + prefers-reduced-motion), à traiter
         // pour tous les composants ensemble plutôt qu'une fois par ici.
-        'fixed left-1/2 top-1/2 z-50 w-full max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-xl border border-border bg-card p-6 shadow-lg max-h-[90vh] overflow-y-auto',
+        //
+        // print:hidden : le contenu de la modale est porté par Radix
+        // directement sous <body>, donc hors du conteneur AppShell qui porte
+        // le print:hidden global — sans ce rappel ici, une modale encore
+        // ouverte (ex. "Enregistrer un colis") s'imprime en fond derrière le
+        // document imprimable (reçu/étiquette), qui est lui-même porté sous
+        // <body> pour rester visible à l'impression (voir PrintParcelReceiptButton).
+        'fixed left-1/2 top-1/2 z-50 w-full max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-xl border border-border bg-card p-6 shadow-lg max-h-[90vh] overflow-y-auto print:hidden',
         className
       )}
       {...props}
