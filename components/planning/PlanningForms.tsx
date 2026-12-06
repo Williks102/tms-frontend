@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { apiFetch } from '@/lib/api';
 import { Field } from '@/components/ui/Field';
+import { Button } from '@/components/ui/button';
 import { useRoutes, useAvailableVehicles, useStations, useDepartures, BoardingGate, RouteStop, Station, Departure } from '@/hooks/usePlanning';
 import { useAvailableDrivers } from '@/hooks/useDrivers';
 
@@ -55,7 +56,7 @@ export function FormCreateRoute({ onSuccess }: FormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
       <div className="grid grid-cols-2 gap-3">
         <Field label="Code ligne" description="Identifiant court, ex: ABJ-BKE">
           <input className="input" placeholder="ABJ-BKE" value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} />
@@ -93,9 +94,9 @@ export function FormCreateRoute({ onSuccess }: FormProps) {
           </select>
         </Field>
       </div>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Création...' : 'Créer la ligne'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -135,7 +136,7 @@ export function FormAddRouteStop({ routeId, onSuccess }: { routeId: number; onSu
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
       <div className="grid grid-cols-2 gap-3">
         <Field label="Ville d'arrêt">
           <input className="input" placeholder="Yamoussoukro" value={form.city_name} onChange={(e) => setForm({ ...form, city_name: e.target.value })} />
@@ -150,9 +151,9 @@ export function FormAddRouteStop({ routeId, onSuccess }: { routeId: number; onSu
           <input type="number" className="input" placeholder="2000" value={form.fare_from_origin} onChange={(e) => setForm({ ...form, fare_from_origin: e.target.value })} />
         </Field>
       </div>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-purple-600 px-3 py-2 text-sm font-semibold text-white">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Ajout...' : 'Ajouter l’arrêt'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -192,7 +193,7 @@ export function FormEditRouteStop({ routeId, stop, onSuccess }: { routeId: numbe
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
       <div className="grid grid-cols-2 gap-3">
         <Field label="Ville d'arrêt">
           <input className="input" value={form.city_name} onChange={(e) => setForm({ ...form, city_name: e.target.value })} />
@@ -207,9 +208,9 @@ export function FormEditRouteStop({ routeId, stop, onSuccess }: { routeId: numbe
           <input type="number" className="input" value={form.fare_from_origin} onChange={(e) => setForm({ ...form, fare_from_origin: e.target.value })} />
         </Field>
       </div>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-purple-600 px-3 py-2 text-sm font-semibold text-white">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Enregistrement...' : 'Enregistrer les modifications'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -239,7 +240,7 @@ export function FormCreateStation({ onSuccess }: FormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
       <div className="grid grid-cols-2 gap-3">
         <Field label="Nom de la gare" description="Ex: Gare d'Adjamé">
           <input className="input" placeholder="Gare d'Adjamé" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
@@ -248,9 +249,9 @@ export function FormCreateStation({ onSuccess }: FormProps) {
           <input className="input" placeholder="Abidjan" value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} />
         </Field>
       </div>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-emerald-600 px-3 py-2 text-sm font-semibold text-white">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Création...' : 'Créer la gare'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -280,7 +281,7 @@ export function FormEditStation({ station, onSuccess }: { station: Station; onSu
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
       <div className="grid grid-cols-2 gap-3">
         <Field label="Nom de la gare">
           <input className="input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
@@ -289,13 +290,13 @@ export function FormEditStation({ station, onSuccess }: { station: Station; onSu
           <input className="input" value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} />
         </Field>
       </div>
-      <label className="flex items-center gap-2 text-xs text-slate-400">
+      <label className="flex items-center gap-2 text-xs text-ink-secondary">
         <input type="checkbox" checked={form.is_active} onChange={(e) => setForm({ ...form, is_active: e.target.checked })} />
         Gare active
       </label>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-emerald-600 px-3 py-2 text-sm font-semibold text-white">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Enregistrement...' : 'Enregistrer les modifications'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -328,7 +329,7 @@ export function FormCreateGate({ onSuccess }: FormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
       <div className="grid grid-cols-2 gap-3">
         <Field label="Gare">
           <select className="input" value={form.station_id} onChange={(e) => setForm({ ...form, station_id: e.target.value })}>
@@ -342,9 +343,9 @@ export function FormCreateGate({ onSuccess }: FormProps) {
           <input className="input" placeholder="Q1" value={form.gate_code} onChange={(e) => setForm({ ...form, gate_code: e.target.value })} />
         </Field>
       </div>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Création...' : 'Créer le quai'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -377,7 +378,7 @@ export function FormEditGate({ gate, onSuccess }: { gate: BoardingGate; onSucces
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
       <div className="grid grid-cols-2 gap-3">
         <Field label="Gare">
           <select className="input" value={form.station_id} onChange={(e) => setForm({ ...form, station_id: e.target.value })}>
@@ -390,13 +391,13 @@ export function FormEditGate({ gate, onSuccess }: { gate: BoardingGate; onSucces
           <input className="input" value={form.gate_code} onChange={(e) => setForm({ ...form, gate_code: e.target.value })} />
         </Field>
       </div>
-      <label className="flex items-center gap-2 text-xs text-slate-400">
+      <label className="flex items-center gap-2 text-xs text-ink-secondary">
         <input type="checkbox" checked={form.is_active} onChange={(e) => setForm({ ...form, is_active: e.target.checked })} />
         Quai actif (utilisable pour l'attribution automatique)
       </label>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Enregistrement...' : 'Enregistrer les modifications'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -448,7 +449,7 @@ export function FormCreateDeparture({ onSuccess }: FormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
       <div className="grid grid-cols-2 gap-3">
         <Field label="Ligne">
           <select className="input" value={form.route_id} onChange={(e) => setForm({ ...form, route_id: e.target.value })}>
@@ -503,9 +504,9 @@ export function FormCreateDeparture({ onSuccess }: FormProps) {
       <Field label="Notes" description="Optionnel">
         <textarea className="input min-h-[90px]" placeholder="Remarques diverses..." value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} />
       </Field>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-emerald-600 px-3 py-2 text-sm font-semibold text-white">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Création...' : 'Créer le départ'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -576,9 +577,9 @@ export function FormEditDeparture({ departure, onSuccess }: { departure: Departu
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
       {!isScheduled && (
-        <p className="text-[11px] text-ink-secondary bg-slate-900/40 rounded-lg px-3 py-2">
+        <p className="text-[11px] text-ink-secondary bg-secondary rounded-lg px-3 py-2">
           Ce départ est {DEPARTURE_STATUS_LABELS[departure.status]?.toLowerCase() ?? departure.status} — seules les heures réelles et les notes restent modifiables.
         </p>
       )}
@@ -632,9 +633,9 @@ export function FormEditDeparture({ departure, onSuccess }: { departure: Departu
       <Field label="Notes" description="Optionnel">
         <textarea className="input min-h-[90px]" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} />
       </Field>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Enregistrement...' : 'Enregistrer les modifications'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -706,7 +707,7 @@ export function FormUpdateDepartureStatus({ onSuccess }: FormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
       <div className="grid grid-cols-2 gap-3">
         <Field label="Trajet">
           <select
@@ -751,7 +752,7 @@ export function FormUpdateDepartureStatus({ onSuccess }: FormProps) {
       </div>
 
       {selectedDeparture && allowedStatuses.length === 0 && (
-        <p className="text-xs text-ink-secondary bg-slate-900/40 rounded-lg px-3 py-2">
+        <p className="text-xs text-ink-secondary bg-secondary rounded-lg px-3 py-2">
           Ce départ est {DEPARTURE_STATUS_LABELS[selectedDeparture.status].toLowerCase()} — aucun changement de statut possible.
         </p>
       )}
@@ -783,13 +784,13 @@ export function FormUpdateDepartureStatus({ onSuccess }: FormProps) {
         </>
       )}
 
-      <button
+      <Button
         type="submit"
         disabled={loading || !selectedDeparture || allowedStatuses.length === 0}
-        className="w-full rounded-lg bg-amber-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50"
+        className="w-full"
       >
         {loading ? 'Mise à jour...' : 'Mettre à jour'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -831,7 +832,7 @@ export function FormChangeDepartureStatus({ departure, onSuccess }: FormProps & 
 
   if (allowedStatuses.length === 0) {
     return (
-      <p className="text-xs text-ink-secondary bg-slate-900/40 rounded-lg px-3 py-2">
+      <p className="text-xs text-ink-secondary bg-secondary rounded-lg px-3 py-2">
         Ce départ est {DEPARTURE_STATUS_LABELS[departure.status]?.toLowerCase() ?? departure.status} — aucun changement de statut possible.
       </p>
     );
@@ -839,7 +840,7 @@ export function FormChangeDepartureStatus({ departure, onSuccess }: FormProps & 
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
       <Field label="Nouveau statut">
         <select className="input" value={status} onChange={(e) => setStatus(e.target.value)}>
           {allowedStatuses.map(s => (
@@ -862,13 +863,13 @@ export function FormChangeDepartureStatus({ departure, onSuccess }: FormProps & 
           <input type="datetime-local" className="input" value={actualArrival} onChange={(e) => setActualArrival(e.target.value)} />
         </Field>
       )}
-      <button
+      <Button
         type="submit"
         disabled={loading}
-        className="w-full rounded-lg bg-amber-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50"
+        className="w-full"
       >
         {loading ? 'Mise à jour...' : 'Mettre à jour'}
-      </button>
+      </Button>
     </form>
   );
 }

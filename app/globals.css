@@ -5,16 +5,51 @@
   --font-family-syne: 'Syne', sans-serif;
   --font-family-mono: 'JetBrains Mono', monospace;
 
+  /* Conservés pour compatibilité avec le code pas encore migré (classes
+     bg-navy-900 etc. encore présentes dans beaucoup d'écrans). Ne plus les
+     utiliser dans du nouveau code : voir les jetons sémantiques ci-dessous. */
   --color-navy-900: #060A14;
   --color-navy-800: #080D1A;
   --color-navy-700: #0D1525;
 
-  /* Jeton texte secondaire — remplace text-slate-500 (4,16:1) et
-     text-slate-600 (2,6:1), tous deux sous le seuil AA (4,5:1) sur fond
-     navy-900. slate-400 donne 7,7:1 sur ce même fond (calcul WCAG), marge
-     de sécurité confortable plutôt qu'un ajustement minimal au seuil.
-     Voir docs/audit-interface.md d'amanistore pour la méthode. */
-  --color-ink-secondary: #94A3B8;
+  /* Refonte vers un style clair (validée avec captures d'écran réelles avant
+     application) : fond quasi-blanc, une seule couleur de bouton plein
+     (bleu) dans tout le système — "destructive" est un contour rouge, pas un
+     remplissage, pour rester le seul repère de danger sans réintroduire une
+     deuxième couleur de bouton plein. Les badges, eux, restent multicolores
+     (code couleur de statut). Contrastes recalculés pour fond clair selon la
+     même méthode qu'avant (marge confortable au-dessus du seuil AA 4,5:1) —
+     voir docs/audit-interface.md d'amanistore. */
+  --color-background: #F8FAFC; /* slate-50 */
+  --color-foreground: #0F172A; /* slate-900 — 17,9:1 sur slate-50 */
+
+  --color-card: #FFFFFF;
+  --color-card-foreground: #0F172A;
+
+  --color-border: #E2E8F0; /* slate-200 */
+  --color-input: #E2E8F0;
+  --color-ring: #2563EB; /* blue-600 */
+
+  --color-primary: #2563EB; /* blue-600 */
+  --color-primary-hover: #1D4ED8; /* blue-700 — plus foncé au survol sur fond clair */
+  --color-primary-foreground: #FFFFFF;
+
+  --color-secondary: #F1F5F9; /* slate-100 */
+  --color-secondary-foreground: #334155; /* slate-700 */
+
+  /* "success" n'est plus une couleur de bouton distincte (voir button.tsx) ;
+     conservé pour les badges de statut (ex. "Payé"). */
+  --color-success: #059669; /* emerald-600 */
+  --color-success-hover: #047857; /* emerald-700 */
+  --color-success-foreground: #FFFFFF;
+
+  --color-destructive: #DC2626; /* red-600 — contour/texte, jamais de fond plein */
+  --color-destructive-hover: #B91C1C; /* red-700 */
+  --color-destructive-foreground: #FFFFFF;
+
+  --color-muted: #F1F5F9; /* slate-100 */
+  --color-muted-foreground: #475569; /* slate-600 — 7,5:1 sur slate-50, marge confortable au-dessus du seuil AA */
+  --color-ink-secondary: #475569; /* = muted-foreground, alias historique */
 }
 
 :root {
@@ -35,8 +70,8 @@ code, pre, .mono {
 /* Scrollbar */
 ::-webkit-scrollbar { width: 4px; height: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 2px; }
-::-webkit-scrollbar-thumb:hover { background: #334155; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 2px; } /* slate-300 */
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; } /* slate-400 */
 
 /* Pulse live dot */
 @keyframes pulse-dot {
@@ -63,21 +98,37 @@ code, pre, .mono {
   .input {
     display: block;
     width: 100%;
-    background-color: rgba(30, 41, 59, 0.6); /* slate-800/60 */
-    border: 1px solid #334155; /* slate-700 */
-    color: #cbd5e1; /* slate-300 */
-    font-size: 0.75rem;
-    line-height: 1.25rem;
+    background-color: var(--color-card); /* blanc */
+    border: 1px solid var(--color-border);
+    color: var(--color-foreground);
+    /* 16px (pas 12px) : sous ce seuil, Safari iOS zoome l'écran au focus du
+       champ — gênant sur mobile. Padding ajusté pour une hauteur totale
+       ≥44px (24+20+2px de bordure = 46px), cible tactile minimale. */
+    font-size: 1rem;
+    line-height: 1.5rem;
     border-radius: 0.5rem;
-    padding: 0.5rem 0.75rem;
+    padding: 0.625rem 0.875rem;
     transition: border-color 0.15s ease, background-color 0.15s ease;
   }
-  .input::placeholder { color: #475569; } /* slate-600 */
+  .input::placeholder { color: #94A3B8; } /* slate-400 */
   .input:focus {
     outline: none;
-    background-color: rgb(15, 23, 42);
-    border-color: rgba(59, 130, 246, 0.5); /* blue-500/50 */
+    background-color: var(--color-card);
+    border-color: var(--color-primary);
   }
   .input:disabled { opacity: 0.5; cursor: not-allowed; }
   select.input { cursor: pointer; }
+}
+
+/* 44px par défaut sur tout bouton brut non encore migré vers <Button>
+   (voir docs/audit-interface.md d'amanistore). .btn-compact (24px, minimum
+   WCAG 2.5.8) reste l'exception ciblée pour les icônes d'édition/suppression
+   imbriquées dans des lignes de tableau dense. */
+@layer base {
+  button {
+    min-height: 2.75rem;
+  }
+  button.btn-compact {
+    min-height: 1.5rem;
+  }
 }

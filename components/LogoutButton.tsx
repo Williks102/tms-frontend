@@ -19,8 +19,8 @@ export default function LogoutButton() {
   return (
     <div className="flex items-center gap-2 px-2">
       {/* Avatar */}
-      <div className="w-6 h-6 rounded-full bg-slate-700 flex items-center justify-center flex-shrink-0">
-        <span className="text-[10px] text-slate-400 font-bold font-[family-name:var(--font-syne)]">
+      <div className="w-6 h-6 rounded-full bg-secondary flex items-center justify-center flex-shrink-0">
+        <span className="text-[10px] text-secondary-foreground font-bold font-[family-name:var(--font-syne)]">
           {user?.name?.[0] ?? 'M'}
         </span>
       </div>
@@ -30,7 +30,7 @@ export default function LogoutButton() {
           bascule lg: ici non plus */}
       <div className="flex flex-1 items-center justify-between min-w-0">
         <div className="min-w-0">
-          <p className="text-[11px] text-slate-400 font-semibold font-[family-name:var(--font-syne)] truncate">
+          <p className="text-[11px] text-foreground font-semibold font-[family-name:var(--font-syne)] truncate">
             {user?.name ?? 'Manager'}
           </p>
           <p className="text-[9px] text-ink-secondary font-[family-name:var(--font-mono)] truncate">
@@ -40,7 +40,7 @@ export default function LogoutButton() {
         <button
           onClick={() => logout()}
           title="Se déconnecter"
-          className="ml-2 p-1.5 rounded-lg text-ink-secondary hover:text-red-400 hover:bg-red-500/10 transition-all flex-shrink-0"
+          className="ml-2 p-1.5 rounded-lg text-ink-secondary hover:text-destructive hover:bg-destructive/10 transition-all flex-shrink-0"
         >
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />

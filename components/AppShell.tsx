@@ -47,11 +47,11 @@ export default function AppShell({ sidebar, children }: {
 
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Barre mobile avec bouton hamburger — masquée à partir de lg */}
-        <div className="lg:hidden h-14 flex-shrink-0 flex items-center px-4 border-b border-slate-800/60 bg-[#080D1A]">
+        <div className="lg:hidden h-14 flex-shrink-0 flex items-center px-4 border-b border-border bg-card">
           <button
             onClick={() => setMobileOpen(true)}
             aria-label="Ouvrir le menu"
-            className="p-1.5 -ml-1.5 text-slate-400 hover:text-white"
+            className="p-1.5 -ml-1.5 text-ink-secondary hover:text-foreground"
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               <line x1="3" y1="6" x2="21" y2="6" />
@@ -59,7 +59,7 @@ export default function AppShell({ sidebar, children }: {
               <line x1="3" y1="18" x2="21" y2="18" />
             </svg>
           </button>
-          <span className="ml-3 text-xs font-black text-white tracking-wider font-[family-name:var(--font-syne)]">
+          <span className="ml-3 text-xs font-black text-foreground tracking-wider font-[family-name:var(--font-syne)]">
             {APP_SHORT_CODE}
           </span>
         </div>

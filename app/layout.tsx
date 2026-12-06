@@ -4,6 +4,11 @@ import { cookies } from 'next/headers';
 import { Syne, JetBrains_Mono } from 'next/font/google';
 import { PAGE_ACCESS, isKnownRole } from '@/lib/pageAccess';
 import { APP_NAME, APP_REGION, APP_SHORT_CODE } from '@/lib/branding';
+import {
+  LayoutDashboard, CalendarRange, Bus, UserRound, Fuel, TriangleAlert, Ticket,
+  Users, Calculator, Package, Truck, ShieldCheck, ClipboardList, Car, Wallet,
+  Camera, Lock, type LucideIcon,
+} from 'lucide-react';
 import './globals.css';
 
 const syne = Syne({
@@ -29,24 +34,24 @@ async function Sidebar() {
   const roleRaw     = cookieStore.get('tms_role')?.value;
   const role        = isKnownRole(roleRaw) ? roleRaw : undefined;
 
-  const allNavLinks = [
-    { href: '/dashboard', icon: '◈', label: 'Dashboard'  },
-    { href: '/planning',  icon: '⊞', label: 'Planning'   },
-    { href: '/vehicles',  icon: '🚌', label: 'Véhicules'  },
-    { href: '/drivers',   icon: '◉', label: 'Chauffeurs' },
-    { href: '/fuel',      icon: '⛽', label: 'Carburant'  },
-    { href: '/incidents', icon: '⚡', label: 'Incidents'  },
-    { href: '/tickets',   icon: '🎫', label: 'Billets'    },
-    { href: '/hr',            icon: '🧑‍💼', label: 'RH'           },
-    { href: '/comptabilite',  icon: '📊', label: 'Comptabilité' },
-    { href: '/colis',         icon: '📦', label: 'Colis'        },
-    { href: '/fret',          icon: '🚛', label: 'Fret'         },
-    { href: '/audit',         icon: '🛡️', label: 'Audit'        },
-    { href: '/mes-saisies',   icon: '📝', label: 'Mes saisies'  },
-    { href: '/driver',        icon: '🚐', label: 'Mon espace'   },
-    { href: '/caisse',        icon: '💰', label: 'Ma caisse'    },
-    { href: '/controle',      icon: '📷', label: 'Contrôle'     },
-    { href: '/super-admin',   icon: '🔐', label: 'Super Admin'  },
+  const allNavLinks: { href: string; icon: LucideIcon; label: string }[] = [
+    { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard'  },
+    { href: '/planning',  icon: CalendarRange,   label: 'Planning'   },
+    { href: '/vehicles',  icon: Bus,             label: 'Véhicules'  },
+    { href: '/drivers',   icon: UserRound,       label: 'Chauffeurs' },
+    { href: '/fuel',      icon: Fuel,            label: 'Carburant'  },
+    { href: '/incidents', icon: TriangleAlert,   label: 'Incidents'  },
+    { href: '/tickets',   icon: Ticket,          label: 'Billets'    },
+    { href: '/hr',            icon: Users,          label: 'RH'           },
+    { href: '/comptabilite',  icon: Calculator,     label: 'Comptabilité' },
+    { href: '/colis',         icon: Package,        label: 'Colis'        },
+    { href: '/fret',          icon: Truck,          label: 'Fret'         },
+    { href: '/audit',         icon: ShieldCheck,    label: 'Audit'        },
+    { href: '/mes-saisies',   icon: ClipboardList,  label: 'Mes saisies'  },
+    { href: '/driver',        icon: Car,            label: 'Mon espace'   },
+    { href: '/caisse',        icon: Wallet,         label: 'Ma caisse'    },
+    { href: '/controle',      icon: Camera,         label: 'Contrôle'     },
+    { href: '/super-admin',   icon: Lock,           label: 'Super Admin'  },
   ];
 
   const navLinks = allNavLinks.filter(
@@ -54,15 +59,15 @@ async function Sidebar() {
   );
 
   return (
-    <aside className="w-56 h-full flex-shrink-0 border-r border-slate-800/60 bg-[#080D1A] flex flex-col">
+    <aside className="w-56 h-full flex-shrink-0 border-r border-border bg-card flex flex-col">
       {/* Logo */}
-      <div className="h-14 flex items-center px-4 border-b border-slate-800/60">
+      <div className="h-14 flex items-center px-4 border-b border-border">
         <div className="flex items-center gap-3">
-          <div className="w-7 h-7 rounded-lg bg-blue-500 flex items-center justify-center flex-shrink-0">
-            <span className="text-white text-xs font-black font-[family-name:var(--font-syne)]">T</span>
+          <div className="w-7 h-7 rounded-lg bg-primary flex items-center justify-center flex-shrink-0">
+            <span className="text-primary-foreground text-xs font-black font-[family-name:var(--font-syne)]">T</span>
           </div>
           <div>
-            <p className="text-xs font-black text-white tracking-wider font-[family-name:var(--font-syne)]">
+            <p className="text-xs font-black text-foreground tracking-wider font-[family-name:var(--font-syne)]">
               {APP_SHORT_CODE}
             </p>
             <p className="text-[9px] text-ink-secondary font-[family-name:var(--font-mono)]">
@@ -78,9 +83,9 @@ async function Sidebar() {
           <a
             key={item.href}
             href={item.href}
-            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all text-ink-secondary hover:text-slate-300 hover:bg-slate-800/40"
+            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all text-ink-secondary hover:text-foreground hover:bg-secondary"
           >
-            <span className="text-base flex-shrink-0">{item.icon}</span>
+            <item.icon className="w-[18px] h-[18px] flex-shrink-0" strokeWidth={1.75} />
             <span className="font-[family-name:var(--font-syne)] font-semibold">
               {item.label}
             </span>
@@ -89,7 +94,7 @@ async function Sidebar() {
       </nav>
 
       {/* Footer sidebar avec notifications + logout */}
-      <div className="p-3 border-t border-slate-800/60 space-y-2">
+      <div className="p-3 border-t border-border space-y-2">
         <NotificationBell />
         <LogoutButton />
       </div>
@@ -106,7 +111,7 @@ import AppShell from '@/components/AppShell';
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" className={`${syne.variable} ${jetbrains.variable}`}>
-      <body className="bg-[#060A14] text-slate-300 antialiased">
+      <body className="bg-background text-foreground antialiased">
         {/* AppShell masque la sidebar sur /login (page publique, pas de rôle à afficher).
             print:hidden — les billets imprimables sont portés (portal) directement sous <body>,
             en dehors de ce wrapper, pour rester visibles à l'impression. */}
