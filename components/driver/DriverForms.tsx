@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { apiFetch } from '@/lib/api';
 import { Field } from '@/components/ui/Field';
+import { Button } from '@/components/ui/button';
 import { MyDeparture } from '@/hooks/useDriverSelf';
 
 interface DriverFormsProps {
@@ -61,7 +62,7 @@ export function FormReportMyIncident({ todayDepartures, onSuccess }: DriverForms
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
       <Field label="Départ concerné">
         <select className="input" value={form.departure_id} onChange={(e) => setForm({ ...form, departure_id: e.target.value })}>
           {withVehicle.map(d => (
@@ -97,9 +98,9 @@ export function FormReportMyIncident({ todayDepartures, onSuccess }: DriverForms
       <Field label="Lieu" description="Optionnel">
         <input className="input" value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} />
       </Field>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Envoi...' : 'Signaler l’incident'}
-      </button>
+      </Button>
     </form>
   );
 }

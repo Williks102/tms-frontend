@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { apiFetch } from '@/lib/api';
 import { Field } from '@/components/ui/Field';
+import { Button } from '@/components/ui/button';
 
 interface DriverFormsProps {
   onSuccess?: () => void;
@@ -43,7 +44,7 @@ export function FormCreateDriver({ onSuccess }: DriverFormsProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
       <div className="grid grid-cols-2 gap-3">
         <Field label="Numéro employé">
           <input required className="input" placeholder="Ex: EMP-042" value={form.employee_number} onChange={(e) => setForm({ ...form, employee_number: e.target.value })} />
@@ -73,9 +74,9 @@ export function FormCreateDriver({ onSuccess }: DriverFormsProps) {
           <input required type="date" className="input" value={form.hired_at} onChange={(e) => setForm({ ...form, hired_at: e.target.value })} />
         </Field>
       </div>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Création...' : 'Créer le chauffeur'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -116,7 +117,7 @@ export function FormUploadDriverDocument({ driverId, onSuccess }: { driverId: nu
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
       <Field label="Type de document">
         <select className="input" value={type} onChange={(e) => setType(e.target.value)}>
           <option value="license">Permis</option>
@@ -136,9 +137,9 @@ export function FormUploadDriverDocument({ driverId, onSuccess }: { driverId: nu
       <Field label="Date d'expiration" description="Optionnel">
         <input type="date" className="input" value={expiresAt} onChange={(e) => setExpiresAt(e.target.value)} />
       </Field>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Envoi...' : 'Enregistrer le document'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -168,7 +169,7 @@ export function FormChangeDriverStatus({ driverId, onSuccess }: { driverId: numb
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
       <Field label="Nouveau statut">
         <select className="input" value={status} onChange={(e) => setStatus(e.target.value)}>
           <option value="available">Disponible</option>
@@ -178,9 +179,9 @@ export function FormChangeDriverStatus({ driverId, onSuccess }: { driverId: numb
           <option value="suspended">Suspendu</option>
         </select>
       </Field>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Mise à jour...' : 'Mettre à jour'}
-      </button>
+      </Button>
     </form>
   );
 }
