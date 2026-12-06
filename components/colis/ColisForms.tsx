@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { apiFetch } from '@/lib/api';
 import { Field } from '@/components/ui/Field';
+import { Button } from '@/components/ui/button';
 import { useRoutes, useDepartures } from '@/hooks/usePlanning';
 import { Parcel, useParcelQuote } from '@/hooks/useColis';
 import { PrintParcelReceiptButton } from './PrintParcelReceiptButton';
@@ -81,28 +82,28 @@ export function FormRegisterParcel({ onSuccess }: ColisFormsProps) {
   if (created) {
     return (
       <div className="space-y-3">
-        <p className="text-xs text-emerald-400">Colis {created.tracking_number} enregistré avec succès</p>
-        <div className="bg-amber-500/10 border border-amber-500/20 rounded-lg p-3">
-          <p className="text-[11px] text-amber-400 mb-1">Code de retrait — à communiquer au destinataire :</p>
-          <p className="text-lg font-black text-white font-[family-name:var(--font-mono)] tracking-widest select-all">
+        <p className="text-xs text-emerald-700">Colis {created.tracking_number} enregistré avec succès</p>
+        <div className="bg-amber-50 border border-amber-200 rounded-lg p-3">
+          <p className="text-[11px] text-amber-700 mb-1">Code de retrait — à communiquer au destinataire :</p>
+          <p className="text-lg font-black text-foreground font-[family-name:var(--font-mono)] tracking-widest select-all">
             {created.pickup_code}
           </p>
         </div>
-        <PrintParcelReceiptButton parcel={created} className="w-full rounded-lg bg-slate-700 hover:bg-slate-600 px-3 py-2 text-sm font-semibold text-white text-center" />
-        <button
+        <PrintParcelReceiptButton parcel={created} className="w-full inline-flex items-center justify-center rounded-lg border border-border bg-transparent px-3 py-2 text-sm font-semibold text-foreground hover:bg-secondary text-center" />
+        <Button
           type="button"
           onClick={() => { setCreated(null); setForm({ ...form, departure_id: '', sender_name: '', sender_phone: '', recipient_name: '', recipient_phone: '', description: '', weight_kg: '', declared_value_fcfa: '' }); onSuccess?.(); }}
-          className="w-full rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white"
+          className="w-full"
         >
           Terminer
-        </button>
+        </Button>
       </div>
     );
   }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-red-400">{message}</p>}
+      {message && <p className="text-xs text-red-700">{message}</p>}
 
       <div className="grid grid-cols-2 gap-3">
         <Field label="Trajet">
@@ -125,7 +126,7 @@ export function FormRegisterParcel({ onSuccess }: ColisFormsProps) {
 
       {selectedDeparture && (
         cargoRemaining === null ? (
-          <p className="text-[11px] text-amber-500 bg-amber-500/10 border border-amber-500/20 rounded-lg px-3 py-2">
+          <p className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
             Ce véhicule n&apos;a pas de capacité fret configurée — impossible d&apos;enregistrer un colis sur ce départ.
           </p>
         ) : (
@@ -169,7 +170,7 @@ export function FormRegisterParcel({ onSuccess }: ColisFormsProps) {
       </Field>
 
       <Field label="Qui paie le transport ?">
-        <div className="flex gap-4 text-xs text-slate-300">
+        <div className="flex gap-4 text-xs text-foreground">
           <label className="flex items-center gap-1.5">
             <input type="radio" checked={form.payment_responsibility === 'expediteur'} onChange={() => setForm({ ...form, payment_responsibility: 'expediteur' })} />
             Expéditeur (port payé)
@@ -182,14 +183,14 @@ export function FormRegisterParcel({ onSuccess }: ColisFormsProps) {
       </Field>
 
       {quote && (
-        <div className="text-xs rounded-lg px-3 py-2 bg-slate-800/60 text-slate-300">
-          Transport: {formatFCFA(quote.transport_fee_fcfa)} — Assurance: {formatFCFA(quote.insurance_fee_fcfa)} — <span className="font-bold text-white">Total: {formatFCFA(quote.total_fee_fcfa)}</span>
+        <div className="text-xs rounded-lg px-3 py-2 bg-secondary text-foreground">
+          Transport: {formatFCFA(quote.transport_fee_fcfa)} — Assurance: {formatFCFA(quote.insurance_fee_fcfa)} — <span className="font-bold text-foreground">Total: {formatFCFA(quote.total_fee_fcfa)}</span>
         </div>
       )}
 
-      <button type="submit" disabled={loading || !form.departure_id || cargoRemaining === null} className="w-full rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">
+      <Button type="submit" disabled={loading || !form.departure_id || cargoRemaining === null} className="w-full">
         {loading ? 'Enregistrement...' : 'Enregistrer le colis'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -219,18 +220,18 @@ export function FormReleaseParcel({ parcel, onSuccess }: ColisFormsProps & { par
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-red-400">{message}</p>}
+      {message && <p className="text-xs text-red-700">{message}</p>}
       {parcel.payment_responsibility === 'destinataire' && parcel.payment_status === 'pending' && (
-        <p className="text-[11px] text-amber-400 bg-amber-500/10 border border-amber-500/20 rounded-lg px-3 py-2">
+        <p className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
           Port dû — {formatFCFA(parcel.total_fee_fcfa)} à encaisser avant remise du colis.
         </p>
       )}
       <Field label="Code de retrait" description="Communiqué par l'expéditeur au destinataire — 6 chiffres">
         <input required maxLength={6} minLength={6} className="input font-[family-name:var(--font-mono)] tracking-widest" value={code} onChange={(e) => setCode(e.target.value)} />
       </Field>
-      <button type="submit" disabled={loading || code.length !== 6} className="w-full rounded-lg bg-emerald-600 hover:bg-emerald-500 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">
+      <Button type="submit" disabled={loading || code.length !== 6} className="w-full">
         {loading ? 'Vérification...' : 'Remettre le colis'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -260,13 +261,13 @@ export function FormCancelParcel({ parcel, onSuccess }: ColisFormsProps & { parc
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-red-400">{message}</p>}
+      {message && <p className="text-xs text-red-700">{message}</p>}
       <Field label="Motif de l'annulation" description="Obligatoire — minimum 5 caractères">
         <textarea required minLength={5} className="input" rows={2} value={reason} onChange={(e) => setReason(e.target.value)} />
       </Field>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-red-600 hover:bg-red-500 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">
+      <Button type="submit" variant="destructive" disabled={loading} className="w-full">
         {loading ? 'Annulation...' : 'Annuler le colis'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -297,7 +298,7 @@ export function FormParcelException({ parcel, onSuccess }: ColisFormsProps & { p
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-red-400">{message}</p>}
+      {message && <p className="text-xs text-red-700">{message}</p>}
       <Field label="Statut">
         <select className="input" value={status} onChange={(e) => setStatus(e.target.value as 'retourne' | 'perdu')}>
           <option value="retourne">Retourné (non réclamé)</option>
@@ -307,9 +308,9 @@ export function FormParcelException({ parcel, onSuccess }: ColisFormsProps & { p
       <Field label="Motif" description="Obligatoire — minimum 5 caractères">
         <textarea required minLength={5} className="input" rows={2} value={reason} onChange={(e) => setReason(e.target.value)} />
       </Field>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-red-600 hover:bg-red-500 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Envoi...' : 'Mettre à jour le statut'}
-      </button>
+      </Button>
     </form>
   );
 }
