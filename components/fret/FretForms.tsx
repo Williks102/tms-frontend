@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { apiFetch } from '@/lib/api';
 import { Field } from '@/components/ui/Field';
+import { Button } from '@/components/ui/button';
 import { useVehicles } from '@/hooks/useVehicles';
 import { useDrivers } from '@/hooks/useDrivers';
 import { FreightClient, FreightShipment, FreightPricingSettings, useFreightQuote } from '@/hooks/useFret';
@@ -46,7 +47,7 @@ export function FormCreateFreightClient({ onSuccess }: FretFormsProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-red-400">{message}</p>}
+      {message && <p className="text-xs text-red-700">{message}</p>}
       <Field label="Nom de l'entreprise">
         <input required className="input" value={form.company_name} onChange={(e) => setForm({ ...form, company_name: e.target.value })} />
       </Field>
@@ -64,9 +65,9 @@ export function FormCreateFreightClient({ onSuccess }: FretFormsProps) {
       <Field label="Adresse" description="Optionnel">
         <textarea className="input" rows={2} value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} />
       </Field>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Création...' : 'Créer le client'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -111,7 +112,7 @@ export function FormCreateShipment({ clients, onSuccess }: FretFormsProps & { cl
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-red-400">{message}</p>}
+      {message && <p className="text-xs text-red-700">{message}</p>}
       <Field label="Client">
         <select required className="input" value={form.freight_client_id} onChange={(e) => setForm({ ...form, freight_client_id: e.target.value })}>
           <option value="">Choisir un client</option>
@@ -139,14 +140,14 @@ export function FormCreateShipment({ clients, onSuccess }: FretFormsProps & { cl
       </Field>
 
       {quote && (
-        <div className="text-xs rounded-lg px-3 py-2 bg-slate-800/60 text-slate-300">
-          Tarif estimé : <span className="font-bold text-white">{formatFCFA(quote.price_fcfa)}</span>
+        <div className="text-xs rounded-lg px-3 py-2 bg-secondary text-foreground">
+          Tarif estimé : <span className="font-bold text-foreground">{formatFCFA(quote.price_fcfa)}</span>
         </div>
       )}
 
-      <button type="submit" disabled={loading || !form.freight_client_id} className="w-full rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">
+      <Button type="submit" disabled={loading || !form.freight_client_id} className="w-full">
         {loading ? 'Création...' : "Créer l'expédition"}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -183,7 +184,7 @@ export function FormAssignShipment({ shipment, onSuccess }: FretFormsProps & { s
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-red-400">{message}</p>}
+      {message && <p className="text-xs text-red-700">{message}</p>}
       <Field label="Camion" description="Camions disponibles uniquement">
         <select required className="input" value={vehicleId} onChange={(e) => setVehicleId(e.target.value)}>
           <option value="">Choisir un camion</option>
@@ -196,9 +197,9 @@ export function FormAssignShipment({ shipment, onSuccess }: FretFormsProps & { s
           {drivers.map(d => <option key={d.id} value={d.id}>{d.first_name} {d.last_name}</option>)}
         </select>
       </Field>
-      <button type="submit" disabled={loading || !vehicleId} className="w-full rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">
+      <Button type="submit" disabled={loading || !vehicleId} className="w-full">
         {loading ? 'Affectation...' : 'Affecter'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -231,10 +232,10 @@ export function FormUpdateShipmentStatus({ shipment, onSuccess }: FretFormsProps
 
   return (
     <div className="space-y-2">
-      {message && <p className="text-xs text-red-400">{message}</p>}
-      <button onClick={handleClick} disabled={loading} className="w-full rounded-lg bg-emerald-600 hover:bg-emerald-500 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">
+      {message && <p className="text-xs text-red-700">{message}</p>}
+      <Button onClick={handleClick} disabled={loading} className="w-full">
         {loading ? '...' : label}
-      </button>
+      </Button>
     </div>
   );
 }
@@ -264,13 +265,13 @@ export function FormCancelShipment({ shipment, onSuccess }: FretFormsProps & { s
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-red-400">{message}</p>}
+      {message && <p className="text-xs text-red-700">{message}</p>}
       <Field label="Motif de l'annulation" description="Obligatoire — minimum 5 caractères">
         <textarea required minLength={5} className="input" rows={2} value={reason} onChange={(e) => setReason(e.target.value)} />
       </Field>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-red-600 hover:bg-red-500 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">
+      <Button type="submit" variant="destructive" disabled={loading} className="w-full">
         {loading ? 'Annulation...' : "Annuler l'expédition"}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -300,10 +301,10 @@ export function FormMarkPaid({ shipment, onSuccess }: FretFormsProps & { shipmen
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-red-400">{message}</p>}
-      <p className="text-xs text-slate-400">Montant à encaisser : <span className="font-bold text-white">{formatFCFA(shipment.price_fcfa)}</span></p>
+      {message && <p className="text-xs text-red-700">{message}</p>}
+      <p className="text-xs text-ink-secondary">Montant à encaisser : <span className="font-bold text-foreground">{formatFCFA(shipment.price_fcfa)}</span></p>
       <Field label="Compte de dépôt">
-        <div className="flex gap-4 text-xs text-slate-300">
+        <div className="flex gap-4 text-xs text-foreground">
           <label className="flex items-center gap-1.5">
             <input type="radio" checked={depositAccount === '571'} onChange={() => setDepositAccount('571')} />
             Caisse (571)
@@ -314,9 +315,9 @@ export function FormMarkPaid({ shipment, onSuccess }: FretFormsProps & { shipmen
           </label>
         </div>
       </Field>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-emerald-600 hover:bg-emerald-500 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Encaissement...' : 'Encaisser'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -350,16 +351,16 @@ export function FormUpdatePricingSettings({ settings, onSuccess }: FretFormsProp
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-red-400">{message}</p>}
+      {message && <p className="text-xs text-red-700">{message}</p>}
       <Field label="Tarif par tonne × km (FCFA)">
         <input required type="number" min={0} step={1} className="input" value={rate} onChange={(e) => setRate(e.target.value)} />
       </Field>
       <Field label="Plancher minimum (FCFA)" description="Montant minimum facturé, quel que soit le tonnage/distance">
         <input required type="number" min={0} step={1} className="input" value={minimum} onChange={(e) => setMinimum(e.target.value)} />
       </Field>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Enregistrement...' : 'Mettre à jour le tarif'}
-      </button>
+      </Button>
     </form>
   );
 }
