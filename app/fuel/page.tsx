@@ -390,12 +390,12 @@ function FuelSummaryPanel({ vouchers }: { vouchers: FuelVoucher[] }) {
   return (
     <div className="grid grid-cols-2 gap-3 mb-4">
       {[
-        { label: 'En attente',    value: pending,                       color: 'text-amber-700',   border: 'border-t-amber-500',   unit: 'bons'     },
-        { label: 'Anomalies',     value: anomalies,                     color: 'text-red-700',     border: 'border-t-red-500',     unit: 'alertes'  },
-        { label: 'Dépenses',      value: formatFCFA(totalCost),         color: 'text-emerald-700',  border: 'border-t-emerald-500',  unit: ''         },
-        { label: 'Conso moyenne', value: avgL100 > 0 ? `${avgL100.toFixed(1)}` : '—', color: 'text-foreground', border: 'border-t-border', unit: 'L/100km' },
+        { label: 'En attente',    value: pending,                       color: 'text-amber-700',   unit: 'bons'     },
+        { label: 'Anomalies',     value: anomalies,                     color: 'text-red-700',     unit: 'alertes'  },
+        { label: 'Dépenses',      value: formatFCFA(totalCost),         color: 'text-emerald-700', unit: ''         },
+        { label: 'Conso moyenne', value: avgL100 > 0 ? `${avgL100.toFixed(1)}` : '—', color: 'text-foreground', unit: 'L/100km' },
       ].map(kpi => (
-        <div key={kpi.label} className={`bg-card border border-border border-t-2 ${kpi.border} rounded-xl p-4`}>
+        <div key={kpi.label} className="bg-card border border-border rounded-xl p-4">
           <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-2 font-[family-name:var(--font-syne)]">
             {kpi.label}
           </p>

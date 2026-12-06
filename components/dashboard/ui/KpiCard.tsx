@@ -9,13 +9,13 @@ interface KpiCardProps {
   className?: string;
 }
 
-const colorMap: Record<string, { border: string; glow: string; text: string; bg: string }> = {
-  blue:   { border: 'border-t-blue-500',   glow: 'shadow-blue-500/10',   text: 'text-blue-700',   bg: 'bg-blue-50'   },
-  green:  { border: 'border-t-emerald-500', glow: 'shadow-emerald-500/10',text: 'text-emerald-700', bg: 'bg-emerald-50' },
-  orange: { border: 'border-t-orange-500',  glow: 'shadow-orange-500/10', text: 'text-orange-700',  bg: 'bg-orange-50'  },
-  red:    { border: 'border-t-red-500',     glow: 'shadow-red-500/10',    text: 'text-red-700',     bg: 'bg-red-50'     },
-  purple: { border: 'border-t-purple-500',  glow: 'shadow-purple-500/10', text: 'text-purple-700',  bg: 'bg-purple-50'  },
-  yellow: { border: 'border-t-yellow-500',  glow: 'shadow-yellow-500/10', text: 'text-yellow-700',  bg: 'bg-yellow-50'  },
+const colorMap: Record<string, { text: string; bg: string }> = {
+  blue:   { text: 'text-blue-700',    bg: 'bg-blue-50'    },
+  green:  { text: 'text-emerald-700', bg: 'bg-emerald-50' },
+  orange: { text: 'text-orange-700',  bg: 'bg-orange-50'  },
+  red:    { text: 'text-red-700',     bg: 'bg-red-50'     },
+  purple: { text: 'text-purple-700',  bg: 'bg-purple-50'  },
+  yellow: { text: 'text-yellow-700',  bg: 'bg-yellow-50'  },
 };
 
 export function KpiCard({ label, value, unit, icon, color, trend, className = '' }: KpiCardProps) {
@@ -23,8 +23,8 @@ export function KpiCard({ label, value, unit, icon, color, trend, className = ''
 
   return (
     <div className={`
-      bg-card border border-border border-t-2 ${c.border}
-      rounded-xl p-4 shadow-lg ${c.glow} ${className}
+      bg-card border border-border
+      rounded-xl p-4 shadow-sm ${className}
     `}>
       <div className="flex items-start justify-between mb-3">
         <span className="text-[10px] text-ink-secondary uppercase tracking-widest font-[family-name:var(--font-syne)]">

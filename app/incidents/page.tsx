@@ -328,12 +328,12 @@ function StatsPanel() {
         <>
           <div className="grid grid-cols-2 gap-3">
             {[
-              { label: 'Incidents ouverts', value: stats.open_count,     color: 'text-red-700',     border: 'border-t-red-500'    },
-              { label: 'Critiques actifs',  value: stats.critical_count, color: 'text-orange-700',   border: 'border-t-orange-500' },
-              { label: 'Ce mois',           value: stats.this_month,     color: 'text-blue-700',     border: 'border-t-blue-500'   },
-              { label: 'Résolution moy.',   value: stats.avg_resolution_hours ? `${Math.round(stats.avg_resolution_hours)}h` : '—', color: 'text-foreground', border: 'border-t-border' },
+              { label: 'Incidents ouverts', value: stats.open_count,     color: 'text-red-700' },
+              { label: 'Critiques actifs',  value: stats.critical_count, color: 'text-orange-700' },
+              { label: 'Ce mois',           value: stats.this_month,     color: 'text-blue-700' },
+              { label: 'Résolution moy.',   value: stats.avg_resolution_hours ? `${Math.round(stats.avg_resolution_hours)}h` : '—', color: 'text-foreground' },
             ].map(kpi => (
-              <div key={kpi.label} className={`bg-card border border-border border-t-2 ${kpi.border} rounded-xl p-4`}>
+              <div key={kpi.label} className="bg-card border border-border rounded-xl p-4">
                 <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-2 font-[family-name:var(--font-syne)]">
                   {kpi.label}
                 </p>
