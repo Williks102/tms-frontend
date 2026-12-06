@@ -33,7 +33,7 @@ const STATUS_CFG: Record<string, { label: string; dot: string; text: string; bg:
   scheduled: { label: 'Programmé',    dot: 'bg-sky-400',     text: 'text-sky-400',     bg: 'bg-sky-500/10',     border: 'border-sky-500/20'    },
   boarding:  { label: 'Embarquement', dot: 'bg-amber-400',   text: 'text-amber-400',   bg: 'bg-amber-500/10',   border: 'border-amber-500/20'  },
   departed:  { label: 'En route',     dot: 'bg-emerald-400', text: 'text-emerald-400', bg: 'bg-emerald-500/10', border: 'border-emerald-500/20'},
-  arrived:   { label: 'Arrivé',       dot: 'bg-slate-500',   text: 'text-slate-500',   bg: 'bg-slate-500/10',   border: 'border-slate-700'     },
+  arrived:   { label: 'Arrivé',       dot: 'bg-slate-500',   text: 'text-ink-secondary',   bg: 'bg-slate-500/10',   border: 'border-slate-700'     },
   cancelled: { label: 'Annulé',       dot: 'bg-red-500',     text: 'text-red-400',     bg: 'bg-red-500/10',     border: 'border-red-500/20'    },
 };
 
@@ -70,7 +70,7 @@ function RouteCard({ route, selected, onClick }: {
     >
       <div className="flex items-start justify-between gap-2 mb-2">
         <span className={`text-[10px] font-bold font-[family-name:var(--font-mono)] px-2 py-0.5 rounded
-          ${selected ? 'bg-blue-500/20 text-blue-400' : 'bg-slate-800 text-slate-500'}`}>
+          ${selected ? 'bg-blue-500/20 text-blue-400' : 'bg-slate-800 text-ink-secondary'}`}>
           {route.code}
         </span>
         {route.is_dynamic && (
@@ -84,7 +84,7 @@ function RouteCard({ route, selected, onClick }: {
         <span className="text-xs font-bold text-white font-[family-name:var(--font-syne)]">
           {route.origin_city}
         </span>
-        <span className="text-slate-600 text-xs">→</span>
+        <span className="text-ink-secondary text-xs">→</span>
         <span className="text-xs font-bold text-white font-[family-name:var(--font-syne)]">
           {route.destination_city}
         </span>
@@ -92,19 +92,19 @@ function RouteCard({ route, selected, onClick }: {
 
       <div className="grid grid-cols-3 gap-1 text-[10px]">
         <div>
-          <p className="text-slate-600">Distance</p>
+          <p className="text-ink-secondary">Distance</p>
           <p className="text-slate-300 font-[family-name:var(--font-mono)] font-medium mt-0.5">
             {route.distance_km} km
           </p>
         </div>
         <div>
-          <p className="text-slate-600">Durée</p>
+          <p className="text-ink-secondary">Durée</p>
           <p className="text-slate-300 font-[family-name:var(--font-mono)] font-medium mt-0.5">
             {durationLabel(route.estimated_duration_min)}
           </p>
         </div>
         <div>
-          <p className="text-slate-600">Tarif</p>
+          <p className="text-ink-secondary">Tarif</p>
           <p className="text-emerald-400 font-[family-name:var(--font-mono)] font-medium mt-0.5">
             {new Intl.NumberFormat('fr-FR').format(route.base_fare)} F
           </p>
@@ -150,7 +150,7 @@ function DepartureRow({ dep, canWrite, onEdit, onChangeStatus, selectable, selec
           <p className="text-base font-bold text-white font-[family-name:var(--font-mono)]">
             {formatTime(dep.departure_datetime)}
           </p>
-          <p className="text-[10px] text-slate-600">
+          <p className="text-[10px] text-ink-secondary">
             {formatDate(dep.departure_datetime)}
           </p>
         </div>
@@ -165,12 +165,12 @@ function DepartureRow({ dep, canWrite, onEdit, onChangeStatus, selectable, selec
           </p>
           <div className="flex items-center gap-3 mt-0.5">
             {dep.vehicle && (
-              <span className="text-[11px] text-slate-500 font-[family-name:var(--font-mono)]">
+              <span className="text-[11px] text-ink-secondary font-[family-name:var(--font-mono)]">
                 {dep.vehicle.plate_number}
               </span>
             )}
             {dep.driver && (
-              <span className="text-[11px] text-slate-500">
+              <span className="text-[11px] text-ink-secondary">
                 {dep.driver.full_name}
               </span>
             )}
@@ -188,7 +188,7 @@ function DepartureRow({ dep, canWrite, onEdit, onChangeStatus, selectable, selec
           {dep.delay_minutes && dep.delay_minutes > 0 ? (
             <p className="text-[10px] text-amber-500">+{dep.delay_minutes}min</p>
           ) : (
-            <p className="text-[10px] text-slate-600">ETA</p>
+            <p className="text-[10px] text-ink-secondary">ETA</p>
           )}
         </div>
 
@@ -214,7 +214,7 @@ function DepartureRow({ dep, canWrite, onEdit, onChangeStatus, selectable, selec
         </div>
 
         {/* Expand arrow */}
-        <span className={`text-slate-600 text-xs transition-transform flex-shrink-0 ${expanded ? 'rotate-180' : ''}`}>
+        <span className={`text-ink-secondary text-xs transition-transform flex-shrink-0 ${expanded ? 'rotate-180' : ''}`}>
           ▼
         </span>
       </button>
@@ -224,69 +224,69 @@ function DepartureRow({ dep, canWrite, onEdit, onChangeStatus, selectable, selec
         <div className="px-4 pb-4 pt-1 border-t border-slate-800/60 bg-slate-900/20">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs mt-3">
             <div>
-              <p className="text-slate-600 mb-1 uppercase tracking-wider text-[10px]">Embarquement prévu</p>
+              <p className="text-ink-secondary mb-1 uppercase tracking-wider text-[10px]">Embarquement prévu</p>
               <p className={`font-[family-name:var(--font-mono)] ${dep.boarding_due ? 'text-amber-400 font-bold' : 'text-slate-300'}`}>
                 {formatTime(dep.boarding_time)}
               </p>
             </div>
             <div>
-              <p className="text-slate-600 mb-1 uppercase tracking-wider text-[10px]">Départ prévu</p>
+              <p className="text-ink-secondary mb-1 uppercase tracking-wider text-[10px]">Départ prévu</p>
               <p className="text-slate-300 font-[family-name:var(--font-mono)]">
                 {formatTime(dep.departure_datetime)}
               </p>
             </div>
             <div>
-              <p className="text-slate-600 mb-1 uppercase tracking-wider text-[10px]">Départ réel</p>
-              <p className={`font-[family-name:var(--font-mono)] ${dep.actual_departure ? 'text-slate-300' : 'text-slate-600'}`}>
+              <p className="text-ink-secondary mb-1 uppercase tracking-wider text-[10px]">Départ réel</p>
+              <p className={`font-[family-name:var(--font-mono)] ${dep.actual_departure ? 'text-slate-300' : 'text-ink-secondary'}`}>
                 {formatTime(dep.actual_departure)}
               </p>
             </div>
             <div>
-              <p className="text-slate-600 mb-1 uppercase tracking-wider text-[10px]">Arrivée prévue</p>
+              <p className="text-ink-secondary mb-1 uppercase tracking-wider text-[10px]">Arrivée prévue</p>
               <p className="text-slate-300 font-[family-name:var(--font-mono)]">
                 {formatTime(dep.estimated_arrival)}
               </p>
             </div>
             <div>
-              <p className="text-slate-600 mb-1 uppercase tracking-wider text-[10px]">Arrivée réelle</p>
-              <p className={`font-[family-name:var(--font-mono)] ${dep.actual_arrival ? 'text-slate-300' : 'text-slate-600'}`}>
+              <p className="text-ink-secondary mb-1 uppercase tracking-wider text-[10px]">Arrivée réelle</p>
+              <p className={`font-[family-name:var(--font-mono)] ${dep.actual_arrival ? 'text-slate-300' : 'text-ink-secondary'}`}>
                 {formatTime(dep.actual_arrival)}
               </p>
             </div>
             {dep.vehicle && (
               <div>
-                <p className="text-slate-600 mb-1 uppercase tracking-wider text-[10px]">Véhicule</p>
+                <p className="text-ink-secondary mb-1 uppercase tracking-wider text-[10px]">Véhicule</p>
                 <p className="text-slate-300">{dep.vehicle.plate_number} · {dep.vehicle.model}</p>
-                <p className="text-slate-500 text-[10px]">{dep.vehicle.capacity} places</p>
+                <p className="text-ink-secondary text-[10px]">{dep.vehicle.capacity} places</p>
               </div>
             )}
             {dep.driver && (
               <div>
-                <p className="text-slate-600 mb-1 uppercase tracking-wider text-[10px]">Chauffeur</p>
+                <p className="text-ink-secondary mb-1 uppercase tracking-wider text-[10px]">Chauffeur</p>
                 <p className="text-slate-300">{dep.driver.full_name}</p>
-                <p className="text-slate-500 text-[10px] font-[family-name:var(--font-mono)]">{dep.driver.phone}</p>
+                <p className="text-ink-secondary text-[10px] font-[family-name:var(--font-mono)]">{dep.driver.phone}</p>
               </div>
             )}
             <div>
-              <p className="text-slate-600 mb-1 uppercase tracking-wider text-[10px]">Quai</p>
-              <p className={dep.boarding_gate ? 'text-blue-400 font-bold font-[family-name:var(--font-mono)]' : 'text-slate-600'}>
+              <p className="text-ink-secondary mb-1 uppercase tracking-wider text-[10px]">Quai</p>
+              <p className={dep.boarding_gate ? 'text-blue-400 font-bold font-[family-name:var(--font-mono)]' : 'text-ink-secondary'}>
                 {dep.boarding_gate || 'Non assigné'}
               </p>
             </div>
             <div>
-              <p className="text-slate-600 mb-1 uppercase tracking-wider text-[10px]">Places dispo</p>
+              <p className="text-ink-secondary mb-1 uppercase tracking-wider text-[10px]">Places dispo</p>
               <p className="text-slate-300 font-[family-name:var(--font-mono)]">{dep.seats_available}</p>
             </div>
             {dep.is_manual && (
               <div className="col-span-2">
-                <span className="text-[10px] bg-slate-800 text-slate-500 border border-slate-700 px-2 py-0.5 rounded-full">
+                <span className="text-[10px] bg-slate-800 text-ink-secondary border border-slate-700 px-2 py-0.5 rounded-full">
                   Départ créé manuellement
                 </span>
               </div>
             )}
             {dep.cancellation_reason && (
               <div className="col-span-4">
-                <p className="text-slate-600 mb-1 uppercase tracking-wider text-[10px]">Motif annulation</p>
+                <p className="text-ink-secondary mb-1 uppercase tracking-wider text-[10px]">Motif annulation</p>
                 <p className="text-red-400 text-xs">{dep.cancellation_reason}</p>
               </div>
             )}
@@ -471,7 +471,7 @@ export default function PlanningPage() {
           <h1 className="text-sm font-bold text-white tracking-widest uppercase font-[family-name:var(--font-syne)]">
             Planning
           </h1>
-          <p className="text-xs text-slate-600">Gestion des lignes et des départs</p>
+          <p className="text-xs text-ink-secondary">Gestion des lignes et des départs</p>
         </div>
 
         {/* Stats rapides */}
@@ -479,12 +479,12 @@ export default function PlanningPage() {
           {[
             { label: 'Total',     value: stats.total,     color: 'text-slate-400' },
             { label: 'En route',  value: stats.departed,  color: 'text-emerald-400' },
-            { label: 'Arrivés',   value: stats.arrived,   color: 'text-slate-500' },
+            { label: 'Arrivés',   value: stats.arrived,   color: 'text-ink-secondary' },
             { label: 'Annulés',   value: stats.cancelled, color: 'text-red-400' },
           ].map(s => (
             <div key={s.label} className="text-center px-3 border-l border-slate-800 first:border-0">
               <p className={`text-lg font-bold font-[family-name:var(--font-syne)] ${s.color}`}>{s.value}</p>
-              <p className="text-[10px] text-slate-600 uppercase tracking-wider">{s.label}</p>
+              <p className="text-[10px] text-ink-secondary uppercase tracking-wider">{s.label}</p>
             </div>
           ))}
         </div>
@@ -495,7 +495,7 @@ export default function PlanningPage() {
         {/* ── Sidebar lignes ── */}
         <aside className={`${mobileShowList ? 'flex' : 'hidden'} lg:flex flex-col w-full lg:w-72 flex-shrink-0 border-r border-slate-800/60 bg-[#080D1A]`}>
           <div className="p-4 border-b border-slate-800/60">
-            <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">
+            <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">
               Lignes actives
             </p>
             <button
@@ -503,7 +503,7 @@ export default function PlanningPage() {
               className={`w-full text-left px-3 py-2 rounded-lg text-xs transition-all mb-2 font-[family-name:var(--font-syne)]
                 ${!selectedRoute
                   ? 'bg-blue-500/10 text-blue-400 border border-blue-500/20'
-                  : 'text-slate-500 hover:text-slate-300 hover:bg-slate-800/40'
+                  : 'text-ink-secondary hover:text-slate-300 hover:bg-slate-800/40'
                 }`}
             >
               Toutes les lignes ({routes.length})
@@ -549,7 +549,7 @@ export default function PlanningPage() {
                 className={`px-4 py-2.5 text-xs font-bold uppercase tracking-wider border-b-2 transition-all font-[family-name:var(--font-syne)]
                   ${activeTab === tab.id
                     ? 'border-blue-400 text-blue-400'
-                    : 'border-transparent text-slate-500 hover:text-slate-300'
+                    : 'border-transparent text-ink-secondary hover:text-slate-300'
                   }`}
               >
                 {tab.label}
@@ -583,14 +583,14 @@ export default function PlanningPage() {
                       >
                         {bulkLoading ? 'Mise à jour...' : 'Ouvrir l\'embarquement'}
                       </button>
-                      <button onClick={() => setSelectedIds(new Set())} className="text-xs text-slate-500 hover:text-slate-300">
+                      <button onClick={() => setSelectedIds(new Set())} className="text-xs text-ink-secondary hover:text-slate-300">
                         Annuler
                       </button>
                     </div>
                   )}
                   {/* Date */}
                   <div className="flex items-center gap-2">
-                    <label className="text-[10px] text-slate-500 uppercase tracking-wider font-[family-name:var(--font-syne)]">
+                    <label className="text-[10px] text-ink-secondary uppercase tracking-wider font-[family-name:var(--font-syne)]">
                       Date
                     </label>
                     <input
@@ -603,7 +603,7 @@ export default function PlanningPage() {
 
                   {/* Statut */}
                   <div className="flex items-center gap-2">
-                    <label className="text-[10px] text-slate-500 uppercase tracking-wider font-[family-name:var(--font-syne)]">
+                    <label className="text-[10px] text-ink-secondary uppercase tracking-wider font-[family-name:var(--font-syne)]">
                       Statut
                     </label>
                     <select
@@ -632,7 +632,7 @@ export default function PlanningPage() {
                   </div>
 
                   {canWrite && scheduledVisible.length > 0 && (
-                    <label className="flex items-center gap-1.5 text-[11px] text-slate-500 cursor-pointer">
+                    <label className="flex items-center gap-1.5 text-[11px] text-ink-secondary cursor-pointer">
                       <input
                         type="checkbox"
                         checked={allScheduledSelected}
@@ -643,7 +643,7 @@ export default function PlanningPage() {
                     </label>
                   )}
 
-                  <span className="text-xs text-slate-600 font-[family-name:var(--font-mono)] ml-auto">
+                  <span className="text-xs text-ink-secondary font-[family-name:var(--font-mono)] ml-auto">
                     {filteredDepartures.length} résultat{filteredDepartures.length > 1 ? 's' : ''}
                   </span>
                 </div>
@@ -656,10 +656,10 @@ export default function PlanningPage() {
                 ) : filteredDepartures.length === 0 ? (
                   <div className="text-center py-20">
                     <p className="text-4xl mb-3">🚌</p>
-                    <p className="text-slate-500 text-sm font-[family-name:var(--font-syne)]">
+                    <p className="text-ink-secondary text-sm font-[family-name:var(--font-syne)]">
                       Aucun départ trouvé
                     </p>
-                    <p className="text-slate-600 text-xs mt-1">
+                    <p className="text-ink-secondary text-xs mt-1">
                       Modifiez les filtres ou changez la date
                     </p>
                   </div>
@@ -717,7 +717,7 @@ export default function PlanningPage() {
                         <span className={`text-[10px] px-2 py-1 rounded-full border font-bold uppercase tracking-wider
                           ${route.is_active
                             ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
-                            : 'bg-slate-800 text-slate-500 border-slate-700'
+                            : 'bg-slate-800 text-ink-secondary border-slate-700'
                           }`}>
                           {route.is_active ? 'Active' : 'Inactive'}
                         </span>
@@ -739,7 +739,7 @@ export default function PlanningPage() {
                         <div className="flex-1 flex items-center">
                           <div className="flex-1 h-px bg-slate-700 relative">
                             <div className="absolute inset-0 flex items-center justify-center">
-                              <span className="bg-[#060A14] px-2 text-[10px] text-slate-600 font-[family-name:var(--font-mono)]">
+                              <span className="bg-[#060A14] px-2 text-[10px] text-ink-secondary font-[family-name:var(--font-mono)]">
                                 {route.distance_km} km
                               </span>
                             </div>
@@ -759,43 +759,43 @@ export default function PlanningPage() {
                           <p className="text-sm font-bold text-white font-[family-name:var(--font-syne)]">
                             {durationLabel(route.estimated_duration_min)}
                           </p>
-                          <p className="text-[10px] text-slate-600 mt-0.5">Durée</p>
+                          <p className="text-[10px] text-ink-secondary mt-0.5">Durée</p>
                         </div>
                         <div className="bg-slate-900/40 rounded-lg p-2">
                           <p className="text-sm font-bold text-emerald-400 font-[family-name:var(--font-syne)]">
                             {new Intl.NumberFormat('fr-FR').format(route.base_fare)}
                           </p>
-                          <p className="text-[10px] text-slate-600 mt-0.5">Tarif FCFA</p>
+                          <p className="text-[10px] text-ink-secondary mt-0.5">Tarif FCFA</p>
                         </div>
                         <div className="bg-slate-900/40 rounded-lg p-2">
                           <p className="text-sm font-bold text-blue-400 font-[family-name:var(--font-syne)]">
                             {departures.filter(d => d.route.id === route.id).length}
                           </p>
-                          <p className="text-[10px] text-slate-600 mt-0.5">Départs/jour</p>
+                          <p className="text-[10px] text-ink-secondary mt-0.5">Départs/jour</p>
                         </div>
                       </div>
                       {/* Arrêts intermédiaires (lignes dynamiques uniquement) */}
                       {route.is_dynamic && (
                         <div className="mt-4 pt-4 border-t border-slate-800/60">
-                          <p className="text-[10px] text-slate-500 uppercase tracking-wider mb-2 font-[family-name:var(--font-syne)]">
+                          <p className="text-[10px] text-ink-secondary uppercase tracking-wider mb-2 font-[family-name:var(--font-syne)]">
                             Arrêts intermédiaires
                           </p>
                           {(route.stops ?? []).length === 0 ? (
-                            <p className="text-[11px] text-slate-600">Aucun arrêt défini</p>
+                            <p className="text-[11px] text-ink-secondary">Aucun arrêt défini</p>
                           ) : (
                             <div className="space-y-1.5">
                               {[...(route.stops ?? [])].sort((a, b) => a.stop_order - b.stop_order).map(stop => (
                                 <div key={stop.id} className="flex items-center justify-between gap-2 bg-slate-900/40 rounded-lg px-2.5 py-1.5">
                                   <div className="min-w-0">
                                     <span className="text-[11px] font-bold text-slate-300">{stop.stop_order}. {stop.city_name}</span>
-                                    <span className="text-[10px] text-slate-600 ml-2 font-[family-name:var(--font-mono)]">
+                                    <span className="text-[10px] text-ink-secondary ml-2 font-[family-name:var(--font-mono)]">
                                       {stop.distance_from_origin_km} km · {new Intl.NumberFormat('fr-FR').format(stop.fare_from_origin)} F
                                     </span>
                                   </div>
                                   {canWrite && (
                                     <div className="flex gap-1 flex-shrink-0">
-                                      <button onClick={() => setEditingStop({ routeId: route.id, stop })} className="text-[10px] text-slate-500 hover:text-blue-400 px-1.5">✎</button>
-                                      <button onClick={() => handleDeleteStop(route.id, stop)} className="text-[10px] text-slate-500 hover:text-red-400 px-1.5">✕</button>
+                                      <button onClick={() => setEditingStop({ routeId: route.id, stop })} className="text-[10px] text-ink-secondary hover:text-blue-400 px-1.5">✎</button>
+                                      <button onClick={() => handleDeleteStop(route.id, stop)} className="text-[10px] text-ink-secondary hover:text-red-400 px-1.5">✕</button>
                                     </div>
                                   )}
                                 </div>
@@ -832,7 +832,7 @@ export default function PlanningPage() {
               ) : stations.length === 0 ? (
                 <div className="text-center py-20">
                   <p className="text-4xl mb-3">🚉</p>
-                  <p className="text-slate-500 text-sm font-[family-name:var(--font-syne)]">Aucune gare définie</p>
+                  <p className="text-ink-secondary text-sm font-[family-name:var(--font-syne)]">Aucune gare définie</p>
                 </div>
               ) : (
                 <div className="space-y-5">
@@ -842,19 +842,19 @@ export default function PlanningPage() {
                         <div>
                           <p className="text-xs font-bold text-white font-[family-name:var(--font-syne)]">
                             {station.name}
-                            {!station.is_active && <span className="ml-2 text-[9px] text-slate-500 uppercase tracking-wider">Inactive</span>}
+                            {!station.is_active && <span className="ml-2 text-[9px] text-ink-secondary uppercase tracking-wider">Inactive</span>}
                           </p>
-                          <p className="text-[10px] text-slate-600 mt-0.5">{station.city}</p>
+                          <p className="text-[10px] text-ink-secondary mt-0.5">{station.city}</p>
                         </div>
                         {canWrite && (
                           <div className="flex gap-2">
-                            <button onClick={() => setEditingStation(station)} className="text-[10px] text-slate-500 hover:text-blue-400 px-1">✎</button>
-                            <button onClick={() => handleDeleteStation(station)} className="text-[10px] text-slate-500 hover:text-red-400 px-1">✕</button>
+                            <button onClick={() => setEditingStation(station)} className="text-[10px] text-ink-secondary hover:text-blue-400 px-1">✎</button>
+                            <button onClick={() => handleDeleteStation(station)} className="text-[10px] text-ink-secondary hover:text-red-400 px-1">✕</button>
                           </div>
                         )}
                       </div>
                       {(gatesByStationId[station.id] ?? []).length === 0 ? (
-                        <p className="text-[11px] text-slate-600">Aucun quai défini</p>
+                        <p className="text-[11px] text-ink-secondary">Aucun quai défini</p>
                       ) : (
                         <div className="flex flex-wrap gap-2">
                           {(gatesByStationId[station.id] ?? []).map(gate => (
@@ -862,16 +862,16 @@ export default function PlanningPage() {
                               key={gate.id}
                               className={`flex items-center gap-2 rounded-lg border px-3 py-2 ${gate.is_active ? 'border-blue-500/30 bg-blue-500/10' : 'border-slate-700 bg-slate-800/40'}`}
                             >
-                              <span className={`text-xs font-bold font-[family-name:var(--font-mono)] ${gate.is_active ? 'text-blue-400' : 'text-slate-500'}`}>
+                              <span className={`text-xs font-bold font-[family-name:var(--font-mono)] ${gate.is_active ? 'text-blue-400' : 'text-ink-secondary'}`}>
                                 {gate.gate_code}
                               </span>
                               {!gate.is_active && (
-                                <span className="text-[9px] text-slate-500 uppercase tracking-wider">Inactif</span>
+                                <span className="text-[9px] text-ink-secondary uppercase tracking-wider">Inactif</span>
                               )}
                               {canWrite && (
                                 <div className="flex gap-1 ml-1">
-                                  <button onClick={() => setEditingGate(gate)} className="text-[10px] text-slate-500 hover:text-blue-400 px-1">✎</button>
-                                  <button onClick={() => handleDeleteGate(gate)} className="text-[10px] text-slate-500 hover:text-red-400 px-1">✕</button>
+                                  <button onClick={() => setEditingGate(gate)} className="text-[10px] text-ink-secondary hover:text-blue-400 px-1">✎</button>
+                                  <button onClick={() => handleDeleteGate(gate)} className="text-[10px] text-ink-secondary hover:text-red-400 px-1">✕</button>
                                 </div>
                               )}
                             </div>
@@ -893,7 +893,7 @@ export default function PlanningPage() {
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-white">Créer une ligne</h3>
-                <p className="text-xs text-slate-500">Ajoutez une nouvelle ligne au réseau</p>
+                <p className="text-xs text-ink-secondary">Ajoutez une nouvelle ligne au réseau</p>
               </div>
               <button onClick={() => setShowCreateRoute(false)} className="text-sm text-slate-400">✕</button>
             </div>
@@ -908,7 +908,7 @@ export default function PlanningPage() {
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-white">Créer un départ</h3>
-                <p className="text-xs text-slate-500">Programmez un nouveau départ manuel</p>
+                <p className="text-xs text-ink-secondary">Programmez un nouveau départ manuel</p>
               </div>
               <button onClick={() => setShowCreateDeparture(false)} className="text-sm text-slate-400">✕</button>
             </div>
@@ -923,7 +923,7 @@ export default function PlanningPage() {
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-white">Mettre à jour un statut</h3>
-                <p className="text-xs text-slate-500">Changez l’état d’un départ</p>
+                <p className="text-xs text-ink-secondary">Changez l’état d’un départ</p>
               </div>
               <button onClick={() => setShowUpdateStatus(false)} className="text-sm text-slate-400">✕</button>
             </div>
@@ -938,7 +938,7 @@ export default function PlanningPage() {
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-white">Modifier le départ</h3>
-                <p className="text-xs text-slate-500">{editingDeparture.route.name}</p>
+                <p className="text-xs text-ink-secondary">{editingDeparture.route.name}</p>
               </div>
               <button onClick={() => setEditingDeparture(null)} className="text-sm text-slate-400">✕</button>
             </div>
@@ -953,7 +953,7 @@ export default function PlanningPage() {
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-white">Changer de statut</h3>
-                <p className="text-xs text-slate-500">{statusDeparture.route.name}</p>
+                <p className="text-xs text-ink-secondary">{statusDeparture.route.name}</p>
               </div>
               <button onClick={() => setStatusDeparture(null)} className="text-sm text-slate-400">✕</button>
             </div>
@@ -968,7 +968,7 @@ export default function PlanningPage() {
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-white">Ajouter un arrêt</h3>
-                <p className="text-xs text-slate-500">Ajoutez un point intermédiaire à une ligne dynamique</p>
+                <p className="text-xs text-ink-secondary">Ajoutez un point intermédiaire à une ligne dynamique</p>
               </div>
               <button onClick={() => { setShowStopForm(false); setSelectedRouteForStop(null); }} className="text-sm text-slate-400">✕</button>
             </div>
@@ -983,7 +983,7 @@ export default function PlanningPage() {
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-white">Modifier un arrêt</h3>
-                <p className="text-xs text-slate-500">{editingStop.stop.city_name}</p>
+                <p className="text-xs text-ink-secondary">{editingStop.stop.city_name}</p>
               </div>
               <button onClick={() => setEditingStop(null)} className="text-sm text-slate-400">✕</button>
             </div>
@@ -1002,7 +1002,7 @@ export default function PlanningPage() {
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-white">Créer un quai</h3>
-                <p className="text-xs text-slate-500">Ajoutez un quai d'embarquement à une gare</p>
+                <p className="text-xs text-ink-secondary">Ajoutez un quai d'embarquement à une gare</p>
               </div>
               <button onClick={() => setShowCreateGate(false)} className="text-sm text-slate-400">✕</button>
             </div>
@@ -1017,7 +1017,7 @@ export default function PlanningPage() {
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-white">Modifier un quai</h3>
-                <p className="text-xs text-slate-500">{editingGate.station?.name} · {editingGate.gate_code}</p>
+                <p className="text-xs text-ink-secondary">{editingGate.station?.name} · {editingGate.gate_code}</p>
               </div>
               <button onClick={() => setEditingGate(null)} className="text-sm text-slate-400">✕</button>
             </div>
@@ -1032,7 +1032,7 @@ export default function PlanningPage() {
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-white">Créer une gare</h3>
-                <p className="text-xs text-slate-500">Ajoutez une nouvelle gare routière</p>
+                <p className="text-xs text-ink-secondary">Ajoutez une nouvelle gare routière</p>
               </div>
               <button onClick={() => setShowCreateStation(false)} className="text-sm text-slate-400">✕</button>
             </div>
@@ -1047,7 +1047,7 @@ export default function PlanningPage() {
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-white">Modifier une gare</h3>
-                <p className="text-xs text-slate-500">{editingStation.name}</p>
+                <p className="text-xs text-ink-secondary">{editingStation.name}</p>
               </div>
               <button onClick={() => setEditingStation(null)} className="text-sm text-slate-400">✕</button>
             </div>

@@ -20,7 +20,7 @@ const LEAVE_STATUS_CFG: Record<string, { label: string; color: string; bg: strin
   pending:   { label: 'En attente', color: 'text-amber-400',   bg: 'bg-amber-500/10',   border: 'border-amber-500/20'   },
   approved:  { label: 'Approuvé',   color: 'text-emerald-400', bg: 'bg-emerald-500/10', border: 'border-emerald-500/20' },
   rejected:  { label: 'Refusé',     color: 'text-red-400',     bg: 'bg-red-500/10',     border: 'border-red-500/20'     },
-  cancelled: { label: 'Annulé',     color: 'text-slate-500',   bg: 'bg-slate-800/40',   border: 'border-slate-700'      },
+  cancelled: { label: 'Annulé',     color: 'text-ink-secondary',   bg: 'bg-slate-800/40',   border: 'border-slate-700'      },
 };
 
 const DISCIPLINARY_TYPE_LABEL: Record<string, string> = {
@@ -47,7 +47,7 @@ function Sk({ className = '' }: { className?: string }) {
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="bg-[#0A1020] border border-slate-800/60 rounded-xl p-4">
-      <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">{title}</p>
+      <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">{title}</p>
       {children}
     </div>
   );
@@ -61,7 +61,7 @@ function LeaveRow({ leave, canManage, onDecided }: { leave: LeaveRequest; canMan
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0">
           <p className="text-xs font-semibold text-slate-200 truncate">{employableName(leave.employable)}</p>
-          <p className="text-[11px] text-slate-500 mt-0.5">
+          <p className="text-[11px] text-ink-secondary mt-0.5">
             {LEAVE_TYPE_LABEL[leave.type]} · {formatDate(leave.start_date)} → {formatDate(leave.end_date)}
           </p>
         </div>
@@ -69,7 +69,7 @@ function LeaveRow({ leave, canManage, onDecided }: { leave: LeaveRequest; canMan
           {cfg.label}
         </span>
       </div>
-      {leave.reason && <p className="text-[11px] text-slate-600 mt-2">{leave.reason}</p>}
+      {leave.reason && <p className="text-[11px] text-ink-secondary mt-2">{leave.reason}</p>}
       {leave.decision_notes && <p className="text-[11px] text-red-400/80 mt-2">Motif refus: {leave.decision_notes}</p>}
       {canManage && leave.status === 'pending' && (
         <div className="mt-2">
@@ -98,7 +98,7 @@ function DashboardTab({ canManage }: { canManage: boolean }) {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <Panel title="Personnel">
           <p className="text-2xl font-bold text-white font-[family-name:var(--font-syne)]">{data.headcount.staff + data.headcount.drivers}</p>
-          <p className="text-[11px] text-slate-500 mt-1">{data.headcount.staff} staff · {data.headcount.drivers} chauffeurs</p>
+          <p className="text-[11px] text-ink-secondary mt-1">{data.headcount.staff} staff · {data.headcount.drivers} chauffeurs</p>
         </Panel>
         <Panel title="Congés en attente">
           <p className="text-2xl font-bold text-amber-400 font-[family-name:var(--font-syne)]">{data.leaves_pending.length}</p>
@@ -114,7 +114,7 @@ function DashboardTab({ canManage }: { canManage: boolean }) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Panel title="Congés en attente">
           {!data.leaves_pending.length ? (
-            <p className="text-slate-600 text-xs text-center py-6">Aucune demande en attente</p>
+            <p className="text-ink-secondary text-xs text-center py-6">Aucune demande en attente</p>
           ) : (
             <div className="space-y-2">
               {data.leaves_pending.map(l => <LeaveRow key={l.id} leave={l} canManage={canManage} onDecided={() => mutate()} />)}
@@ -124,7 +124,7 @@ function DashboardTab({ canManage }: { canManage: boolean }) {
 
         <Panel title="Contrats arrivant à échéance">
           {!data.contracts_expiring.length ? (
-            <p className="text-slate-600 text-xs text-center py-6">Aucun contrat concerné</p>
+            <p className="text-ink-secondary text-xs text-center py-6">Aucun contrat concerné</p>
           ) : (
             <div className="space-y-2">
               {data.contracts_expiring.map(c => (
@@ -139,7 +139,7 @@ function DashboardTab({ canManage }: { canManage: boolean }) {
 
         <Panel title="Documents chauffeurs expirant">
           {!data.documents_expiring.length ? (
-            <p className="text-slate-600 text-xs text-center py-6">Aucun document concerné</p>
+            <p className="text-ink-secondary text-xs text-center py-6">Aucun document concerné</p>
           ) : (
             <div className="space-y-2">
               {data.documents_expiring.map(d => (
@@ -154,14 +154,14 @@ function DashboardTab({ canManage }: { canManage: boolean }) {
 
         <Panel title="Disciplinaire récent">
           {!data.recent_disciplinary.length ? (
-            <p className="text-slate-600 text-xs text-center py-6">Aucun enregistrement</p>
+            <p className="text-ink-secondary text-xs text-center py-6">Aucun enregistrement</p>
           ) : (
             <div className="space-y-2">
               {data.recent_disciplinary.map(r => (
                 <div key={r.id} className="p-3 rounded-lg bg-slate-900/40 border border-slate-800/60">
                   <p className="text-xs font-semibold text-slate-300">{employableName(r.employable)} — {DISCIPLINARY_TYPE_LABEL[r.type]}</p>
-                  <p className="text-[11px] text-slate-600 mt-1">{r.description}</p>
-                  <p className="text-[10px] text-slate-600 mt-1">{formatDate(r.issued_at)}</p>
+                  <p className="text-[11px] text-ink-secondary mt-1">{r.description}</p>
+                  <p className="text-[10px] text-ink-secondary mt-1">{formatDate(r.issued_at)}</p>
                 </div>
               ))}
             </div>
@@ -186,9 +186,9 @@ function EmployeeDetailPanel({ type, id, canManage, onClose }: { type: Employabl
       <div className="flex items-start justify-between">
         <div>
           <h3 className="text-lg font-bold text-white font-[family-name:var(--font-syne)]">{name}</h3>
-          <p className="text-xs text-slate-500 mt-1">{type === 'driver' ? 'Chauffeur' : emp.role}</p>
+          <p className="text-xs text-ink-secondary mt-1">{type === 'driver' ? 'Chauffeur' : emp.role}</p>
         </div>
-        <button onClick={onClose} className="text-xs text-slate-500 hover:text-slate-300">Fermer ✕</button>
+        <button onClick={onClose} className="text-xs text-ink-secondary hover:text-slate-300">Fermer ✕</button>
       </div>
 
       {canManage && (
@@ -216,7 +216,7 @@ function EmployeeDetailPanel({ type, id, canManage, onClose }: { type: Employabl
 
       <Panel title="Historique des congés">
         {!emp.leave_requests?.length ? (
-          <p className="text-slate-600 text-xs text-center py-4">Aucun congé</p>
+          <p className="text-ink-secondary text-xs text-center py-4">Aucun congé</p>
         ) : (
           <div className="space-y-2">
             {emp.leave_requests.map((l: LeaveRequest) => {
@@ -234,14 +234,14 @@ function EmployeeDetailPanel({ type, id, canManage, onClose }: { type: Employabl
 
       <Panel title="Historique disciplinaire">
         {!emp.disciplinary_records?.length ? (
-          <p className="text-slate-600 text-xs text-center py-4">Aucun enregistrement</p>
+          <p className="text-ink-secondary text-xs text-center py-4">Aucun enregistrement</p>
         ) : (
           <div className="space-y-2">
             {emp.disciplinary_records.map((r: DisciplinaryRecord) => (
               <div key={r.id} className="p-2.5 rounded-lg bg-slate-900/40 border border-slate-800/60">
                 <p className="text-[11px] font-semibold text-slate-300">{DISCIPLINARY_TYPE_LABEL[r.type]}</p>
-                <p className="text-[11px] text-slate-600 mt-0.5">{r.description}</p>
-                <p className="text-[10px] text-slate-600 mt-1">{formatDate(r.issued_at)}</p>
+                <p className="text-[11px] text-ink-secondary mt-0.5">{r.description}</p>
+                <p className="text-[10px] text-ink-secondary mt-1">{formatDate(r.issued_at)}</p>
               </div>
             ))}
           </div>
@@ -300,12 +300,12 @@ function EmployeesTab({ canManage }: { canManage: boolean }) {
                 className={`w-full text-left p-3 rounded-xl border transition-all
                   ${selected?.type === e.type && selected?.id === e.id ? 'bg-indigo-500/10 border-indigo-500/30' : 'bg-[#080D1A] border-slate-800/60 hover:border-slate-700'}`}>
                 <p className="text-xs font-bold text-white truncate">{e.name}</p>
-                <p className="text-[11px] text-slate-500 mt-0.5">{e.role_or_position} · {e.contact}</p>
-                {e.contract_type && <p className="text-[10px] text-slate-600 mt-1">{e.contract_type.toUpperCase()}{e.contract_end_date ? ` — fin ${formatDate(e.contract_end_date)}` : ''}</p>}
+                <p className="text-[11px] text-ink-secondary mt-0.5">{e.role_or_position} · {e.contact}</p>
+                {e.contract_type && <p className="text-[10px] text-ink-secondary mt-1">{e.contract_type.toUpperCase()}{e.contract_end_date ? ` — fin ${formatDate(e.contract_end_date)}` : ''}</p>}
               </button>
             ))
           }
-          {!isLoading && !employees.length && <p className="text-slate-600 text-xs text-center py-8">Aucun résultat</p>}
+          {!isLoading && !employees.length && <p className="text-ink-secondary text-xs text-center py-8">Aucun résultat</p>}
         </div>
       </div>
       <div className={`${mobileShowList ? 'hidden' : 'block'} lg:block flex-1 overflow-y-auto`}>
@@ -319,7 +319,7 @@ function EmployeesTab({ canManage }: { canManage: boolean }) {
           <EmployeeDetailPanel type={selected.type} id={selected.id} canManage={canManage} onClose={() => { setSelected(null); setMobileShowList(true); }} />
         ) : (
           <div className="flex items-center justify-center h-full">
-            <p className="text-slate-500 text-sm">Sélectionner un employé</p>
+            <p className="text-ink-secondary text-sm">Sélectionner un employé</p>
           </div>
         )}
       </div>
@@ -330,7 +330,7 @@ function EmployeesTab({ canManage }: { canManage: boolean }) {
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-white">Nouveau membre du personnel</h3>
-                <p className="text-xs text-slate-500">Crée un compte de connexion et lui assigne un rôle</p>
+                <p className="text-xs text-ink-secondary">Crée un compte de connexion et lui assigne un rôle</p>
               </div>
               <button onClick={() => setShowCreateForm(false)} className="text-sm text-slate-400">✕</button>
             </div>
@@ -345,7 +345,7 @@ function EmployeesTab({ canManage }: { canManage: boolean }) {
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-white">Import CSV</h3>
-                <p className="text-xs text-slate-500">Création en masse de comptes personnel</p>
+                <p className="text-xs text-ink-secondary">Création en masse de comptes personnel</p>
               </div>
               <button onClick={() => setShowImportForm(false)} className="text-sm text-slate-400">✕</button>
             </div>
@@ -378,7 +378,7 @@ function LeavesTab({ canManage }: { canManage: boolean }) {
       {isLoading ? (
         <div className="space-y-2">{Array.from({ length: 5 }).map((_, i) => <Sk key={i} className="h-20" />)}</div>
       ) : !leaves.length ? (
-        <p className="text-slate-600 text-sm text-center py-12">Aucune demande de congé</p>
+        <p className="text-ink-secondary text-sm text-center py-12">Aucune demande de congé</p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {leaves.map(l => <LeaveRow key={l.id} leave={l} canManage={canManage} onDecided={() => mutate()} />)}
@@ -397,7 +397,7 @@ function DisciplinaryTab() {
       {isLoading ? (
         <div className="space-y-2">{Array.from({ length: 5 }).map((_, i) => <Sk key={i} className="h-20" />)}</div>
       ) : !records.length ? (
-        <p className="text-slate-600 text-sm text-center py-12">Aucun enregistrement disciplinaire</p>
+        <p className="text-ink-secondary text-sm text-center py-12">Aucun enregistrement disciplinaire</p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {records.map(r => (
@@ -408,8 +408,8 @@ function DisciplinaryTab() {
                   {DISCIPLINARY_TYPE_LABEL[r.type]}
                 </span>
               </div>
-              <p className="text-xs text-slate-500 mt-2">{r.description}</p>
-              <p className="text-[11px] text-slate-600 mt-2">Émis le {formatDate(r.issued_at)} par {r.issued_by?.name ?? '—'}</p>
+              <p className="text-xs text-ink-secondary mt-2">{r.description}</p>
+              <p className="text-[11px] text-ink-secondary mt-2">Émis le {formatDate(r.issued_at)} par {r.issued_by?.name ?? '—'}</p>
             </div>
           ))}
         </div>
@@ -435,7 +435,7 @@ export default function HrPage() {
       <header className="h-14 border-b border-slate-800/60 bg-[#080D1A] flex items-center px-4 sm:px-6">
         <div className="min-w-0">
           <h1 className="text-sm font-bold text-white tracking-widest uppercase font-[family-name:var(--font-syne)]">Ressources Humaines</h1>
-          <p className="text-xs text-slate-600 truncate hidden sm:block">Personnel, congés et suivi disciplinaire</p>
+          <p className="text-xs text-ink-secondary truncate hidden sm:block">Personnel, congés et suivi disciplinaire</p>
         </div>
       </header>
 
@@ -443,7 +443,7 @@ export default function HrPage() {
         {tabs.map(t => (
           <button key={t.id} onClick={() => setTab(t.id)}
             className={`px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 transition-all font-[family-name:var(--font-syne)] whitespace-nowrap
-              ${tab === t.id ? 'border-indigo-400 text-indigo-400' : 'border-transparent text-slate-500 hover:text-slate-300'}`}>
+              ${tab === t.id ? 'border-indigo-400 text-indigo-400' : 'border-transparent text-ink-secondary hover:text-slate-300'}`}>
             {t.label}
           </button>
         ))}

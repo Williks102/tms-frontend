@@ -29,7 +29,7 @@ const LEAVE_STATUS_CFG: Record<string, { label: string; color: string; bg: strin
   pending:   { label: 'En attente', color: 'text-amber-400',   bg: 'bg-amber-500/10',   border: 'border-amber-500/20'   },
   approved:  { label: 'Approuvé',   color: 'text-emerald-400', bg: 'bg-emerald-500/10', border: 'border-emerald-500/20' },
   rejected:  { label: 'Refusé',     color: 'text-red-400',     bg: 'bg-red-500/10',     border: 'border-red-500/20'     },
-  cancelled: { label: 'Annulé',     color: 'text-slate-500',   bg: 'bg-slate-800/40',   border: 'border-slate-700'      },
+  cancelled: { label: 'Annulé',     color: 'text-ink-secondary',   bg: 'bg-slate-800/40',   border: 'border-slate-700'      },
 };
 
 const STATUS_LABEL: Record<string, string> = {
@@ -73,7 +73,7 @@ function DepartureRow({ dep, onChanged }: { dep: MyDeparture; onChanged: () => v
           <p className="text-sm font-bold text-white font-[family-name:var(--font-syne)]">
             {dep.route ? `${dep.route.origin_city} → ${dep.route.destination_city}` : `Départ #${dep.id}`}
           </p>
-          <p className="text-xs text-slate-500 mt-0.5 font-[family-name:var(--font-mono)]">
+          <p className="text-xs text-ink-secondary mt-0.5 font-[family-name:var(--font-mono)]">
             {formatTime(dep.departure_datetime)} · {dep.vehicle?.plate_number ?? 'véhicule non assigné'}
             {dep.boarding_gate && ` · ${dep.boarding_gate}`}
           </p>
@@ -113,18 +113,18 @@ export default function DriverPage() {
       <header className="h-14 border-b border-slate-800/60 bg-[#080D1A] flex items-center px-4 sm:px-6">
         <div className="min-w-0">
           <h1 className="text-sm font-bold text-white tracking-widest uppercase font-[family-name:var(--font-syne)]">Mon espace</h1>
-          <p className="text-xs text-slate-600 truncate">{userName ?? 'Chauffeur'} · {new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+          <p className="text-xs text-ink-secondary truncate">{userName ?? 'Chauffeur'} · {new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
         </div>
       </header>
 
       <div className="p-4 sm:p-6 max-w-3xl mx-auto space-y-6">
         {/* Planning du jour */}
         <div>
-          <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">Mon planning du jour</p>
+          <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">Mon planning du jour</p>
           {isLoading ? (
             <div className="space-y-2">{Array.from({ length: 2 }).map((_, i) => <Sk key={i} className="h-24" />)}</div>
           ) : !departures.length ? (
-            <p className="text-slate-600 text-sm">Aucun départ prévu aujourd'hui</p>
+            <p className="text-ink-secondary text-sm">Aucun départ prévu aujourd'hui</p>
           ) : (
             <div className="space-y-2">
               {departures.map(d => <DepartureRow key={d.id} dep={d} onChanged={() => mutate()} />)}
@@ -135,7 +135,7 @@ export default function DriverPage() {
         {/* Signaler un incident */}
         <div className="bg-[#0A1020] border border-slate-800/60 rounded-xl p-4">
           <div className="flex items-center justify-between mb-3">
-            <p className="text-[10px] text-slate-500 uppercase tracking-widest font-[family-name:var(--font-syne)]">Signaler un incident</p>
+            <p className="text-[10px] text-ink-secondary uppercase tracking-widest font-[family-name:var(--font-syne)]">Signaler un incident</p>
             <button onClick={() => setShowIncidentForm(!showIncidentForm)}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${showIncidentForm ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-300'}`}>
               {showIncidentForm ? 'Annuler' : '+ Signaler'}
@@ -149,7 +149,7 @@ export default function DriverPage() {
         {/* Mes congés */}
         <div className="bg-[#0A1020] border border-slate-800/60 rounded-xl p-4">
           <div className="flex items-center justify-between mb-3">
-            <p className="text-[10px] text-slate-500 uppercase tracking-widest font-[family-name:var(--font-syne)]">Mes congés</p>
+            <p className="text-[10px] text-ink-secondary uppercase tracking-widest font-[family-name:var(--font-syne)]">Mes congés</p>
             <button onClick={() => setShowLeaveForm(!showLeaveForm)}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${showLeaveForm ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-300'}`}>
               {showLeaveForm ? 'Annuler' : 'Demander un congé'}
@@ -161,7 +161,7 @@ export default function DriverPage() {
             </div>
           )}
           {!leaves.length ? (
-            <p className="text-slate-600 text-xs">Aucune demande de congé</p>
+            <p className="text-ink-secondary text-xs">Aucune demande de congé</p>
           ) : (
             <div className="flex flex-wrap gap-2">
               {leaves.slice(0, 5).map((l: LeaveRequest) => {
@@ -178,18 +178,18 @@ export default function DriverPage() {
 
         {/* Mes scores */}
         <div className="bg-[#0A1020] border border-slate-800/60 rounded-xl p-4">
-          <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">Mes scores mensuels</p>
+          <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">Mes scores mensuels</p>
           {scoresLoading ? (
             <Sk className="h-16" />
           ) : !scores.length ? (
-            <p className="text-slate-600 text-xs">Aucun score enregistré pour l'instant</p>
+            <p className="text-ink-secondary text-xs">Aucun score enregistré pour l'instant</p>
           ) : (
             <div className="space-y-2">
               {scores.map(s => (
                 <div key={s.id} className="flex items-center justify-between text-xs bg-slate-900/40 rounded-lg px-3 py-2">
                   <span className="text-slate-400 font-[family-name:var(--font-syne)] capitalize">{formatMonth(s.month)}</span>
                   <div className="flex items-center gap-4 font-[family-name:var(--font-mono)]">
-                    <span className="text-slate-500">{s.trips_count} trajet{s.trips_count > 1 ? 's' : ''}</span>
+                    <span className="text-ink-secondary">{s.trips_count} trajet{s.trips_count > 1 ? 's' : ''}</span>
                     <span className={`font-bold ${s.avg_eco_score !== null && s.avg_eco_score >= 70 ? 'text-emerald-400' : s.avg_eco_score !== null && s.avg_eco_score >= 40 ? 'text-amber-400' : 'text-red-400'}`}>
                       {s.avg_eco_score !== null ? `${Math.round(s.avg_eco_score)}/100` : '—'}
                     </span>
@@ -203,11 +203,11 @@ export default function DriverPage() {
 
         {/* Mes bulletins de paie */}
         <div className="bg-[#0A1020] border border-slate-800/60 rounded-xl p-4">
-          <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">Mes bulletins de paie</p>
+          <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">Mes bulletins de paie</p>
           {payslipsLoading ? (
             <Sk className="h-16" />
           ) : !payslips.length ? (
-            <p className="text-slate-600 text-xs">Aucun bulletin validé pour l'instant</p>
+            <p className="text-ink-secondary text-xs">Aucun bulletin validé pour l'instant</p>
           ) : (
             <div className="space-y-2">
               {payslips.map(p => {

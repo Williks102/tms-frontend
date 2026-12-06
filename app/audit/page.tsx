@@ -40,7 +40,7 @@ export default function AuditPage() {
       <header className="h-14 border-b border-slate-800/60 bg-[#080D1A] flex items-center px-4 sm:px-6">
         <div className="min-w-0">
           <h1 className="text-sm font-bold text-white tracking-widest uppercase font-[family-name:var(--font-syne)]">Piste d&apos;audit</h1>
-          <p className="text-xs text-slate-600 truncate hidden sm:block">Historique des actions sensibles de l&apos;application</p>
+          <p className="text-xs text-ink-secondary truncate hidden sm:block">Historique des actions sensibles de l&apos;application</p>
         </div>
       </header>
 
@@ -60,7 +60,7 @@ export default function AuditPage() {
         {isLoading ? (
           <div className="space-y-2">{Array.from({ length: 8 }).map((_, i) => <Sk key={i} className="h-14" />)}</div>
         ) : !logs.length ? (
-          <p className="text-slate-600 text-sm text-center py-12">Aucune action enregistrée</p>
+          <p className="text-ink-secondary text-sm text-center py-12">Aucune action enregistrée</p>
         ) : (
           <div className="space-y-2">
             {logs.map((log) => (
@@ -69,10 +69,10 @@ export default function AuditPage() {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-xs font-mono text-indigo-400">{log.action}</p>
-                    <p className="text-[10px] text-slate-600 flex-shrink-0">{formatDateTime(log.created_at)}</p>
+                    <p className="text-[10px] text-ink-secondary flex-shrink-0">{formatDateTime(log.created_at)}</p>
                   </div>
                   <p className="text-xs text-slate-300 mt-0.5">{log.description}</p>
-                  <p className="text-[11px] text-slate-600 mt-0.5">{log.user?.name ?? 'Système'}</p>
+                  <p className="text-[11px] text-ink-secondary mt-0.5">{log.user?.name ?? 'Système'}</p>
                 </div>
               </div>
             ))}

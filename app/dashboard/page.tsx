@@ -16,7 +16,7 @@ const LEAVE_STATUS_CFG: Record<string, { label: string; color: string; bg: strin
   pending:   { label: 'En attente', color: 'text-amber-400',   bg: 'bg-amber-500/10',   border: 'border-amber-500/20'   },
   approved:  { label: 'Approuvé',   color: 'text-emerald-400', bg: 'bg-emerald-500/10', border: 'border-emerald-500/20' },
   rejected:  { label: 'Refusé',     color: 'text-red-400',     bg: 'bg-red-500/10',     border: 'border-red-500/20'     },
-  cancelled: { label: 'Annulé',     color: 'text-slate-500',   bg: 'bg-slate-800/40',   border: 'border-slate-700'      },
+  cancelled: { label: 'Annulé',     color: 'text-ink-secondary',   bg: 'bg-slate-800/40',   border: 'border-slate-700'      },
 };
 
 function formatShortDate(iso: string): string {
@@ -32,7 +32,7 @@ function MyLeaveCard() {
   return (
     <div className="bg-[#080D1A] border border-slate-800/60 rounded-xl p-4 mb-6">
       <div className="flex items-center justify-between mb-3">
-        <p className="text-[10px] text-slate-500 uppercase tracking-widest font-[family-name:var(--font-syne)]">Mes congés</p>
+        <p className="text-[10px] text-ink-secondary uppercase tracking-widest font-[family-name:var(--font-syne)]">Mes congés</p>
         <button onClick={() => setShowForm(!showForm)}
           className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${showForm ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-300'}`}>
           {showForm ? 'Annuler' : 'Demander un congé'}
@@ -48,7 +48,7 @@ function MyLeaveCard() {
       {isLoading ? (
         <div className="animate-pulse bg-slate-800/50 rounded-lg h-10" />
       ) : !leaves.length ? (
-        <p className="text-slate-600 text-xs">Aucune demande de congé</p>
+        <p className="text-ink-secondary text-xs">Aucune demande de congé</p>
       ) : (
         <div className="flex flex-wrap gap-2">
           {leaves.slice(0, 5).map((l: LeaveRequest) => {
@@ -84,7 +84,7 @@ function DepartureCard({ dep }: { dep: LiveDeparture }) {
           <p className="text-sm font-bold text-white font-[family-name:var(--font-syne)]">
             {dep.route}
           </p>
-          <p className="text-xs text-slate-500 mt-0.5 font-[family-name:var(--font-mono)]">
+          <p className="text-xs text-ink-secondary mt-0.5 font-[family-name:var(--font-mono)]">
             {dep.vehicle} · {dep.driver}
           </p>
         </div>
@@ -100,13 +100,13 @@ function DepartureCard({ dep }: { dep: LiveDeparture }) {
 
       <div className="flex items-center gap-4 text-xs">
         <div>
-          <span className="text-slate-600">Départ </span>
+          <span className="text-ink-secondary">Départ </span>
           <span className="text-slate-300 font-[family-name:var(--font-mono)]">
             {formatShortDate(dep.departure_datetime)} · {new Date(dep.departure_datetime).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}
           </span>
         </div>
         <div>
-          <span className="text-slate-600">ETA </span>
+          <span className="text-ink-secondary">ETA </span>
           <span className={`font-[family-name:var(--font-mono)] ${hasDelay ? 'text-orange-400' : 'text-slate-300'}`}>
             {new Date(dep.estimated_arrival).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}
             {hasDelay && ` +${dep.delay_minutes}min`}
@@ -151,7 +151,7 @@ function AlertRow({ alert }: { alert: Alert }) {
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 mb-1">
           <AlertBadge severity={alert.severity}>{alert.severity}</AlertBadge>
-          <span className="text-[10px] text-slate-600 font-[family-name:var(--font-mono)]">
+          <span className="text-[10px] text-ink-secondary font-[family-name:var(--font-mono)]">
             {timeAgo(alert.created_at)}
           </span>
         </div>
@@ -183,7 +183,7 @@ function RentabiliteRow({ line }: { line: any }) {
           <p className="text-sm font-bold text-white font-[family-name:var(--font-syne)]">
             {line.route_name}
           </p>
-          <p className="text-xs text-slate-600 font-[family-name:var(--font-mono)]">
+          <p className="text-xs text-ink-secondary font-[family-name:var(--font-mono)]">
             {line.departures_count} départ{line.departures_count > 1 ? 's' : ''}
           </p>
         </div>
@@ -208,19 +208,19 @@ function RentabiliteRow({ line }: { line: any }) {
       {/* Détail coûts */}
       <div className="grid grid-cols-3 gap-2 text-[10px]">
         <div>
-          <span className="text-slate-600">Revenus</span>
+          <span className="text-ink-secondary">Revenus</span>
           <p className="text-emerald-400 font-[family-name:var(--font-mono)] font-medium">
             {formatFCFA(line.revenue_fcfa)}
           </p>
         </div>
         <div>
-          <span className="text-slate-600">Carburant</span>
+          <span className="text-ink-secondary">Carburant</span>
           <p className="text-orange-400 font-[family-name:var(--font-mono)] font-medium">
             {formatFCFA(line.fuel_cost_fcfa)}
           </p>
         </div>
         <div>
-          <span className="text-slate-600">Chauffeur + Péage</span>
+          <span className="text-ink-secondary">Chauffeur + Péage</span>
           <p className="text-slate-400 font-[family-name:var(--font-mono)] font-medium">
             {formatFCFA(line.driver_cost_fcfa + line.toll_cost_fcfa)}
           </p>
@@ -248,7 +248,7 @@ export default function DashboardPage() {
           <h1 className="text-sm font-bold text-white tracking-widest uppercase font-[family-name:var(--font-syne)]">
             Tableau de bord
           </h1>
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-ink-secondary">
             {new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}
           </p>
         </div>
@@ -362,13 +362,13 @@ export default function DashboardPage() {
               },
             ].map((item) => (
               <div key={item.label} className={`bg-[#080D1A] border ${item.bg} rounded-xl p-4`}>
-                <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-2 font-[family-name:var(--font-syne)]">
+                <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-2 font-[family-name:var(--font-syne)]">
                   {item.label}
                 </p>
                 <p className={`text-2xl font-bold ${item.color} font-[family-name:var(--font-syne)]`}>
                   {item.value}
                 </p>
-                <p className="text-xs text-slate-600 mt-1">{item.sub}</p>
+                <p className="text-xs text-ink-secondary mt-1">{item.sub}</p>
               </div>
             ))}
           </div>
@@ -392,7 +392,7 @@ export default function DashboardPage() {
                   ? tab.red
                     ? 'border-red-400 text-red-400'
                     : 'border-blue-400 text-blue-400'
-                  : 'border-transparent text-slate-500 hover:text-slate-300'
+                  : 'border-transparent text-ink-secondary hover:text-slate-300'
                 }`}
             >
               {tab.label}
@@ -401,7 +401,7 @@ export default function DashboardPage() {
                   text-[10px] px-1.5 py-0.5 rounded font-[family-name:var(--font-mono)]
                   ${activeTab === tab.id
                     ? tab.red ? 'bg-red-500/20 text-red-400' : 'bg-blue-500/20 text-blue-400'
-                    : 'bg-slate-800 text-slate-500'
+                    : 'bg-slate-800 text-ink-secondary'
                   }
                 `}>
                   {tab.count}
@@ -420,7 +420,7 @@ export default function DashboardPage() {
               </div>
             ) : !live?.departures.length ? (
               <div className="text-center py-16">
-                <p className="text-slate-600 text-sm">Aucun départ en cours</p>
+                <p className="text-ink-secondary text-sm">Aucun départ en cours</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -439,7 +439,7 @@ export default function DashboardPage() {
               ].map((s) => (
                 <StatusDot key={s.status} status={s.status} />
               ))}
-              <span className="text-xs text-slate-600 ml-auto font-[family-name:var(--font-mono)]">
+              <span className="text-xs text-ink-secondary ml-auto font-[family-name:var(--font-mono)]">
                 Actualisation toutes les 8s
               </span>
             </div>
@@ -466,7 +466,7 @@ export default function DashboardPage() {
                       <p className={`text-2xl font-bold ${s.color} font-[family-name:var(--font-syne)]`}>
                         {s.count}
                       </p>
-                      <p className="text-[10px] text-slate-500 mt-0.5 uppercase tracking-wider">{s.label}</p>
+                      <p className="text-[10px] text-ink-secondary mt-0.5 uppercase tracking-wider">{s.label}</p>
                     </div>
                   ))}
                 </div>
@@ -475,7 +475,7 @@ export default function DashboardPage() {
                   <AlertRow key={alert.id} alert={alert} />
                 ))}
 
-                <p className="text-xs text-slate-600 text-center pt-2 font-[family-name:var(--font-mono)]">
+                <p className="text-xs text-ink-secondary text-center pt-2 font-[family-name:var(--font-mono)]">
                   5 alertes les plus récentes · Voir toutes → /alerts
                 </p>
               </>
@@ -501,10 +501,10 @@ export default function DashboardPage() {
                 {/* Total */}
                 <div className="bg-[#080D1A] border border-slate-700 rounded-xl p-4 flex items-center justify-between">
                   <div>
-                    <p className="text-xs text-slate-500 uppercase tracking-widest font-[family-name:var(--font-syne)]">
+                    <p className="text-xs text-ink-secondary uppercase tracking-widest font-[family-name:var(--font-syne)]">
                       Total aujourd'hui
                     </p>
-                    <p className="text-xs text-slate-600 mt-0.5">
+                    <p className="text-xs text-ink-secondary mt-0.5">
                       {rentabilite.lines.reduce((a, l) => a + l.departures_count, 0)} départs · {rentabilite.lines.length} lignes
                     </p>
                   </div>

@@ -8,6 +8,13 @@
   --color-navy-900: #060A14;
   --color-navy-800: #080D1A;
   --color-navy-700: #0D1525;
+
+  /* Jeton texte secondaire — remplace text-slate-500 (4,16:1) et
+     text-slate-600 (2,6:1), tous deux sous le seuil AA (4,5:1) sur fond
+     navy-900. slate-400 donne 7,7:1 sur ce même fond (calcul WCAG), marge
+     de sécurité confortable plutôt qu'un ajustement minimal au seuil.
+     Voir docs/audit-interface.md d'amanistore pour la méthode. */
+  --color-ink-secondary: #94A3B8;
 }
 
 :root {

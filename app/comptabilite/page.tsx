@@ -39,7 +39,7 @@ function Sk({ className = '' }: { className?: string }) {
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="bg-[#0A1020] border border-slate-800/60 rounded-xl p-4">
-      <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">{title}</p>
+      <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">{title}</p>
       {children}
     </div>
   );
@@ -52,7 +52,7 @@ function Modal({ title, subtitle, onClose, children }: { title: string; subtitle
         <div className="mb-4 flex items-center justify-between">
           <div>
             <h3 className="text-sm font-semibold text-white">{title}</h3>
-            {subtitle && <p className="text-xs text-slate-500">{subtitle}</p>}
+            {subtitle && <p className="text-xs text-ink-secondary">{subtitle}</p>}
           </div>
           <button onClick={onClose} className="text-sm text-slate-400">✕</button>
         </div>
@@ -80,19 +80,19 @@ function JournalsTab({ canWrite }: { canWrite: boolean }) {
       {isLoading ? (
         <div className="space-y-2">{Array.from({ length: 5 }).map((_, i) => <Sk key={i} className="h-16" />)}</div>
       ) : !entries.length ? (
-        <p className="text-slate-600 text-sm text-center py-12">Aucune écriture</p>
+        <p className="text-ink-secondary text-sm text-center py-12">Aucune écriture</p>
       ) : (
         <div className="space-y-2">
           {entries.map((e) => (
             <div key={e.id} className="p-3 rounded-lg bg-[#080D1A] border border-slate-800/60">
               <div className="flex items-center justify-between">
                 <p className="text-xs font-mono font-bold text-indigo-400">{e.reference}</p>
-                <p className="text-[11px] text-slate-500">{formatDate(e.entry_date)}</p>
+                <p className="text-[11px] text-ink-secondary">{formatDate(e.entry_date)}</p>
               </div>
               <p className="text-xs text-slate-300 mt-1">{e.label}</p>
               <div className="mt-2 space-y-1">
                 {e.lines?.map((l) => (
-                  <div key={l.id} className="flex justify-between text-[11px] text-slate-500">
+                  <div key={l.id} className="flex justify-between text-[11px] text-ink-secondary">
                     <span>{l.account?.code} {l.account?.label}</span>
                     <span className="font-mono">{l.debit > 0 ? formatFCFA(l.debit) : ''}{l.credit > 0 ? `(${formatFCFA(l.credit)})` : ''}</span>
                   </div>
@@ -131,16 +131,16 @@ function LedgerTab() {
       </select>
 
       {!accountId ? (
-        <p className="text-slate-600 text-sm text-center py-12">Sélectionnez un compte pour voir son grand livre</p>
+        <p className="text-ink-secondary text-sm text-center py-12">Sélectionnez un compte pour voir son grand livre</p>
       ) : isLoading ? (
         <div className="space-y-2">{Array.from({ length: 5 }).map((_, i) => <Sk key={i} className="h-10" />)}</div>
       ) : !data?.movements.length ? (
-        <p className="text-slate-600 text-sm text-center py-12">Aucun mouvement sur ce compte</p>
+        <p className="text-ink-secondary text-sm text-center py-12">Aucun mouvement sur ce compte</p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
-              <tr className="text-slate-500 border-b border-slate-800/60">
+              <tr className="text-ink-secondary border-b border-slate-800/60">
                 <th className="text-left py-2">Date</th>
                 <th className="text-left py-2">Référence</th>
                 <th className="text-left py-2">Libellé</th>
@@ -187,7 +187,7 @@ function BalanceTab() {
       <div className="overflow-x-auto">
         <table className="w-full text-xs">
           <thead>
-            <tr className="text-slate-500 border-b border-slate-800/60">
+            <tr className="text-ink-secondary border-b border-slate-800/60">
               <th className="text-left py-2">Compte</th>
               <th className="text-right py-2">Débit</th>
               <th className="text-right py-2">Crédit</th>
@@ -232,7 +232,7 @@ function FinancialStatesTab() {
               />
             </div>
             <div>
-              <p className="text-[11px] text-slate-500 mb-2">Charges (classe 6)</p>
+              <p className="text-[11px] text-ink-secondary mb-2">Charges (classe 6)</p>
               <div className="space-y-1">
                 {income.charges.lines.map((l) => (
                   <div key={l.account.id} className="flex justify-between text-xs text-slate-300">
@@ -243,7 +243,7 @@ function FinancialStatesTab() {
               <p className="text-xs font-bold text-white mt-2 pt-2 border-t border-slate-800/60">Total: {formatFCFA(income.charges.total)}</p>
             </div>
             <div>
-              <p className="text-[11px] text-slate-500 mb-2">Produits (classe 7)</p>
+              <p className="text-[11px] text-ink-secondary mb-2">Produits (classe 7)</p>
               <div className="space-y-1">
                 {income.produits.lines.map((l) => (
                   <div key={l.account.id} className="flex justify-between text-xs text-slate-300">
@@ -280,7 +280,7 @@ function FinancialStatesTab() {
               />
             </div>
             <div>
-              <p className="text-[11px] text-slate-500 mb-2">Trésorerie (classe 5)</p>
+              <p className="text-[11px] text-ink-secondary mb-2">Trésorerie (classe 5)</p>
               <div className="space-y-1">
                 {bilan.tresorerie.map((l) => (
                   <div key={l.account.id} className="flex justify-between text-xs text-slate-300">
@@ -290,7 +290,7 @@ function FinancialStatesTab() {
               </div>
             </div>
             <div>
-              <p className="text-[11px] text-slate-500 mb-2">Tiers (classe 4)</p>
+              <p className="text-[11px] text-ink-secondary mb-2">Tiers (classe 4)</p>
               <div className="space-y-1">
                 {bilan.tiers.map((l) => (
                   <div key={l.account.id} className="flex justify-between text-xs text-slate-300">
@@ -339,7 +339,7 @@ function CashVoucherRow({ voucher, canWrite, onChanged }: { voucher: CashVoucher
         <div className="min-w-0">
           <p className="text-xs font-mono font-bold text-indigo-400">{voucher.reference}</p>
           <p className="text-xs text-slate-300 mt-0.5 truncate">{voucher.label}</p>
-          <p className="text-[11px] text-slate-500 mt-0.5">
+          <p className="text-[11px] text-ink-secondary mt-0.5">
             {voucher.type === 'sortie' ? 'Sortie' : 'Entrée'} · {formatFCFA(voucher.amount_fcfa)}
             {voucher.beneficiary_name ? ` · ${voucher.beneficiary_name}` : ''}
           </p>
@@ -414,7 +414,7 @@ function CashVouchersTab({ canWrite }: { canWrite: boolean }) {
       {isLoading ? (
         <div className="space-y-2">{Array.from({ length: 5 }).map((_, i) => <Sk key={i} className="h-20" />)}</div>
       ) : !vouchers.length ? (
-        <p className="text-slate-600 text-sm text-center py-12">Aucun bon de caisse</p>
+        <p className="text-ink-secondary text-sm text-center py-12">Aucun bon de caisse</p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {vouchers.map((v) => <CashVoucherRow key={v.id} voucher={v} canWrite={canWrite} onChanged={() => mutate()} />)}
@@ -478,7 +478,7 @@ function PayslipRow({ payslip, canWrite, accounts, onChanged }: {
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0">
           <p className="text-xs font-bold text-white truncate">{employableName(payslip.employable)}</p>
-          <p className="text-[11px] text-slate-500 mt-0.5">
+          <p className="text-[11px] text-ink-secondary mt-0.5">
             {payslip.period} · Net: {formatFCFA(payslip.net_amount_fcfa)}
           </p>
         </div>
@@ -544,7 +544,7 @@ function PayrollTab({ canWrite }: { canWrite: boolean }) {
       {isLoading ? (
         <div className="space-y-2">{Array.from({ length: 5 }).map((_, i) => <Sk key={i} className="h-20" />)}</div>
       ) : !payslips.length ? (
-        <p className="text-slate-600 text-sm text-center py-12">Aucun bulletin</p>
+        <p className="text-ink-secondary text-sm text-center py-12">Aucun bulletin</p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {payslips.map((p) => (
@@ -631,7 +631,7 @@ function PayrollTaxBracketsTab({ canWrite }: { canWrite: boolean }) {
     <div className="overflow-x-auto">
       <table className="w-full text-xs">
         <thead>
-          <tr className="text-slate-500 border-b border-slate-800/60">
+          <tr className="text-ink-secondary border-b border-slate-800/60">
             <th className="text-left py-2">Tranche</th>
             <th className="text-right py-2">Min</th>
             <th className="text-right py-2">Max</th>
@@ -653,12 +653,12 @@ function PayrollTaxBracketsTab({ canWrite }: { canWrite: boolean }) {
       </div>
 
       <div>
-        <p className="text-[11px] text-slate-500 uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">CNPS — retraite (part salariale)</p>
+        <p className="text-[11px] text-ink-secondary uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">CNPS — retraite (part salariale)</p>
         {cnpsData ? renderTable(cnpsData.data, () => mutateCnps()) : <Sk className="h-16" />}
       </div>
 
       <div>
-        <p className="text-[11px] text-slate-500 uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">ITS — barème progressif (par part de quotient familial)</p>
+        <p className="text-[11px] text-ink-secondary uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">ITS — barème progressif (par part de quotient familial)</p>
         {itsData ? renderTable(itsData.data, () => mutateIts()) : <Sk className="h-16" />}
       </div>
     </div>
@@ -685,7 +685,7 @@ export default function ComptabilitePage() {
       <header className="h-14 border-b border-slate-800/60 bg-[#080D1A] flex items-center px-4 sm:px-6">
         <div className="min-w-0">
           <h1 className="text-sm font-bold text-white tracking-widest uppercase font-[family-name:var(--font-syne)]">Comptabilité</h1>
-          <p className="text-xs text-slate-600 truncate hidden sm:block">Plan comptable OHADA — écritures, bons de caisse, paie</p>
+          <p className="text-xs text-ink-secondary truncate hidden sm:block">Plan comptable OHADA — écritures, bons de caisse, paie</p>
         </div>
       </header>
 
@@ -693,7 +693,7 @@ export default function ComptabilitePage() {
         {tabs.map((t) => (
           <button key={t.id} onClick={() => setTab(t.id)}
             className={`px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 transition-all font-[family-name:var(--font-syne)] whitespace-nowrap
-              ${tab === t.id ? 'border-indigo-400 text-indigo-400' : 'border-transparent text-slate-500 hover:text-slate-300'}`}>
+              ${tab === t.id ? 'border-indigo-400 text-indigo-400' : 'border-transparent text-ink-secondary hover:text-slate-300'}`}>
             {t.label}
           </button>
         ))}

@@ -93,7 +93,7 @@ export function TicketScanner({ onDetect, disabled, placeholder }: {
         <video ref={videoRef} className="w-full h-full object-cover" muted playsInline />
         <canvas ref={canvasRef} className="hidden" />
         {!cameraReady && !cameraError && (
-          <div className="absolute inset-0 flex items-center justify-center text-xs text-slate-500">
+          <div className="absolute inset-0 flex items-center justify-center text-xs text-ink-secondary">
             Activation de la caméra...
           </div>
         )}

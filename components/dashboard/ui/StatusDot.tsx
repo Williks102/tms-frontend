@@ -16,7 +16,7 @@ export function StatusDot({ status }: StatusDotProps) {
   return (
     <span className="inline-flex items-center gap-1.5">
       <span className={`w-2 h-2 rounded-full ${cfg.color} ${cfg.pulse ? 'pulse-dot' : ''}`} />
-      <span className={`text-xs font-medium ${cfg.pulse ? 'text-slate-300' : 'text-slate-500'}`}>
+      <span className={`text-xs font-medium ${cfg.pulse ? 'text-slate-300' : 'text-ink-secondary'}`}>
         {cfg.label}
       </span>
     </span>

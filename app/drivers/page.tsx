@@ -30,7 +30,7 @@ const STATUS_CFG: Record<string, { label: string; dot: string; text: string; bg:
 };
 
 function scoreColor(s: number | null) {
-  if (s === null) return 'text-slate-500';
+  if (s === null) return 'text-ink-secondary';
   if (s >= 90) return 'text-emerald-400';
   if (s >= 75) return 'text-sky-400';
   if (s >= 50) return 'text-amber-400';
@@ -74,7 +74,7 @@ function EcoGauge({ score }: { score: number | null }) {
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
           <span className={`text-2xl font-bold font-[family-name:var(--font-syne)] ${scoreColor(score)}`}>{score ?? '—'}</span>
-          <span className="text-[9px] text-slate-600 uppercase tracking-wider">/ 100</span>
+          <span className="text-[9px] text-ink-secondary uppercase tracking-wider">/ 100</span>
         </div>
       </div>
       <p className={`text-xs font-semibold mt-1 font-[family-name:var(--font-syne)] ${scoreColor(score)}`}>{scoreLabel(score)}</p>
@@ -101,7 +101,7 @@ function DriverCard({ driver, selected, onClick }: { driver: Driver; selected: b
             <span className={`inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full border ${cfg.bg} ${cfg.text} ${cfg.border}`}>
               <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot}`} />{cfg.label}
             </span>
-            <span className="text-[10px] text-slate-600 font-[family-name:var(--font-mono)]">{driver.license_category}</span>
+            <span className="text-[10px] text-ink-secondary font-[family-name:var(--font-mono)]">{driver.license_category}</span>
             {docAlert && <span className="text-[10px] text-amber-500">⚠ Doc expire</span>}
           </div>
         </div>
@@ -135,7 +135,7 @@ function DriverPanel({ driverId }: { driverId: number }) {
               <span className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full border ${cfg.bg} ${cfg.text} ${cfg.border}`}>
                 <span className={`w-2 h-2 rounded-full ${cfg.dot}`} />{cfg.label}
               </span>
-              <span className="text-xs text-slate-500 font-[family-name:var(--font-mono)]">{driver.employee_number}</span>
+              <span className="text-xs text-ink-secondary font-[family-name:var(--font-mono)]">{driver.employee_number}</span>
               <span className="text-xs bg-slate-800 text-slate-400 border border-slate-700 px-2 py-0.5 rounded-full font-bold">Permis {driver.license_category}</span>
             </div>
           </div>
@@ -147,7 +147,7 @@ function DriverPanel({ driverId }: { driverId: number }) {
         {[{ id: 'overview', label: 'Profil' }, { id: 'trips', label: 'Voyages' }, { id: 'scores', label: 'Scores' }].map(t => (
           <button key={t.id} onClick={() => setTab(t.id as any)}
             className={`px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 transition-all font-[family-name:var(--font-syne)]
-              ${tab === t.id ? 'border-indigo-400 text-indigo-400' : 'border-transparent text-slate-500 hover:text-slate-300'}`}>
+              ${tab === t.id ? 'border-indigo-400 text-indigo-400' : 'border-transparent text-ink-secondary hover:text-slate-300'}`}>
             {t.label}
           </button>
         ))}
@@ -157,7 +157,7 @@ function DriverPanel({ driverId }: { driverId: number }) {
         {tab === 'overview' && (
           <div className="space-y-4">
             <div className="bg-[#0A1020] border border-slate-800/60 rounded-xl p-4">
-              <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">Informations</p>
+              <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">Informations</p>
               <div className="grid grid-cols-2 gap-4 text-xs">
                 {[
                   { label: 'Téléphone',   value: driver.phone },
@@ -166,7 +166,7 @@ function DriverPanel({ driverId }: { driverId: number }) {
                   { label: 'Catégorie',   value: `Permis ${driver.license_category}` },
                 ].map(item => (
                   <div key={item.label}>
-                    <p className="text-slate-600 mb-0.5">{item.label}</p>
+                    <p className="text-ink-secondary mb-0.5">{item.label}</p>
                     <p className="text-slate-300 font-[family-name:var(--font-mono)]">{item.value}</p>
                   </div>
                 ))}
@@ -174,7 +174,7 @@ function DriverPanel({ driverId }: { driverId: number }) {
             </div>
 
             <div className="bg-[#0A1020] border border-slate-800/60 rounded-xl p-4">
-              <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">Documents obligatoires</p>
+              <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">Documents obligatoires</p>
               <div className="space-y-3">
                 {[
                   { label: 'Permis de conduire', expires: driver.license_expires_at, days: licDays },
@@ -187,7 +187,7 @@ function DriverPanel({ driverId }: { driverId: number }) {
                       ${expired ? 'bg-red-500/10 border-red-500/20' : urgent ? 'bg-amber-500/10 border-amber-500/20' : 'bg-slate-900/40 border-slate-800/60'}`}>
                       <div>
                         <p className="text-xs font-semibold text-slate-300 font-[family-name:var(--font-syne)]">{doc.label}</p>
-                        <p className="text-[11px] text-slate-500 font-[family-name:var(--font-mono)] mt-0.5">Expire le {formatDate(doc.expires)}</p>
+                        <p className="text-[11px] text-ink-secondary font-[family-name:var(--font-mono)] mt-0.5">Expire le {formatDate(doc.expires)}</p>
                       </div>
                       <span className={`text-xs font-bold font-[family-name:var(--font-syne)] ${expired ? 'text-red-400' : urgent ? 'text-amber-400' : 'text-emerald-400'}`}>
                         {expired ? 'EXPIRÉ' : urgent ? `J−${doc.days}` : `✓ ${doc.days}j`}
@@ -203,7 +203,7 @@ function DriverPanel({ driverId }: { driverId: number }) {
         {tab === 'trips' && (
           <div className="space-y-3">
             {!driver.trip_stats?.length ? (
-              <div className="text-center py-12"><p className="text-slate-600 text-sm">Aucun voyage enregistré</p></div>
+              <div className="text-center py-12"><p className="text-ink-secondary text-sm">Aucun voyage enregistré</p></div>
             ) : (
               driver.trip_stats.map((stat: TripStat) => {
                 const ratio   = stat.fuel_theoretical_liters > 0 ? stat.fuel_consumed_liters / stat.fuel_theoretical_liters : 1;
@@ -213,33 +213,33 @@ function DriverPanel({ driverId }: { driverId: number }) {
                     <div className="flex items-center justify-between mb-3">
                       <div>
                         <p className="text-xs font-bold text-white font-[family-name:var(--font-syne)]">Départ #{stat.departure_id}</p>
-                        <p className="text-[11px] text-slate-500 font-[family-name:var(--font-mono)]">
+                        <p className="text-[11px] text-ink-secondary font-[family-name:var(--font-mono)]">
                           {new Date(stat.recorded_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}
                         </p>
                       </div>
                       {stat.eco_score !== null && (
                         <div className="text-center">
                           <p className={`text-xl font-bold font-[family-name:var(--font-syne)] ${scoreColor(stat.eco_score)}`}>{stat.eco_score}</p>
-                          <p className="text-[9px] text-slate-600 uppercase tracking-wider">éco-score</p>
+                          <p className="text-[9px] text-ink-secondary uppercase tracking-wider">éco-score</p>
                         </div>
                       )}
                     </div>
                     <div className="grid grid-cols-3 gap-2 text-[11px]">
                       <div className="bg-slate-900/40 rounded-lg p-2 text-center">
                         <p className="text-slate-300 font-bold font-[family-name:var(--font-mono)]">{stat.distance_km} km</p>
-                        <p className="text-slate-600 mt-0.5">Distance</p>
+                        <p className="text-ink-secondary mt-0.5">Distance</p>
                       </div>
                       <div className={`rounded-lg p-2 text-center ${overPct > 15 ? 'bg-red-500/10' : 'bg-slate-900/40'}`}>
                         <p className={`font-bold font-[family-name:var(--font-mono)] ${overPct > 15 ? 'text-red-400' : 'text-slate-300'}`}>
                           {stat.fuel_consumed_liters}L{overPct > 0 && <span className="text-[9px] ml-1">+{overPct}%</span>}
                         </p>
-                        <p className="text-slate-600 mt-0.5">Carburant</p>
+                        <p className="text-ink-secondary mt-0.5">Carburant</p>
                       </div>
                       <div className={`rounded-lg p-2 text-center ${stat.overspeed_events > 0 ? 'bg-amber-500/10' : 'bg-slate-900/40'}`}>
                         <p className={`font-bold font-[family-name:var(--font-mono)] ${stat.overspeed_events > 0 ? 'text-amber-400' : 'text-slate-300'}`}>
                           {stat.overspeed_events}
                         </p>
-                        <p className="text-slate-600 mt-0.5">Excès vitesse</p>
+                        <p className="text-ink-secondary mt-0.5">Excès vitesse</p>
                       </div>
                     </div>
                     {stat.eco_score !== null && (
@@ -257,7 +257,7 @@ function DriverPanel({ driverId }: { driverId: number }) {
         {tab === 'scores' && (
           <div className="space-y-3">
             {!driver.monthly_scores?.length ? (
-              <div className="text-center py-12"><p className="text-slate-600 text-sm">Aucun score mensuel disponible</p></div>
+              <div className="text-center py-12"><p className="text-ink-secondary text-sm">Aucun score mensuel disponible</p></div>
             ) : (
               driver.monthly_scores.map((score: MonthlyScore) => (
                 <div key={score.id} className="bg-[#0A1020] border border-slate-800/60 rounded-xl p-4">
@@ -266,11 +266,11 @@ function DriverPanel({ driverId }: { driverId: number }) {
                       <p className="text-sm font-bold text-white font-[family-name:var(--font-syne)]">
                         {new Date(score.month).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })}
                       </p>
-                      <p className="text-[11px] text-slate-500">{score.trips_count} voyage{score.trips_count > 1 ? 's' : ''} · {Math.round(score.total_distance_km).toLocaleString('fr-FR')} km</p>
+                      <p className="text-[11px] text-ink-secondary">{score.trips_count} voyage{score.trips_count > 1 ? 's' : ''} · {Math.round(score.total_distance_km).toLocaleString('fr-FR')} km</p>
                     </div>
                     <div className="text-right">
                       {score.rank && (
-                        <p className={`text-xl font-bold font-[family-name:var(--font-syne)] ${score.rank === 1 ? 'text-yellow-400' : score.rank === 2 ? 'text-slate-300' : score.rank === 3 ? 'text-amber-600' : 'text-slate-500'}`}>
+                        <p className={`text-xl font-bold font-[family-name:var(--font-syne)] ${score.rank === 1 ? 'text-yellow-400' : score.rank === 2 ? 'text-slate-300' : score.rank === 3 ? 'text-amber-600' : 'text-ink-secondary'}`}>
                           {score.rank === 1 ? '🥇' : score.rank === 2 ? '🥈' : score.rank === 3 ? '🥉' : `#${score.rank}`}
                         </p>
                       )}
@@ -279,17 +279,17 @@ function DriverPanel({ driverId }: { driverId: number }) {
                   </div>
                   <div className="grid grid-cols-3 gap-2 text-[11px]">
                     <div>
-                      <p className="text-slate-600">Économies</p>
+                      <p className="text-ink-secondary">Économies</p>
                       <p className={`font-[family-name:var(--font-mono)] font-bold mt-0.5 ${score.fuel_savings_liters > 0 ? 'text-emerald-400' : 'text-red-400'}`}>
                         {score.fuel_savings_liters > 0 ? '+' : ''}{score.fuel_savings_liters.toFixed(1)}L
                       </p>
                     </div>
                     <div>
-                      <p className="text-slate-600">Excès vitesse</p>
+                      <p className="text-ink-secondary">Excès vitesse</p>
                       <p className={`font-[family-name:var(--font-mono)] font-bold mt-0.5 ${score.total_overspeed_events > 0 ? 'text-amber-400' : 'text-emerald-400'}`}>{score.total_overspeed_events}</p>
                     </div>
                     <div>
-                      <p className="text-slate-600">Retard moy.</p>
+                      <p className="text-ink-secondary">Retard moy.</p>
                       <p className={`font-[family-name:var(--font-mono)] font-bold mt-0.5 ${score.avg_delay_min > 15 ? 'text-amber-400' : 'text-slate-300'}`}>{score.avg_delay_min.toFixed(0)}min</p>
                     </div>
                   </div>
@@ -320,13 +320,13 @@ function RankingPanel() {
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-sm font-bold text-white uppercase tracking-widest font-[family-name:var(--font-syne)]">Classement du mois</h3>
         {data?.month && (
-          <span className="text-xs text-slate-500 font-[family-name:var(--font-mono)]">
+          <span className="text-xs text-ink-secondary font-[family-name:var(--font-mono)]">
             {new Date(data.month).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })}
           </span>
         )}
       </div>
       {!scores.length ? (
-        <p className="text-slate-600 text-sm text-center py-8">Aucun classement disponible ce mois</p>
+        <p className="text-ink-secondary text-sm text-center py-8">Aucun classement disponible ce mois</p>
       ) : (
         <div className="space-y-2">
           {scores.map((s, i) => {
@@ -344,11 +344,11 @@ function RankingPanel() {
                   <p className="text-xs font-bold text-white font-[family-name:var(--font-syne)] truncate">
                     {s.driver ? fullName(s.driver) : 'Inconnu'}
                   </p>
-                  <p className="text-[10px] text-slate-500">{s.trips_count} voyages · {Math.round(s.total_distance_km).toLocaleString('fr-FR')} km</p>
+                  <p className="text-[10px] text-ink-secondary">{s.trips_count} voyages · {Math.round(s.total_distance_km).toLocaleString('fr-FR')} km</p>
                 </div>
                 <div className="text-right flex-shrink-0">
                   <p className={`text-sm font-bold font-[family-name:var(--font-syne)] ${scoreColor(s.avg_eco_score)}`}>{s.avg_eco_score ?? '—'}</p>
-                  <p className="text-[10px] text-slate-600">éco-score</p>
+                  <p className="text-[10px] text-ink-secondary">éco-score</p>
                 </div>
               </div>
             );
@@ -394,7 +394,7 @@ export default function DriversPage() {
       <header className="h-14 border-b border-slate-800/60 bg-[#080D1A] flex items-center px-4 sm:px-6 gap-4">
         <div className="min-w-0">
           <h1 className="text-sm font-bold text-white tracking-widest uppercase font-[family-name:var(--font-syne)]">Chauffeurs</h1>
-          <p className="text-xs text-slate-600 truncate hidden sm:block">Gestion des chauffeurs et scores de conduite</p>
+          <p className="text-xs text-ink-secondary truncate hidden sm:block">Gestion des chauffeurs et scores de conduite</p>
         </div>
         <div className="ml-auto hidden lg:flex items-center gap-1">
           {[
@@ -405,7 +405,7 @@ export default function DriversPage() {
           ].map(s => (
             <div key={s.label} className="text-center px-4 border-l border-slate-800 first:border-0">
               <p className={`text-xl font-bold font-[family-name:var(--font-syne)] ${s.color}`}>{s.value}</p>
-              <p className="text-[10px] text-slate-600 uppercase tracking-wider">{s.label}</p>
+              <p className="text-[10px] text-ink-secondary uppercase tracking-wider">{s.label}</p>
             </div>
           ))}
         </div>
@@ -453,7 +453,7 @@ export default function DriversPage() {
             }
           </div>
           <div className="p-3 border-t border-slate-800/60">
-            <p className="text-[11px] text-slate-600 text-center font-[family-name:var(--font-mono)]">
+            <p className="text-[11px] text-ink-secondary text-center font-[family-name:var(--font-mono)]">
               {filtered.length} / {drivers.length} chauffeur{drivers.length > 1 ? 's' : ''}
             </p>
           </div>
@@ -470,13 +470,13 @@ export default function DriversPage() {
           <div className="flex gap-1 px-4 sm:px-6 pt-4 border-b border-slate-800/60 bg-[#060A14]">
             <button onClick={() => setRightPanel('ranking')}
               className={`px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 transition-all font-[family-name:var(--font-syne)]
-                ${rightPanel === 'ranking' ? 'border-indigo-400 text-indigo-400' : 'border-transparent text-slate-500 hover:text-slate-300'}`}>
+                ${rightPanel === 'ranking' ? 'border-indigo-400 text-indigo-400' : 'border-transparent text-ink-secondary hover:text-slate-300'}`}>
               🏆 Classement
             </button>
             {selectedId && (
               <button onClick={() => setRightPanel('detail')}
                 className={`px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 transition-all font-[family-name:var(--font-syne)]
-                  ${rightPanel === 'detail' ? 'border-indigo-400 text-indigo-400' : 'border-transparent text-slate-500 hover:text-slate-300'}`}>
+                  ${rightPanel === 'detail' ? 'border-indigo-400 text-indigo-400' : 'border-transparent text-ink-secondary hover:text-slate-300'}`}>
                 👤 Profil
               </button>
             )}
@@ -488,7 +488,7 @@ export default function DriversPage() {
               <div className="flex items-center justify-center h-full">
                 <div className="text-center">
                   <p className="text-4xl mb-3">👤</p>
-                  <p className="text-slate-500 text-sm font-[family-name:var(--font-syne)]">Sélectionner un chauffeur</p>
+                  <p className="text-ink-secondary text-sm font-[family-name:var(--font-syne)]">Sélectionner un chauffeur</p>
                 </div>
               </div>
             )}

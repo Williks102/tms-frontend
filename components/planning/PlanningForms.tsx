@@ -578,7 +578,7 @@ export function FormEditDeparture({ departure, onSuccess }: { departure: Departu
     <form onSubmit={handleSubmit} className="space-y-3">
       {message && <p className="text-xs text-emerald-400">{message}</p>}
       {!isScheduled && (
-        <p className="text-[11px] text-slate-500 bg-slate-900/40 rounded-lg px-3 py-2">
+        <p className="text-[11px] text-ink-secondary bg-slate-900/40 rounded-lg px-3 py-2">
           Ce départ est {DEPARTURE_STATUS_LABELS[departure.status]?.toLowerCase() ?? departure.status} — seules les heures réelles et les notes restent modifiables.
         </p>
       )}
@@ -751,7 +751,7 @@ export function FormUpdateDepartureStatus({ onSuccess }: FormProps) {
       </div>
 
       {selectedDeparture && allowedStatuses.length === 0 && (
-        <p className="text-xs text-slate-500 bg-slate-900/40 rounded-lg px-3 py-2">
+        <p className="text-xs text-ink-secondary bg-slate-900/40 rounded-lg px-3 py-2">
           Ce départ est {DEPARTURE_STATUS_LABELS[selectedDeparture.status].toLowerCase()} — aucun changement de statut possible.
         </p>
       )}
@@ -831,7 +831,7 @@ export function FormChangeDepartureStatus({ departure, onSuccess }: FormProps & 
 
   if (allowedStatuses.length === 0) {
     return (
-      <p className="text-xs text-slate-500 bg-slate-900/40 rounded-lg px-3 py-2">
+      <p className="text-xs text-ink-secondary bg-slate-900/40 rounded-lg px-3 py-2">
         Ce départ est {DEPARTURE_STATUS_LABELS[departure.status]?.toLowerCase() ?? departure.status} — aucun changement de statut possible.
       </p>
     );

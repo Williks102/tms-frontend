@@ -56,7 +56,7 @@ export function FormReportMyIncident({ todayDepartures, onSuccess }: DriverForms
   };
 
   if (!withVehicle.length) {
-    return <p className="text-xs text-slate-500">Aucun départ avec véhicule assigné aujourd'hui — impossible de signaler un incident pour l'instant.</p>;
+    return <p className="text-xs text-ink-secondary">Aucun départ avec véhicule assigné aujourd'hui — impossible de signaler un incident pour l'instant.</p>;
   }
 
   return (

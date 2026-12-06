@@ -15,7 +15,7 @@ export function Field({ label, description, children }: {
       </span>
       {children}
       {description && (
-        <span className="block text-[10px] text-slate-600 mt-1 font-normal normal-case">
+        <span className="block text-[10px] text-ink-secondary mt-1 font-normal normal-case">
           {description}
         </span>
       )}

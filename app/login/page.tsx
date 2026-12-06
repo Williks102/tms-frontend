@@ -92,7 +92,7 @@ export default function LoginPage() {
           <h1 className="text-2xl font-black text-white font-[family-name:var(--font-syne)] tracking-tight">
             {APP_FULL_NAME}
           </h1>
-          <p className="text-slate-500 text-sm mt-1">Transport Management System</p>
+          <p className="text-ink-secondary text-sm mt-1">Transport Management System</p>
         </div>
 
         {/* Formulaire */}
@@ -103,7 +103,7 @@ export default function LoginPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-[11px] text-slate-500 uppercase tracking-wider mb-1.5 font-[family-name:var(--font-syne)]">
+              <label className="block text-[11px] text-ink-secondary uppercase tracking-wider mb-1.5 font-[family-name:var(--font-syne)]">
                 Adresse email
               </label>
               <input
@@ -118,7 +118,7 @@ export default function LoginPage() {
             </div>
 
             <div>
-              <label className="block text-[11px] text-slate-500 uppercase tracking-wider mb-1.5 font-[family-name:var(--font-syne)]">
+              <label className="block text-[11px] text-ink-secondary uppercase tracking-wider mb-1.5 font-[family-name:var(--font-syne)]">
                 Mot de passe
               </label>
               <div className="relative">
@@ -133,7 +133,7 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowPass(!showPass)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 hover:text-slate-400 transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-secondary hover:text-slate-400 transition-colors"
                 >
                   {showPass ? '🙈' : '👁'}
                 </button>
@@ -152,7 +152,7 @@ export default function LoginPage() {
               disabled={loading || !email || !password}
               className={`w-full py-3 rounded-xl text-sm font-bold font-[family-name:var(--font-syne)] uppercase tracking-wider transition-all mt-2
                 ${loading || !email || !password
-                  ? 'bg-slate-800 text-slate-600 cursor-not-allowed'
+                  ? 'bg-slate-800 text-ink-secondary cursor-not-allowed'
                   : 'bg-blue-500 hover:bg-blue-400 text-white shadow-lg shadow-blue-500/20 hover:shadow-blue-500/30 active:scale-[0.98]'
                 }`}
             >
@@ -170,7 +170,7 @@ export default function LoginPage() {
               une condition NODE_ENV statique), pas juste masqué côté client. */}
           {process.env.NODE_ENV !== 'production' && (
             <div className="mt-6 pt-5 border-t border-slate-800/60">
-              <p className="text-[10px] text-slate-600 uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">
+              <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">
                 Comptes de test (mot de passe: password)
               </p>
               <div className="space-y-2">
@@ -196,11 +196,11 @@ export default function LoginPage() {
                       <p className="text-[11px] font-bold text-slate-400 group-hover:text-slate-300 font-[family-name:var(--font-syne)]">
                         {account.role}
                       </p>
-                      <p className="text-[10px] text-slate-600 font-[family-name:var(--font-mono)]">
+                      <p className="text-[10px] text-ink-secondary font-[family-name:var(--font-mono)]">
                         {account.email}
                       </p>
                     </div>
-                    <span className="text-[10px] text-slate-600 group-hover:text-blue-400 transition-colors">
+                    <span className="text-[10px] text-ink-secondary group-hover:text-blue-400 transition-colors">
                       Remplir →
                     </span>
                   </button>

@@ -23,7 +23,7 @@ export function LiveDot({ lastUpdate }: LiveDotProps) {
   return (
     <div className="flex items-center gap-2">
       <span className="w-2 h-2 rounded-full bg-emerald-400 pulse-dot" />
-      <span className="text-xs text-slate-500 font-[family-name:var(--font-mono)]">
+      <span className="text-xs text-ink-secondary font-[family-name:var(--font-mono)]">
         LIVE {time && `· ${time}`}
       </span>
     </div>

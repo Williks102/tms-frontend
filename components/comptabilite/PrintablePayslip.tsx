@@ -62,7 +62,7 @@ export function PrintablePayslip({ payslip }: { payslip: Payslip }) {
         </thead>
         <tbody>
           {retenues.length === 0 && (
-            <tr><td className="py-1 text-slate-600" colSpan={2}>Aucune</td></tr>
+            <tr><td className="py-1 text-ink-secondary" colSpan={2}>Aucune</td></tr>
           )}
           {retenues.map((line) => (
             <tr key={line.id} className="border-b border-dashed border-black">

@@ -21,7 +21,7 @@ const STATUS_CFG = {
   open:          { label: 'Ouvert',        color: 'text-red-400',     bg: 'bg-red-500/10',     border: 'border-red-500/20'     },
   investigating: { label: 'Investigation', color: 'text-amber-400',   bg: 'bg-amber-500/10',   border: 'border-amber-500/20'   },
   resolved:      { label: 'Résolu',        color: 'text-blue-400',    bg: 'bg-blue-500/10',    border: 'border-blue-500/20'    },
-  closed:        { label: 'Clôturé',       color: 'text-slate-500',   bg: 'bg-slate-800/40',   border: 'border-slate-700'      },
+  closed:        { label: 'Clôturé',       color: 'text-ink-secondary',   bg: 'bg-slate-800/40',   border: 'border-slate-700'      },
 };
 
 const CATEGORY_CFG: Record<string, { icon: string; label: string }> = {
@@ -109,7 +109,7 @@ function IncidentCard({ incident, selected, onClick }: {
               {incident.title}
             </p>
           </div>
-          <p className="text-[10px] text-slate-500 font-[family-name:var(--font-mono)] mb-2">
+          <p className="text-[10px] text-ink-secondary font-[family-name:var(--font-mono)] mb-2">
             {incident.reference} · {formatDate(incident.occurred_at)}
           </p>
           <div className="flex items-center gap-2 flex-wrap">
@@ -117,7 +117,7 @@ function IncidentCard({ incident, selected, onClick }: {
             <StatusBadge status={incident.status} />
           </div>
           {incident.vehicle && (
-            <p className="text-[10px] text-slate-600 mt-2">
+            <p className="text-[10px] text-ink-secondary mt-2">
               {incident.vehicle.plate_number} · {incident.driver?.first_name} {incident.driver?.last_name}
             </p>
           )}
@@ -140,7 +140,7 @@ function IncidentDetail({ incidentId }: { incidentId: number }) {
 
   if (!incident) return (
     <div className="flex items-center justify-center h-full">
-      <p className="text-slate-600 text-sm">Erreur de chargement</p>
+      <p className="text-ink-secondary text-sm">Erreur de chargement</p>
     </div>
   );
 
@@ -156,7 +156,7 @@ function IncidentDetail({ incidentId }: { incidentId: number }) {
           <span className="text-2xl">{cat.icon}</span>
           <div className="flex-1">
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-[10px] text-slate-500 font-[family-name:var(--font-mono)]">
+              <span className="text-[10px] text-ink-secondary font-[family-name:var(--font-mono)]">
                 {incident.reference}
               </span>
               <StatusBadge status={incident.status} />
@@ -171,29 +171,29 @@ function IncidentDetail({ incidentId }: { incidentId: number }) {
         {/* Méta */}
         <div className="grid grid-cols-2 gap-3 text-xs">
           <div>
-            <p className="text-slate-600 text-[10px] uppercase tracking-wider mb-0.5">Survenu le</p>
+            <p className="text-ink-secondary text-[10px] uppercase tracking-wider mb-0.5">Survenu le</p>
             <p className="text-slate-300 font-[family-name:var(--font-mono)]">
               {formatDateTime(incident.occurred_at)}
             </p>
           </div>
           {incident.location && (
             <div>
-              <p className="text-slate-600 text-[10px] uppercase tracking-wider mb-0.5">Lieu</p>
+              <p className="text-ink-secondary text-[10px] uppercase tracking-wider mb-0.5">Lieu</p>
               <p className="text-slate-300">{incident.location}</p>
             </div>
           )}
           {incident.vehicle && (
             <div>
-              <p className="text-slate-600 text-[10px] uppercase tracking-wider mb-0.5">Véhicule</p>
+              <p className="text-ink-secondary text-[10px] uppercase tracking-wider mb-0.5">Véhicule</p>
               <p className="text-slate-300 font-[family-name:var(--font-mono)]">
                 {incident.vehicle.plate_number}
-                <span className="text-slate-500"> · {incident.vehicle.model}</span>
+                <span className="text-ink-secondary"> · {incident.vehicle.model}</span>
               </p>
             </div>
           )}
           {incident.driver && (
             <div>
-              <p className="text-slate-600 text-[10px] uppercase tracking-wider mb-0.5">Chauffeur</p>
+              <p className="text-ink-secondary text-[10px] uppercase tracking-wider mb-0.5">Chauffeur</p>
               <p className="text-slate-300">
                 {incident.driver.first_name} {incident.driver.last_name}
               </p>
@@ -205,7 +205,7 @@ function IncidentDetail({ incidentId }: { incidentId: number }) {
       <div className="p-5 space-y-4">
         {/* Description */}
         <div className="bg-[#080D1A] border border-slate-800/60 rounded-xl p-4">
-          <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-2 font-[family-name:var(--font-syne)]">
+          <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-2 font-[family-name:var(--font-syne)]">
             Description
           </p>
           <p className="text-sm text-slate-300 leading-relaxed">{incident.description}</p>
@@ -214,7 +214,7 @@ function IncidentDetail({ incidentId }: { incidentId: number }) {
         {/* Impact financier */}
         {(incident.financial_impact_fcfa !== null || totalCost > 0) && (
           <div className="bg-[#080D1A] border border-orange-500/20 rounded-xl p-4">
-            <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-2 font-[family-name:var(--font-syne)]">
+            <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-2 font-[family-name:var(--font-syne)]">
               Impact financier
             </p>
             <p className="text-2xl font-bold text-orange-400 font-[family-name:var(--font-syne)]">
@@ -226,7 +226,7 @@ function IncidentDetail({ incidentId }: { incidentId: number }) {
         {/* Actions correctives */}
         {incident.actions && incident.actions.length > 0 && (
           <div className="bg-[#080D1A] border border-slate-800/60 rounded-xl p-4">
-            <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">
+            <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">
               Actions correctives ({incident.actions.length})
             </p>
             <div className="space-y-3">
@@ -249,7 +249,7 @@ function IncidentDetail({ incidentId }: { incidentId: number }) {
                         </span>
                       )}
                     </div>
-                    <p className="text-[10px] text-slate-600 font-[family-name:var(--font-mono)]">
+                    <p className="text-[10px] text-ink-secondary font-[family-name:var(--font-mono)]">
                       {formatDateTime(action.taken_at)}
                     </p>
                   </div>
@@ -321,7 +321,7 @@ function StatsPanel() {
               { label: 'Résolution moy.',   value: stats.avg_resolution_hours ? `${Math.round(stats.avg_resolution_hours)}h` : '—', color: 'text-slate-300', border: 'border-t-slate-600' },
             ].map(kpi => (
               <div key={kpi.label} className={`bg-[#080D1A] border border-slate-800/60 border-t-2 ${kpi.border} rounded-xl p-4`}>
-                <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-2 font-[family-name:var(--font-syne)]">
+                <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-2 font-[family-name:var(--font-syne)]">
                   {kpi.label}
                 </p>
                 <p className={`text-2xl font-bold font-[family-name:var(--font-syne)] ${kpi.color}`}>
@@ -333,7 +333,7 @@ function StatsPanel() {
 
           {/* Par catégorie */}
           <div className="bg-[#080D1A] border border-slate-800/60 rounded-xl p-4">
-            <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">
+            <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">
               Par catégorie
             </p>
             <div className="space-y-2">
@@ -348,7 +348,7 @@ function StatsPanel() {
                     <div className="w-24 h-1.5 bg-slate-800 rounded-full overflow-hidden">
                       <div className="h-full bg-slate-500 rounded-full" style={{ width: `${pct}%` }} />
                     </div>
-                    <span className="text-slate-500 font-[family-name:var(--font-mono)] w-4 text-right">{count}</span>
+                    <span className="text-ink-secondary font-[family-name:var(--font-mono)] w-4 text-right">{count}</span>
                   </div>
                 );
               })}
@@ -357,7 +357,7 @@ function StatsPanel() {
 
           {/* Par sévérité */}
           <div className="bg-[#080D1A] border border-slate-800/60 rounded-xl p-4">
-            <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">
+            <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">
               Par sévérité
             </p>
             <div className="space-y-2">
@@ -373,7 +373,7 @@ function StatsPanel() {
                     <div className="w-24 h-1.5 bg-slate-800 rounded-full overflow-hidden">
                       <div className={`h-full ${cfg.bar} rounded-full`} style={{ width: `${pct}%` }} />
                     </div>
-                    <span className="text-slate-500 font-[family-name:var(--font-mono)] w-4 text-right">{count}</span>
+                    <span className="text-ink-secondary font-[family-name:var(--font-mono)] w-4 text-right">{count}</span>
                   </div>
                 );
               })}
@@ -384,13 +384,13 @@ function StatsPanel() {
 
       {/* Ponctualité — écarts départs réels vs prévus */}
       <div className="bg-[#080D1A] border border-slate-800/60 rounded-xl p-4">
-        <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">
+        <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">
           ⏱ Ponctualité — réel vs prévu
         </p>
         {punctLoading ? (
           <div className="space-y-2">{Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-10" />)}</div>
         ) : !punctuality ? (
-          <p className="text-slate-600 text-xs text-center py-4">Aucun départ arrivé à analyser</p>
+          <p className="text-ink-secondary text-xs text-center py-4">Aucun départ arrivé à analyser</p>
         ) : (
           <>
             <div className="grid grid-cols-2 gap-3 mb-4">
@@ -398,16 +398,16 @@ function StatsPanel() {
                 <p className={`text-xl font-bold font-[family-name:var(--font-syne)] ${punctuality.avgDelay <= 5 ? 'text-emerald-400' : punctuality.avgDelay <= 15 ? 'text-amber-400' : 'text-red-400'}`}>
                   {punctuality.avgDelay > 0 ? '+' : ''}{Math.round(punctuality.avgDelay)}min
                 </p>
-                <p className="text-[10px] text-slate-600 mt-0.5">Retard moyen</p>
+                <p className="text-[10px] text-ink-secondary mt-0.5">Retard moyen</p>
               </div>
               <div className="text-center">
                 <p className={`text-xl font-bold font-[family-name:var(--font-syne)] ${punctuality.onTimePct >= 80 ? 'text-emerald-400' : punctuality.onTimePct >= 50 ? 'text-amber-400' : 'text-red-400'}`}>
                   {punctuality.onTimePct}%
                 </p>
-                <p className="text-[10px] text-slate-600 mt-0.5">À l'heure (±5min)</p>
+                <p className="text-[10px] text-ink-secondary mt-0.5">À l'heure (±5min)</p>
               </div>
             </div>
-            <p className="text-[10px] text-slate-600 uppercase tracking-wider mb-2">Par ligne (pires en premier)</p>
+            <p className="text-[10px] text-ink-secondary uppercase tracking-wider mb-2">Par ligne (pires en premier)</p>
             <div className="space-y-2">
               {punctuality.routes.slice(0, 6).map(r => (
                 <div key={r.code} className="flex items-center gap-3 text-xs">
@@ -415,7 +415,7 @@ function StatsPanel() {
                   <span className={`font-[family-name:var(--font-mono)] font-bold ${r.avgDelay <= 5 ? 'text-emerald-400' : r.avgDelay <= 15 ? 'text-amber-400' : 'text-red-400'}`}>
                     {r.avgDelay > 0 ? '+' : ''}{Math.round(r.avgDelay)}min
                   </span>
-                  <span className="text-slate-600 text-[10px] w-10 text-right">({r.count})</span>
+                  <span className="text-ink-secondary text-[10px] w-10 text-right">({r.count})</span>
                 </div>
               ))}
             </div>
@@ -428,7 +428,7 @@ function StatsPanel() {
 
       {/* Scores qualité chauffeurs */}
       <div className="bg-[#080D1A] border border-slate-800/60 rounded-xl p-4">
-        <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">
+        <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">
           🏆 Score qualité chauffeurs — ce mois
         </p>
         {qualLoading ? (
@@ -436,7 +436,7 @@ function StatsPanel() {
             {Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-10" />)}
           </div>
         ) : !quality?.data.length ? (
-          <p className="text-slate-600 text-xs text-center py-4">
+          <p className="text-ink-secondary text-xs text-center py-4">
             Scores calculés le 1er de chaque mois
           </p>
         ) : (
@@ -450,7 +450,7 @@ function StatsPanel() {
               return (
                 <div key={entry.id} className="flex items-center gap-3">
                   <span className="text-sm w-5 flex-shrink-0 text-center">
-                    {medal || <span className="text-[10px] text-slate-600 font-[family-name:var(--font-mono)]">#{i + 1}</span>}
+                    {medal || <span className="text-[10px] text-ink-secondary font-[family-name:var(--font-mono)]">#{i + 1}</span>}
                   </span>
                   <div className="w-7 h-7 rounded-full bg-slate-800 flex items-center justify-center text-[10px] text-slate-400 font-bold flex-shrink-0">
                     {entry.driver?.first_name?.[0]}{entry.driver?.last_name?.[0]}
@@ -469,7 +469,7 @@ function StatsPanel() {
                     {Math.round(score)}
                   </span>
                   {entry.incidents_count > 0 && (
-                    <span className="text-[10px] text-slate-600 flex-shrink-0">
+                    <span className="text-[10px] text-ink-secondary flex-shrink-0">
                       {entry.incidents_count} inc.
                     </span>
                   )}
@@ -549,7 +549,7 @@ export default function IncidentsPage() {
           <h1 className="text-sm font-bold text-white tracking-widest uppercase font-[family-name:var(--font-syne)]">
             Incidents & Qualité
           </h1>
-          <p className="text-xs text-slate-600 hidden sm:block">Contrôle qualité opérationnel</p>
+          <p className="text-xs text-ink-secondary hidden sm:block">Contrôle qualité opérationnel</p>
         </div>
 
         <div className="ml-auto flex items-center gap-2">
@@ -578,7 +578,7 @@ export default function IncidentsPage() {
           ].map(s => (
             <div key={s.label} className="text-center px-3 border-l border-slate-800 first:border-0">
               <p className={`text-lg font-bold font-[family-name:var(--font-syne)] ${s.color}`}>{s.value}</p>
-              <p className="text-[10px] text-slate-600 uppercase tracking-wider">{s.label}</p>
+              <p className="text-[10px] text-ink-secondary uppercase tracking-wider">{s.label}</p>
             </div>
           ))}
         </div>
@@ -640,7 +640,7 @@ export default function IncidentsPage() {
               <option value="driver">🚨 Incident chauffeur</option>
               <option value="other">📋 Autre</option>
             </select>
-            <p className="text-[10px] text-slate-600 font-[family-name:var(--font-mono)] text-right">
+            <p className="text-[10px] text-ink-secondary font-[family-name:var(--font-mono)] text-right">
               {filtered.length} résultat{filtered.length > 1 ? 's' : ''}
             </p>
           </div>
@@ -652,7 +652,7 @@ export default function IncidentsPage() {
             ) : filtered.length === 0 ? (
               <div className="text-center py-10">
                 <p className="text-2xl mb-2">✓</p>
-                <p className="text-slate-600 text-xs">Aucun incident trouvé</p>
+                <p className="text-ink-secondary text-xs">Aucun incident trouvé</p>
               </div>
             ) : (
               filtered.map(incident => (
@@ -684,7 +684,7 @@ export default function IncidentsPage() {
               className={`px-4 py-3 text-xs font-bold uppercase tracking-wider border-b-2 transition-all font-[family-name:var(--font-syne)]
                 ${rightPanel === 'stats'
                   ? 'border-red-400 text-red-400'
-                  : 'border-transparent text-slate-500 hover:text-slate-300'
+                  : 'border-transparent text-ink-secondary hover:text-slate-300'
                 }`}
             >
               📊 Statistiques & Qualité
@@ -695,7 +695,7 @@ export default function IncidentsPage() {
                 className={`px-4 py-3 text-xs font-bold uppercase tracking-wider border-b-2 transition-all font-[family-name:var(--font-syne)]
                   ${rightPanel === 'detail'
                     ? 'border-red-400 text-red-400'
-                    : 'border-transparent text-slate-500 hover:text-slate-300'
+                    : 'border-transparent text-ink-secondary hover:text-slate-300'
                   }`}
               >
                 💥 Détail incident
@@ -714,7 +714,7 @@ export default function IncidentsPage() {
                 <div className="w-16 h-16 rounded-2xl bg-slate-800/60 flex items-center justify-center text-2xl mb-4">
                   💥
                 </div>
-                <p className="text-slate-500 text-sm font-[family-name:var(--font-syne)]">
+                <p className="text-ink-secondary text-sm font-[family-name:var(--font-syne)]">
                   Sélectionner un incident
                 </p>
                 <p className="text-slate-700 text-xs mt-1">
@@ -732,7 +732,7 @@ export default function IncidentsPage() {
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-white">Déclarer un incident</h3>
-                <p className="text-xs text-slate-500">Signalez un nouvel incident</p>
+                <p className="text-xs text-ink-secondary">Signalez un nouvel incident</p>
               </div>
               <button onClick={() => setShowCreateIncident(false)} className="text-sm text-slate-400">✕</button>
             </div>
@@ -747,7 +747,7 @@ export default function IncidentsPage() {
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-white">Ajouter une action corrective</h3>
-                <p className="text-xs text-slate-500">Incident #{selectedIncident}</p>
+                <p className="text-xs text-ink-secondary">Incident #{selectedIncident}</p>
               </div>
               <button onClick={() => setShowActionForm(false)} className="text-sm text-slate-400">✕</button>
             </div>
@@ -762,7 +762,7 @@ export default function IncidentsPage() {
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-white">Changer le statut</h3>
-                <p className="text-xs text-slate-500">Incident #{selectedIncident}</p>
+                <p className="text-xs text-ink-secondary">Incident #{selectedIncident}</p>
               </div>
               <button onClick={() => setShowStatusForm(false)} className="text-sm text-slate-400">✕</button>
             </div>

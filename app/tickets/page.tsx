@@ -54,7 +54,7 @@ function TicketRow({ ticket, selected, onClick }: { ticket: Ticket; selected: bo
           <span className="text-base">{chan.icon}</span>
           <div>
             <p className="text-xs font-bold text-white font-[family-name:var(--font-syne)]">{ticket.passenger_name}</p>
-            <p className="text-[10px] text-slate-600 font-[family-name:var(--font-mono)] mt-0.5">
+            <p className="text-[10px] text-ink-secondary font-[family-name:var(--font-mono)] mt-0.5">
               {ticket.reference} · {formatDateTime(ticket.purchased_at)}
             </p>
           </div>
@@ -62,10 +62,10 @@ function TicketRow({ ticket, selected, onClick }: { ticket: Ticket; selected: bo
         <StatusBadge status={ticket.status} />
       </div>
       <div className="flex items-center justify-between text-[11px]">
-        <span className="text-slate-500">
+        <span className="text-ink-secondary">
           {ticket.departure?.route.name ?? `Départ #${ticket.departure_id}`}
           {ticket.destination_stop && <span className="text-amber-500"> → {ticket.destination_stop.city_name}</span>}
-          {ticket.seat_number && <span className="text-slate-600"> · Siège {ticket.seat_number}</span>}
+          {ticket.seat_number && <span className="text-ink-secondary"> · Siège {ticket.seat_number}</span>}
         </span>
         <span className="text-purple-400 font-bold font-[family-name:var(--font-mono)]">
           {formatFCFA(ticket.price_fcfa)}
@@ -119,13 +119,13 @@ export default function TicketsPage() {
       <header className="h-14 border-b border-slate-800/60 bg-[#080D1A] flex items-center px-4 sm:px-6 gap-4">
         <div className="min-w-0">
           <h1 className="text-sm font-bold text-white tracking-widest uppercase font-[family-name:var(--font-syne)]">Billetterie</h1>
-          <p className="text-xs text-slate-600 truncate hidden sm:block">Vente au guichet et suivi des billets</p>
+          <p className="text-xs text-ink-secondary truncate hidden sm:block">Vente au guichet et suivi des billets</p>
         </div>
         <div className="ml-auto hidden lg:flex items-center gap-3">
           {kpis.map(k => (
             <div key={k.label} className="text-center px-3 border-l border-slate-800 first:border-0">
               <p className={`text-lg font-bold font-[family-name:var(--font-syne)] ${k.color}`}>{k.value}</p>
-              <p className="text-[10px] text-slate-600 uppercase tracking-wider">{k.label}</p>
+              <p className="text-[10px] text-ink-secondary uppercase tracking-wider">{k.label}</p>
             </div>
           ))}
         </div>
@@ -178,7 +178,7 @@ export default function TicketsPage() {
             {isLoading ? (
               Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-20" />)
             ) : tickets.length === 0 ? (
-              <p className="text-center text-slate-600 text-xs py-10">Aucun billet trouvé</p>
+              <p className="text-center text-ink-secondary text-xs py-10">Aucun billet trouvé</p>
             ) : (
               tickets.map(ticket => (
                 <TicketRow key={ticket.id} ticket={ticket} selected={selected?.id === ticket.id}
@@ -217,7 +217,7 @@ export default function TicketsPage() {
                     { label: 'Téléphone', value: selected.passenger_phone ?? '—' },
                   ].map(item => (
                     <div key={item.label}>
-                      <p className="text-slate-600 text-[10px] uppercase tracking-wider mb-0.5">{item.label}</p>
+                      <p className="text-ink-secondary text-[10px] uppercase tracking-wider mb-0.5">{item.label}</p>
                       <p className="text-slate-300 font-[family-name:var(--font-mono)]">{item.value}</p>
                     </div>
                   ))}
@@ -229,7 +229,7 @@ export default function TicketsPage() {
 
               {canWrite && (
                 <div className="bg-[#080D1A] border border-slate-800/60 rounded-xl p-4">
-                  <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">
+                  <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">
                     Changer le statut
                   </p>
                   <FormUpdateTicketStatus
@@ -243,7 +243,7 @@ export default function TicketsPage() {
           ) : (
             <div className="flex flex-col items-center justify-center h-full text-center">
               <p className="text-4xl mb-3">🎫</p>
-              <p className="text-slate-500 text-sm font-[family-name:var(--font-syne)]">Sélectionner un billet</p>
+              <p className="text-ink-secondary text-sm font-[family-name:var(--font-syne)]">Sélectionner un billet</p>
             </div>
           )}
           </div>

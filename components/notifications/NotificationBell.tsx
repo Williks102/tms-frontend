@@ -79,7 +79,7 @@ export default function NotificationBell() {
             )}
           </div>
           {!notifications.length ? (
-            <p className="text-slate-600 text-xs text-center py-8">Aucune notification</p>
+            <p className="text-ink-secondary text-xs text-center py-8">Aucune notification</p>
           ) : (
             <div className="divide-y divide-slate-800/60">
               {notifications.map((n) => (
@@ -92,8 +92,8 @@ export default function NotificationBell() {
                     <p className="text-xs font-semibold text-slate-200">{n.title}</p>
                     {!n.read_at && <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-1 flex-shrink-0" />}
                   </div>
-                  <p className="text-[11px] text-slate-500 mt-0.5">{n.body}</p>
-                  <p className="text-[10px] text-slate-600 mt-1">{timeAgo(n.created_at)}</p>
+                  <p className="text-[11px] text-ink-secondary mt-0.5">{n.body}</p>
+                  <p className="text-[10px] text-ink-secondary mt-1">{timeAgo(n.created_at)}</p>
                 </button>
               ))}
             </div>

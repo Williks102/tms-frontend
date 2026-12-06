@@ -112,7 +112,7 @@ function TrajetDepartSiegeFields({
       </div>
 
       {selectedDeparture && (
-        <div className="flex items-center justify-between text-[11px] text-slate-500 bg-slate-900/40 rounded-lg px-3 py-2">
+        <div className="flex items-center justify-between text-[11px] text-ink-secondary bg-slate-900/40 rounded-lg px-3 py-2">
           <span>Départ #{selectedDeparture.id} · Quai {selectedDeparture.boarding_gate ?? '—'}</span>
           <span className="text-emerald-400 font-[family-name:var(--font-mono)]">
             {new Intl.NumberFormat('fr-FR').format(selectedDeparture.route.base_fare)} F
@@ -284,7 +284,7 @@ export function FormUpdateTicketStatus({ ticketId, currentStatus, onSuccess }: {
   const [message, setMessage] = useState<string | null>(null);
 
   if (!options.length) {
-    return <p className="text-xs text-slate-500">Ce billet ({currentStatus}) ne peut plus changer de statut.</p>;
+    return <p className="text-xs text-ink-secondary">Ce billet ({currentStatus}) ne peut plus changer de statut.</p>;
   }
 
   const handleSubmit = async (e: React.FormEvent) => {

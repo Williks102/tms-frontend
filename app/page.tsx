@@ -64,7 +64,7 @@ export default function HomePage() {
           <h1 className="text-2xl font-black text-white font-[family-name:var(--font-syne)] tracking-tight">
             {APP_FULL_NAME}
           </h1>
-          <p className="text-slate-500 text-sm mt-1">Transport Management System</p>
+          <p className="text-ink-secondary text-sm mt-1">Transport Management System</p>
         </div>
 
         {/* Actions publiques */}
@@ -80,7 +80,7 @@ export default function HomePage() {
               </div>
               <div className="min-w-0">
                 <p className="text-sm font-bold text-white font-[family-name:var(--font-syne)]">{action.title}</p>
-                <p className="text-xs text-slate-500 mt-1 leading-relaxed">{action.desc}</p>
+                <p className="text-xs text-ink-secondary mt-1 leading-relaxed">{action.desc}</p>
               </div>
             </Link>
           ))}
@@ -90,7 +90,7 @@ export default function HomePage() {
         <div className="bg-[#080D1A] border border-slate-800/60 rounded-2xl p-5 flex items-center justify-between gap-4">
           <div>
             <p className="text-sm font-bold text-slate-300 font-[family-name:var(--font-syne)]">Espace gestionnaire</p>
-            <p className="text-xs text-slate-600 mt-0.5">Manager, RH, comptabilité, chauffeurs, guichet...</p>
+            <p className="text-xs text-ink-secondary mt-0.5">Manager, RH, comptabilité, chauffeurs, guichet...</p>
           </div>
           <Link
             href="/login"

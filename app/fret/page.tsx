@@ -42,7 +42,7 @@ function Modal({ title, subtitle, onClose, children }: { title: string; subtitle
         <div className="mb-4 flex items-center justify-between">
           <div>
             <h3 className="text-sm font-semibold text-white">{title}</h3>
-            {subtitle && <p className="text-xs text-slate-500">{subtitle}</p>}
+            {subtitle && <p className="text-xs text-ink-secondary">{subtitle}</p>}
           </div>
           <button onClick={onClose} className="text-sm text-slate-400">✕</button>
         </div>
@@ -71,11 +71,11 @@ function ShipmentDetail({ shipmentId, canManage, onClose, onChanged }: {
         <div>
           <p className="text-xs font-mono text-indigo-400">{shipment.reference}</p>
           <h3 className="text-lg font-bold text-white font-[family-name:var(--font-syne)]">{shipment.origin_city} → {shipment.destination_city}</h3>
-          <p className="text-xs text-slate-500 mt-1">{shipment.client?.company_name}</p>
+          <p className="text-xs text-ink-secondary mt-1">{shipment.client?.company_name}</p>
         </div>
         <div className="flex items-center gap-2">
           <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border ${cfg.bg} ${cfg.color} ${cfg.border}`}>{cfg.label}</span>
-          <button onClick={onClose} className="text-xs text-slate-500 hover:text-slate-300">Fermer ✕</button>
+          <button onClick={onClose} className="text-xs text-ink-secondary hover:text-slate-300">Fermer ✕</button>
         </div>
       </div>
 
@@ -91,7 +91,7 @@ function ShipmentDetail({ shipmentId, canManage, onClose, onChanged }: {
           { label: 'Livrée le', value: shipment.delivered_at ? formatDateTime(shipment.delivered_at) : '—' },
         ].map(item => (
           <div key={item.label}>
-            <p className="text-slate-600 text-[10px] uppercase tracking-wider mb-0.5">{item.label}</p>
+            <p className="text-ink-secondary text-[10px] uppercase tracking-wider mb-0.5">{item.label}</p>
             <p className="text-slate-300">{item.value}</p>
           </div>
         ))}
@@ -99,7 +99,7 @@ function ShipmentDetail({ shipmentId, canManage, onClose, onChanged }: {
 
       {shipment.cargo_description && (
         <div className="bg-[#0A1020] border border-slate-800/60 rounded-xl p-4">
-          <p className="text-[10px] text-slate-600 uppercase tracking-widest mb-2 font-[family-name:var(--font-syne)]">Marchandise</p>
+          <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-2 font-[family-name:var(--font-syne)]">Marchandise</p>
           <p className="text-sm text-slate-300">{shipment.cargo_description}</p>
         </div>
       )}
@@ -181,7 +181,7 @@ function ClientsTab({ onViewShipments }: { onViewShipments: (clientId: number) =
             <div key={c.id} className="flex items-center justify-between gap-3 p-3 bg-[#080D1A] border border-slate-800/60 rounded-xl">
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-slate-200 truncate">{c.company_name}</p>
-                <p className="text-[11px] text-slate-500">{c.contact_name ? `${c.contact_name} · ` : ''}{c.phone}</p>
+                <p className="text-[11px] text-ink-secondary">{c.contact_name ? `${c.contact_name} · ` : ''}{c.phone}</p>
               </div>
               <button onClick={() => onViewShipments(c.id)} className="rounded-lg bg-slate-800 px-2.5 py-1.5 text-[11px] font-semibold text-slate-300 flex-shrink-0">
                 Expéditions →
@@ -189,7 +189,7 @@ function ClientsTab({ onViewShipments }: { onViewShipments: (clientId: number) =
             </div>
           ))
         }
-        {!isLoading && !clients.length && <p className="text-slate-600 text-xs text-center py-8">Aucun client fret</p>}
+        {!isLoading && !clients.length && <p className="text-ink-secondary text-xs text-center py-8">Aucun client fret</p>}
       </div>
 
       {showCreate && (
@@ -252,12 +252,12 @@ function ShipmentsTab({ clientFilter }: { clientFilter: number | null }) {
                     <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${cfg.bg} ${cfg.color} ${cfg.border}`}>{cfg.label}</span>
                   </div>
                   <p className="text-xs text-slate-300 mt-1 truncate">{s.origin_city} → {s.destination_city}</p>
-                  <p className="text-[11px] text-slate-500 mt-0.5">{formatFCFA(s.price_fcfa)}</p>
+                  <p className="text-[11px] text-ink-secondary mt-0.5">{formatFCFA(s.price_fcfa)}</p>
                 </button>
               );
             })
           }
-          {!isLoading && !shipments.length && <p className="text-slate-600 text-xs text-center py-8">Aucune expédition</p>}
+          {!isLoading && !shipments.length && <p className="text-ink-secondary text-xs text-center py-8">Aucune expédition</p>}
         </div>
       </div>
 
@@ -271,7 +271,7 @@ function ShipmentsTab({ clientFilter }: { clientFilter: number | null }) {
             onClose={() => { setSelected(null); setMobileShowList(true); }} onChanged={() => mutate()} />
         ) : (
           <div className="flex items-center justify-center h-full">
-            <p className="text-slate-500 text-sm">Sélectionner une expédition</p>
+            <p className="text-ink-secondary text-sm">Sélectionner une expédition</p>
           </div>
         )}
       </div>
@@ -297,7 +297,7 @@ export default function FretPage() {
       <header className="h-14 border-b border-slate-800/60 bg-[#080D1A] flex items-center px-4 sm:px-6 gap-4">
         <div className="min-w-0">
           <h1 className="text-sm font-bold text-white tracking-widest uppercase font-[family-name:var(--font-syne)]">Fret</h1>
-          <p className="text-xs text-slate-600 truncate hidden sm:block">Camions dédiés — clients entreprise, facturation à crédit</p>
+          <p className="text-xs text-ink-secondary truncate hidden sm:block">Camions dédiés — clients entreprise, facturation à crédit</p>
         </div>
         {role === 'manager' && (
           <button onClick={() => setShowPricing(true)} className="ml-auto rounded-lg border border-slate-700 bg-slate-800/60 px-3 py-1.5 text-[11px] font-semibold text-slate-300 hover:border-slate-600 flex-shrink-0">
@@ -312,7 +312,7 @@ export default function FretPage() {
           { key: 'clients' as const, label: 'Clients' },
         ].map(t => (
           <button key={t.key} onClick={() => { setTab(t.key); if (t.key === 'shipments') setClientFilter(null); }}
-            className={`px-3 py-2 text-xs font-semibold border-b-2 -mb-px ${tab === t.key ? 'border-indigo-500 text-white' : 'border-transparent text-slate-500 hover:text-slate-300'}`}>
+            className={`px-3 py-2 text-xs font-semibold border-b-2 -mb-px ${tab === t.key ? 'border-indigo-500 text-white' : 'border-transparent text-ink-secondary hover:text-slate-300'}`}>
             {t.label}
           </button>
         ))}
