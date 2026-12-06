@@ -9,7 +9,8 @@ export interface Parcel {
   id:                      number;
   tracking_number:         string;
   pickup_code:             string;
-  departure_id:            number;
+  departure_id:            number | null;
+  route_id:                number;
   destination_stop_id:     number | null;
   sender_name:             string;
   sender_phone:            string;
@@ -24,7 +25,7 @@ export interface Parcel {
   total_fee_fcfa:          number;
   payment_responsibility:  'expediteur' | 'destinataire';
   payment_status:          'pending' | 'paid';
-  status:                  'enregistre' | 'arrive' | 'retire' | 'retourne' | 'perdu' | 'annule';
+  status:                  'a_affecter' | 'enregistre' | 'arrive' | 'retire' | 'retourne' | 'perdu' | 'annule';
   registered_by:           number;
   released_by:             number | null;
   registered_at:           string;
@@ -36,7 +37,8 @@ export interface Parcel {
   departure?: {
     id: number;
     route: { code: string; name: string; origin_city: string; destination_city: string };
-  };
+  } | null;
+  route?: { id: number; code: string; name: string; origin_city: string; destination_city: string };
   registeredBy?: { id: number; name: string };
   releasedBy?:   { id: number; name: string } | null;
 }

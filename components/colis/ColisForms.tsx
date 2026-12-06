@@ -53,6 +53,10 @@ export function FormRegisterParcel({ onSuccess }: ColisFormsProps) {
   const cargoRemaining = selectedDeparture?.cargo_capacity_kg != null
     ? selectedDeparture.cargo_capacity_kg - (selectedDeparture.cargo_used_kg ?? 0)
     : null;
+  // Le départ est optionnel : la ligne suffit pour enregistrer le colis
+  // (statut 'a_affecter'), le départ précis pouvant être affecté plus tard
+  // une fois programmé — voir FormAssignDeparture.
+  const canSubmit = !!routeId && (!form.departure_id || cargoRemaining !== null);
 
   const { quote } = useParcelQuote(Number(form.weight_kg) || 0, Number(form.declared_value_fcfa) || 0);
 
@@ -65,7 +69,8 @@ export function FormRegisterParcel({ onSuccess }: ColisFormsProps) {
         method: 'POST',
         body: JSON.stringify({
           ...form,
-          departure_id: Number(form.departure_id),
+          route_id: Number(routeId),
+          departure_id: form.departure_id ? Number(form.departure_id) : null,
           weight_kg: Number(form.weight_kg),
           declared_value_fcfa: Number(form.declared_value_fcfa),
           description: form.description || null,
@@ -112,9 +117,9 @@ export function FormRegisterParcel({ onSuccess }: ColisFormsProps) {
             {routes.map(r => <option key={r.id} value={r.id}>{r.code} · {r.origin_city} → {r.destination_city}</option>)}
           </select>
         </Field>
-        <Field label="Départ" description="Départs ouverts uniquement">
+        <Field label="Départ" description="Optionnel — laissez vide si pas encore programmé">
           <select className="input" value={form.departure_id} disabled={!routeId} onChange={(e) => setForm({ ...form, departure_id: e.target.value })}>
-            <option value="">{!routeId ? 'Choisissez un trajet d’abord' : 'Choisir un départ'}</option>
+            <option value="">{!routeId ? 'Choisissez un trajet d’abord' : 'Pas encore connu'}</option>
             {openDepartures.map(d => (
               <option key={d.id} value={d.id}>
                 {new Date(d.departure_datetime).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
@@ -123,6 +128,12 @@ export function FormRegisterParcel({ onSuccess }: ColisFormsProps) {
           </select>
         </Field>
       </div>
+
+      {!form.departure_id && routeId && (
+        <p className="text-[11px] text-ink-secondary bg-secondary border border-border rounded-lg px-3 py-2">
+          Le colis sera enregistré sur la ligne, en attente d&apos;affectation à un départ — à faire plus tard depuis la fiche du colis.
+        </p>
+      )}
 
       {selectedDeparture && (
         cargoRemaining === null ? (
@@ -188,8 +199,73 @@ export function FormRegisterParcel({ onSuccess }: ColisFormsProps) {
         </div>
       )}
 
-      <Button type="submit" disabled={loading || !form.departure_id || cargoRemaining === null} className="w-full">
+      <Button type="submit" disabled={loading || !canSubmit} className="w-full">
         {loading ? 'Enregistrement...' : 'Enregistrer le colis'}
+      </Button>
+    </form>
+  );
+}
+
+// ── Affecter un départ (colis 'a_affecter') ─────────────────────────────────
+export function FormAssignDeparture({ parcel, onSuccess }: ColisFormsProps & { parcel: Parcel }) {
+  const [departureId, setDepartureId] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState<string | null>(null);
+
+  const { data: departuresData } = useDepartures({ route_id: String(parcel.route_id), per_page: '50' });
+  const openDepartures = useMemo(() => (departuresData?.data ?? [])
+    .filter(d => d.status === 'scheduled' || d.status === 'boarding')
+    .sort((a, b) => new Date(a.departure_datetime).getTime() - new Date(b.departure_datetime).getTime()),
+    [departuresData]
+  );
+  const selectedDeparture = openDepartures.find(d => String(d.id) === departureId) ?? null;
+  const cargoRemaining = selectedDeparture?.cargo_capacity_kg != null
+    ? selectedDeparture.cargo_capacity_kg - (selectedDeparture.cargo_used_kg ?? 0)
+    : null;
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setMessage(null);
+    try {
+      await apiFetch(`/colis/${parcel.id}/assign-departure`, {
+        method: 'PATCH',
+        body: JSON.stringify({ departure_id: Number(departureId) }),
+      } as RequestInit);
+      onSuccess?.();
+    } catch (err: any) {
+      setMessage(err.message || 'Erreur lors de l\'affectation');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-3">
+      {message && <p className="text-xs text-red-700">{message}</p>}
+      <Field label="Départ" description="Départs ouverts sur cette ligne uniquement">
+        <select required className="input" value={departureId} onChange={(e) => setDepartureId(e.target.value)}>
+          <option value="">{openDepartures.length ? 'Choisir un départ' : 'Aucun départ ouvert sur cette ligne'}</option>
+          {openDepartures.map(d => (
+            <option key={d.id} value={d.id}>
+              {new Date(d.departure_datetime).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
+            </option>
+          ))}
+        </select>
+      </Field>
+
+      {selectedDeparture && (
+        cargoRemaining === null ? (
+          <p className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+            Ce véhicule n&apos;a pas de capacité fret configurée — impossible d&apos;affecter ce départ.
+          </p>
+        ) : (
+          <p className="text-[11px] text-ink-secondary">Capacité fret restante : {cargoRemaining} kg (colis : {parcel.weight_kg} kg)</p>
+        )
+      )}
+
+      <Button type="submit" disabled={loading || !departureId || cargoRemaining === null} className="w-full">
+        {loading ? 'Affectation...' : 'Affecter ce départ'}
       </Button>
     </form>
   );

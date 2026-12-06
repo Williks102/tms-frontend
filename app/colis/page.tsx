@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useParcels, useParcelDetail, Parcel } from '@/hooks/useColis';
 import {
-  FormRegisterParcel, FormReleaseParcel, FormCancelParcel, FormParcelException,
+  FormRegisterParcel, FormReleaseParcel, FormCancelParcel, FormParcelException, FormAssignDeparture,
 } from '@/components/colis/ColisForms';
 import { PrintParcelReceiptButton } from '@/components/colis/PrintParcelReceiptButton';
 import { TicketScanner } from '@/components/tickets/TicketScanner';
@@ -22,6 +22,7 @@ function formatDateTime(iso: string): string {
 }
 
 const STATUS_CFG: Record<string, { label: string; color: string; bg: string; border: string }> = {
+  a_affecter: { label: 'À affecter',  color: 'text-sky-700',      bg: 'bg-sky-50',      border: 'border-sky-200'     },
   enregistre: { label: 'Enregistré', color: 'text-ink-secondary', bg: 'bg-secondary',   border: 'border-border'      },
   arrive:     { label: 'Arrivé',     color: 'text-amber-700',     bg: 'bg-amber-50',    border: 'border-amber-200'   },
   retire:     { label: 'Retiré',     color: 'text-emerald-700',   bg: 'bg-emerald-50',  border: 'border-emerald-200' },
@@ -38,7 +39,7 @@ function ParcelDetail({ parcelId, canManage, isManager, onClose, onChanged }: {
   parcelId: number; canManage: boolean; isManager: boolean; onClose: () => void; onChanged: () => void;
 }) {
   const { data, isLoading, mutate } = useParcelDetail(parcelId);
-  const [action, setAction] = useState<'release' | 'cancel' | 'exception' | 'scan-quick' | null>(null);
+  const [action, setAction] = useState<'assign' | 'release' | 'cancel' | 'exception' | 'scan-quick' | null>(null);
   const [scanBusy, setScanBusy] = useState(false);
   const [scanMessage, setScanMessage] = useState<string | null>(null);
 
@@ -46,6 +47,7 @@ function ParcelDetail({ parcelId, canManage, isManager, onClose, onChanged }: {
   if (!data) return null;
   const parcel = data.parcel;
   const cfg = STATUS_CFG[parcel.status];
+  const route = parcel.route ?? parcel.departure?.route;
 
   const refresh = () => { setAction(null); mutate(); onChanged(); };
 
@@ -70,7 +72,7 @@ function ParcelDetail({ parcelId, canManage, isManager, onClose, onChanged }: {
         <div>
           <p className="text-xs font-mono text-primary">{parcel.tracking_number}</p>
           <h3 className="text-lg font-bold text-foreground font-[family-name:var(--font-syne)]">{parcel.sender_name} → {parcel.recipient_name}</h3>
-          <p className="text-xs text-ink-secondary mt-1">{parcel.departure?.route.origin_city} → {parcel.departure?.route.destination_city}</p>
+          <p className="text-xs text-ink-secondary mt-1">{route ? `${route.origin_city} → ${route.destination_city}` : '—'}</p>
         </div>
         <div className="flex items-center gap-2">
           <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border ${cfg.bg} ${cfg.color} ${cfg.border}`}>{cfg.label}</span>
@@ -107,6 +109,11 @@ function ParcelDetail({ parcelId, canManage, isManager, onClose, onChanged }: {
 
       {canManage && (
         <div className="flex flex-wrap gap-2">
+          {parcel.status === 'a_affecter' && (
+            <Button size="sm" variant={action === 'assign' ? 'default' : 'outline'} onClick={() => setAction(action === 'assign' ? null : 'assign')}>
+              Affecter un départ
+            </Button>
+          )}
           {parcel.status === 'enregistre' && (
             <Button size="sm" onClick={() => handleScanArrival(parcel.tracking_number)} disabled={scanBusy}>
               {scanBusy ? 'Scan...' : 'Marquer arrivé'}
@@ -117,7 +124,7 @@ function ParcelDetail({ parcelId, canManage, isManager, onClose, onChanged }: {
               Remettre le colis
             </Button>
           )}
-          {parcel.status === 'enregistre' && (
+          {['a_affecter', 'enregistre'].includes(parcel.status) && (
             <Button size="sm" variant={action === 'cancel' ? 'destructive' : 'outline'} onClick={() => setAction(action === 'cancel' ? null : 'cancel')}>
               Annuler
             </Button>
@@ -131,6 +138,11 @@ function ParcelDetail({ parcelId, canManage, isManager, onClose, onChanged }: {
       )}
       {scanMessage && <p className="text-xs text-ink-secondary">{scanMessage}</p>}
 
+      {action === 'assign' && (
+        <div className="bg-secondary/60 border border-border rounded-xl p-4">
+          <FormAssignDeparture parcel={parcel} onSuccess={refresh} />
+        </div>
+      )}
       {action === 'release' && (
         <div className="bg-secondary/60 border border-border rounded-xl p-4">
           <FormReleaseParcel parcel={parcel} onSuccess={refresh} />
