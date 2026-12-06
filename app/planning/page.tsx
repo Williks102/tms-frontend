@@ -10,7 +10,7 @@ import {
 } from '@/components/planning/PlanningForms';
 import { usePermissions } from '@/lib/permissions';
 import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { FormDialog as PlanningDialog } from '@/components/ui/dialog';
 import {
   Bus, Map, DoorOpen, TrainFront, Pencil, Trash2, Plus, Clock,
   TriangleAlert, ChevronLeft, ChevronDown, ArrowRight, ArrowLeftRight,
@@ -320,28 +320,6 @@ function DepartureRow({ dep, canWrite, onEdit, onChangeStatus, selectable, selec
         </div>
       )}
     </div>
-  );
-}
-
-// ── Modale générique (remplace les 10 blocs dupliqués d'origine) ──────────
-function PlanningDialog({ open, onOpenChange, title, description, children, wide }: {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  title: string;
-  description?: string;
-  children: React.ReactNode;
-  wide?: boolean;
-}) {
-  return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className={wide ? 'max-w-2xl' : 'max-w-xl'}>
-        <DialogHeader>
-          <DialogTitle>{title}</DialogTitle>
-          {description && <DialogDescription>{description}</DialogDescription>}
-        </DialogHeader>
-        {children}
-      </DialogContent>
-    </Dialog>
   );
 }
 

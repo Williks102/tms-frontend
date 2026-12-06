@@ -9,6 +9,9 @@ import {
 import { FormRequestLeave, FormDecideLeave, FormCreateDisciplinaryRecord, FormCreateEmployee, FormImportEmployeesCsv } from '@/components/hr/HrForms';
 import { ExportCsvButton } from '@/components/ui/ExportCsvButton';
 import { usePermissions } from '@/lib/permissions';
+import { Button } from '@/components/ui/button';
+import { FormDialog } from '@/components/ui/dialog';
+import { ChevronLeft, Plus, ArrowRight, X } from 'lucide-react';
 
 type Tab = 'dashboard' | 'employees' | 'leaves' | 'disciplinary';
 
@@ -17,10 +20,10 @@ const LEAVE_TYPE_LABEL: Record<string, string> = {
 };
 
 const LEAVE_STATUS_CFG: Record<string, { label: string; color: string; bg: string; border: string }> = {
-  pending:   { label: 'En attente', color: 'text-amber-400',   bg: 'bg-amber-500/10',   border: 'border-amber-500/20'   },
-  approved:  { label: 'Approuvé',   color: 'text-emerald-400', bg: 'bg-emerald-500/10', border: 'border-emerald-500/20' },
-  rejected:  { label: 'Refusé',     color: 'text-red-400',     bg: 'bg-red-500/10',     border: 'border-red-500/20'     },
-  cancelled: { label: 'Annulé',     color: 'text-ink-secondary',   bg: 'bg-slate-800/40',   border: 'border-slate-700'      },
+  pending:   { label: 'En attente', color: 'text-amber-700',     bg: 'bg-amber-50',   border: 'border-amber-200'   },
+  approved:  { label: 'Approuvé',   color: 'text-emerald-700',   bg: 'bg-emerald-50', border: 'border-emerald-200' },
+  rejected:  { label: 'Refusé',     color: 'text-red-700',       bg: 'bg-red-50',     border: 'border-red-200'     },
+  cancelled: { label: 'Annulé',     color: 'text-ink-secondary', bg: 'bg-secondary',  border: 'border-border'      },
 };
 
 const DISCIPLINARY_TYPE_LABEL: Record<string, string> = {
@@ -41,12 +44,12 @@ function employableName(e: { name?: string; first_name?: string; last_name?: str
 }
 
 function Sk({ className = '' }: { className?: string }) {
-  return <div className={`animate-pulse bg-slate-800/50 rounded-lg ${className}`} />;
+  return <div className={`animate-pulse bg-secondary rounded-lg ${className}`} />;
 }
 
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="bg-[#0A1020] border border-slate-800/60 rounded-xl p-4">
+    <div className="bg-card border border-border rounded-xl p-4">
       <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">{title}</p>
       {children}
     </div>
@@ -57,10 +60,10 @@ function LeaveRow({ leave, canManage, onDecided }: { leave: LeaveRequest; canMan
   const [showDecide, setShowDecide] = useState(false);
   const cfg = LEAVE_STATUS_CFG[leave.status];
   return (
-    <div className="p-3 rounded-lg bg-slate-900/40 border border-slate-800/60">
+    <div className="p-3 rounded-lg bg-secondary/60 border border-border">
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0">
-          <p className="text-xs font-semibold text-slate-200 truncate">{employableName(leave.employable)}</p>
+          <p className="text-xs font-semibold text-foreground truncate">{employableName(leave.employable)}</p>
           <p className="text-[11px] text-ink-secondary mt-0.5">
             {LEAVE_TYPE_LABEL[leave.type]} · {formatDate(leave.start_date)} → {formatDate(leave.end_date)}
           </p>
@@ -70,15 +73,15 @@ function LeaveRow({ leave, canManage, onDecided }: { leave: LeaveRequest; canMan
         </span>
       </div>
       {leave.reason && <p className="text-[11px] text-ink-secondary mt-2">{leave.reason}</p>}
-      {leave.decision_notes && <p className="text-[11px] text-red-400/80 mt-2">Motif refus: {leave.decision_notes}</p>}
+      {leave.decision_notes && <p className="text-[11px] text-red-700 mt-2">Motif refus: {leave.decision_notes}</p>}
       {canManage && leave.status === 'pending' && (
         <div className="mt-2">
           {!showDecide ? (
-            <button onClick={() => setShowDecide(true)} className="text-[11px] font-semibold text-indigo-400 hover:text-indigo-300">
-              Traiter la demande →
-            </button>
+            <Button variant="link" className="text-[11px]" onClick={() => setShowDecide(true)}>
+              Traiter la demande <ArrowRight className="w-3 h-3" />
+            </Button>
           ) : (
-            <div className="mt-2 pt-2 border-t border-slate-800/60">
+            <div className="mt-2 pt-2 border-t border-border">
               <FormDecideLeave leaveId={leave.id} onSuccess={() => { setShowDecide(false); onDecided(); }} />
             </div>
           )}
@@ -97,17 +100,17 @@ function DashboardTab({ canManage }: { canManage: boolean }) {
     <div className="p-6 space-y-4">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <Panel title="Personnel">
-          <p className="text-2xl font-bold text-white font-[family-name:var(--font-syne)]">{data.headcount.staff + data.headcount.drivers}</p>
+          <p className="text-2xl font-bold text-foreground font-[family-name:var(--font-syne)]">{data.headcount.staff + data.headcount.drivers}</p>
           <p className="text-[11px] text-ink-secondary mt-1">{data.headcount.staff} staff · {data.headcount.drivers} chauffeurs</p>
         </Panel>
         <Panel title="Congés en attente">
-          <p className="text-2xl font-bold text-amber-400 font-[family-name:var(--font-syne)]">{data.leaves_pending.length}</p>
+          <p className="text-2xl font-bold text-amber-700 font-[family-name:var(--font-syne)]">{data.leaves_pending.length}</p>
         </Panel>
         <Panel title="En congé aujourd'hui">
-          <p className="text-2xl font-bold text-purple-400 font-[family-name:var(--font-syne)]">{data.leaves_active_today.length}</p>
+          <p className="text-2xl font-bold text-purple-700 font-[family-name:var(--font-syne)]">{data.leaves_active_today.length}</p>
         </Panel>
         <Panel title="Contrats < 30 jours">
-          <p className="text-2xl font-bold text-red-400 font-[family-name:var(--font-syne)]">{data.contracts_expiring.length}</p>
+          <p className="text-2xl font-bold text-red-700 font-[family-name:var(--font-syne)]">{data.contracts_expiring.length}</p>
         </Panel>
       </div>
 
@@ -128,9 +131,9 @@ function DashboardTab({ canManage }: { canManage: boolean }) {
           ) : (
             <div className="space-y-2">
               {data.contracts_expiring.map(c => (
-                <div key={`${c.type}-${c.id}`} className="flex items-center justify-between p-3 rounded-lg bg-slate-900/40 border border-slate-800/60">
-                  <p className="text-xs text-slate-300">{c.name}</p>
-                  <p className="text-[11px] font-semibold text-red-400">{formatDate(c.contract_end_date)}</p>
+                <div key={`${c.type}-${c.id}`} className="flex items-center justify-between p-3 rounded-lg bg-secondary/60 border border-border">
+                  <p className="text-xs text-foreground">{c.name}</p>
+                  <p className="text-[11px] font-semibold text-red-700">{formatDate(c.contract_end_date)}</p>
                 </div>
               ))}
             </div>
@@ -143,9 +146,9 @@ function DashboardTab({ canManage }: { canManage: boolean }) {
           ) : (
             <div className="space-y-2">
               {data.documents_expiring.map(d => (
-                <div key={d.id} className="flex items-center justify-between p-3 rounded-lg bg-slate-900/40 border border-slate-800/60">
-                  <p className="text-xs text-slate-300">{d.driver.first_name} {d.driver.last_name} — {d.type}</p>
-                  <p className="text-[11px] font-semibold text-amber-400">{formatDate(d.expires_at)}</p>
+                <div key={d.id} className="flex items-center justify-between p-3 rounded-lg bg-secondary/60 border border-border">
+                  <p className="text-xs text-foreground">{d.driver.first_name} {d.driver.last_name} — {d.type}</p>
+                  <p className="text-[11px] font-semibold text-amber-700">{formatDate(d.expires_at)}</p>
                 </div>
               ))}
             </div>
@@ -158,8 +161,8 @@ function DashboardTab({ canManage }: { canManage: boolean }) {
           ) : (
             <div className="space-y-2">
               {data.recent_disciplinary.map(r => (
-                <div key={r.id} className="p-3 rounded-lg bg-slate-900/40 border border-slate-800/60">
-                  <p className="text-xs font-semibold text-slate-300">{employableName(r.employable)} — {DISCIPLINARY_TYPE_LABEL[r.type]}</p>
+                <div key={r.id} className="p-3 rounded-lg bg-secondary/60 border border-border">
+                  <p className="text-xs font-semibold text-foreground">{employableName(r.employable)} — {DISCIPLINARY_TYPE_LABEL[r.type]}</p>
                   <p className="text-[11px] text-ink-secondary mt-1">{r.description}</p>
                   <p className="text-[10px] text-ink-secondary mt-1">{formatDate(r.issued_at)}</p>
                 </div>
@@ -185,22 +188,22 @@ function EmployeeDetailPanel({ type, id, canManage, onClose }: { type: Employabl
     <div className="p-6 space-y-4">
       <div className="flex items-start justify-between">
         <div>
-          <h3 className="text-lg font-bold text-white font-[family-name:var(--font-syne)]">{name}</h3>
+          <h3 className="text-lg font-bold text-foreground font-[family-name:var(--font-syne)]">{name}</h3>
           <p className="text-xs text-ink-secondary mt-1">{type === 'driver' ? 'Chauffeur' : emp.role}</p>
         </div>
-        <button onClick={onClose} className="text-xs text-ink-secondary hover:text-slate-300">Fermer ✕</button>
+        <Button variant="ghost" size="sm" onClick={onClose}>
+          <X className="w-3.5 h-3.5" /> Fermer
+        </Button>
       </div>
 
       {canManage && (
         <div className="flex gap-2">
-          <button onClick={() => setAction(action === 'leave' ? null : 'leave')}
-            className={`rounded-lg px-3 py-2 text-xs font-semibold ${action === 'leave' ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-300'}`}>
+          <Button size="sm" variant={action === 'leave' ? 'default' : 'outline'} onClick={() => setAction(action === 'leave' ? null : 'leave')}>
             Demander un congé
-          </button>
-          <button onClick={() => setAction(action === 'disciplinary' ? null : 'disciplinary')}
-            className={`rounded-lg px-3 py-2 text-xs font-semibold ${action === 'disciplinary' ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-300'}`}>
+          </Button>
+          <Button size="sm" variant={action === 'disciplinary' ? 'default' : 'outline'} onClick={() => setAction(action === 'disciplinary' ? null : 'disciplinary')}>
             Enregistrement disciplinaire
-          </button>
+          </Button>
         </div>
       )}
       {action === 'leave' && (
@@ -222,8 +225,8 @@ function EmployeeDetailPanel({ type, id, canManage, onClose }: { type: Employabl
             {emp.leave_requests.map((l: LeaveRequest) => {
               const cfg = LEAVE_STATUS_CFG[l.status];
               return (
-                <div key={l.id} className="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/40 border border-slate-800/60">
-                  <p className="text-[11px] text-slate-400">{LEAVE_TYPE_LABEL[l.type]} · {formatDate(l.start_date)} → {formatDate(l.end_date)}</p>
+                <div key={l.id} className="flex items-center justify-between p-2.5 rounded-lg bg-secondary/60 border border-border">
+                  <p className="text-[11px] text-ink-secondary">{LEAVE_TYPE_LABEL[l.type]} · {formatDate(l.start_date)} → {formatDate(l.end_date)}</p>
                   <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${cfg.bg} ${cfg.color} ${cfg.border}`}>{cfg.label}</span>
                 </div>
               );
@@ -238,8 +241,8 @@ function EmployeeDetailPanel({ type, id, canManage, onClose }: { type: Employabl
         ) : (
           <div className="space-y-2">
             {emp.disciplinary_records.map((r: DisciplinaryRecord) => (
-              <div key={r.id} className="p-2.5 rounded-lg bg-slate-900/40 border border-slate-800/60">
-                <p className="text-[11px] font-semibold text-slate-300">{DISCIPLINARY_TYPE_LABEL[r.type]}</p>
+              <div key={r.id} className="p-2.5 rounded-lg bg-secondary/60 border border-border">
+                <p className="text-[11px] font-semibold text-foreground">{DISCIPLINARY_TYPE_LABEL[r.type]}</p>
                 <p className="text-[11px] text-ink-secondary mt-0.5">{r.description}</p>
                 <p className="text-[10px] text-ink-secondary mt-1">{formatDate(r.issued_at)}</p>
               </div>
@@ -268,25 +271,23 @@ function EmployeesTab({ canManage }: { canManage: boolean }) {
 
   return (
     <div className="flex flex-col lg:flex-row lg:h-full">
-      <div className={`${mobileShowList ? 'flex' : 'hidden'} lg:flex flex-col w-full lg:w-96 flex-shrink-0 border-r border-slate-800/60`}>
-        <div className="p-4 border-b border-slate-800/60 space-y-2">
+      <div className={`${mobileShowList ? 'flex' : 'hidden'} lg:flex flex-col w-full lg:w-96 flex-shrink-0 border-r border-border`}>
+        <div className="p-4 border-b border-border space-y-2">
           {canManage && (
             <div className="flex flex-wrap gap-2 mb-2">
-              <button onClick={() => setShowCreateForm(true)}
-                className="rounded-lg bg-indigo-600 px-3 py-1.5 text-[11px] font-semibold text-white">
-                + Nouveau membre du personnel
-              </button>
-              <button onClick={() => setShowImportForm(true)}
-                className="rounded-lg border border-indigo-500/30 bg-indigo-500/10 px-3 py-1.5 text-[11px] font-semibold text-indigo-400">
-                + Import CSV
-              </button>
-              <ExportCsvButton endpoint="/hr/employees/export" fallbackFilename="personnel.csv" label="⬇ Exporter" className="rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-1.5 text-[11px] font-semibold text-slate-300" />
+              <Button size="sm" onClick={() => setShowCreateForm(true)}>
+                <Plus className="w-3.5 h-3.5" /> Nouveau membre du personnel
+              </Button>
+              <Button size="sm" variant="outline" onClick={() => setShowImportForm(true)}>
+                <Plus className="w-3.5 h-3.5" /> Import CSV
+              </Button>
+              <ExportCsvButton endpoint="/hr/employees/export" fallbackFilename="personnel.csv" label="Exporter" className="rounded-lg border border-border bg-transparent hover:bg-secondary px-3 py-1.5 text-[11px] font-semibold text-foreground disabled:opacity-50" />
             </div>
           )}
           <input type="text" placeholder="Rechercher..." value={search} onChange={e => setSearch(e.target.value)}
-            className="w-full bg-slate-800/60 border border-slate-700 text-slate-300 text-xs rounded-lg px-3 py-2 placeholder-slate-600 focus:outline-none focus:border-indigo-500/50" />
+            className="input text-xs" />
           <select value={typeFilter} onChange={e => setTypeFilter(e.target.value)}
-            className="w-full bg-slate-800/60 border border-slate-700 text-slate-300 text-xs rounded-lg px-3 py-2 focus:outline-none focus:border-indigo-500/50">
+            className="input text-xs">
             <option value="">Tous les types</option>
             <option value="user">Staff</option>
             <option value="driver">Chauffeurs</option>
@@ -298,8 +299,8 @@ function EmployeesTab({ canManage }: { canManage: boolean }) {
             : employees.map((e: Employee) => (
               <button key={`${e.type}-${e.id}`} onClick={() => { setSelected({ type: e.type, id: e.id }); setMobileShowList(false); }}
                 className={`w-full text-left p-3 rounded-xl border transition-all
-                  ${selected?.type === e.type && selected?.id === e.id ? 'bg-indigo-500/10 border-indigo-500/30' : 'bg-[#080D1A] border-slate-800/60 hover:border-slate-700'}`}>
-                <p className="text-xs font-bold text-white truncate">{e.name}</p>
+                  ${selected?.type === e.type && selected?.id === e.id ? 'bg-primary/10 border-primary/30' : 'bg-card border-border hover:border-slate-300'}`}>
+                <p className="text-xs font-bold text-foreground truncate">{e.name}</p>
                 <p className="text-[11px] text-ink-secondary mt-0.5">{e.role_or_position} · {e.contact}</p>
                 {e.contract_type && <p className="text-[10px] text-ink-secondary mt-1">{e.contract_type.toUpperCase()}{e.contract_end_date ? ` — fin ${formatDate(e.contract_end_date)}` : ''}</p>}
               </button>
@@ -311,9 +312,9 @@ function EmployeesTab({ canManage }: { canManage: boolean }) {
       <div className={`${mobileShowList ? 'hidden' : 'block'} lg:block flex-1 overflow-y-auto`}>
         <button
           onClick={() => setMobileShowList(true)}
-          className="lg:hidden w-full flex items-center gap-1.5 px-4 py-2.5 border-b border-slate-800/60 bg-[#080D1A] text-xs text-slate-400 hover:text-white"
+          className="lg:hidden w-full flex items-center gap-1.5 px-4 py-2.5 border-b border-border bg-card text-xs text-ink-secondary hover:text-foreground"
         >
-          ← Retour à la liste
+          <ChevronLeft className="w-3.5 h-3.5" /> Retour à la liste
         </button>
         {selected ? (
           <EmployeeDetailPanel type={selected.type} id={selected.id} canManage={canManage} onClose={() => { setSelected(null); setMobileShowList(true); }} />
@@ -324,35 +325,13 @@ function EmployeesTab({ canManage }: { canManage: boolean }) {
         )}
       </div>
 
-      {showCreateForm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="w-full max-w-lg rounded-2xl border border-slate-800 bg-[#080D1A] p-5 max-h-[90vh] overflow-y-auto">
-            <div className="mb-4 flex items-center justify-between">
-              <div>
-                <h3 className="text-sm font-semibold text-white">Nouveau membre du personnel</h3>
-                <p className="text-xs text-ink-secondary">Crée un compte de connexion et lui assigne un rôle</p>
-              </div>
-              <button onClick={() => setShowCreateForm(false)} className="text-sm text-slate-400">✕</button>
-            </div>
-            <FormCreateEmployee onSuccess={() => { setShowCreateForm(false); mutate(); }} />
-          </div>
-        </div>
-      )}
+      <FormDialog open={showCreateForm} onOpenChange={setShowCreateForm} title="Nouveau membre du personnel" description="Crée un compte de connexion et lui assigne un rôle">
+        <FormCreateEmployee onSuccess={() => { setShowCreateForm(false); mutate(); }} />
+      </FormDialog>
 
-      {showImportForm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="w-full max-w-lg rounded-2xl border border-slate-800 bg-[#080D1A] p-5 max-h-[90vh] overflow-y-auto">
-            <div className="mb-4 flex items-center justify-between">
-              <div>
-                <h3 className="text-sm font-semibold text-white">Import CSV</h3>
-                <p className="text-xs text-ink-secondary">Création en masse de comptes personnel</p>
-              </div>
-              <button onClick={() => setShowImportForm(false)} className="text-sm text-slate-400">✕</button>
-            </div>
-            <FormImportEmployeesCsv onSuccess={() => { setShowImportForm(false); mutate(); }} />
-          </div>
-        </div>
-      )}
+      <FormDialog open={showImportForm} onOpenChange={setShowImportForm} title="Import CSV" description="Création en masse de comptes personnel">
+        <FormImportEmployeesCsv onSuccess={() => { setShowImportForm(false); mutate(); }} />
+      </FormDialog>
     </div>
   );
 }
@@ -368,7 +347,7 @@ function LeavesTab({ canManage }: { canManage: boolean }) {
     <div className="p-6">
       <div className="mb-4">
         <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)}
-          className="bg-slate-800/60 border border-slate-700 text-slate-300 text-xs rounded-lg px-3 py-2 focus:outline-none focus:border-indigo-500/50">
+          className="input w-auto text-xs py-1.5">
           <option value="">Tous les statuts</option>
           <option value="pending">En attente</option>
           <option value="approved">Approuvé</option>
@@ -401,10 +380,10 @@ function DisciplinaryTab() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {records.map(r => (
-            <div key={r.id} className="p-4 rounded-xl bg-[#080D1A] border border-slate-800/60">
+            <div key={r.id} className="p-4 rounded-xl bg-card border border-border">
               <div className="flex items-center justify-between">
-                <p className="text-sm font-bold text-white">{employableName(r.employable)}</p>
-                <span className="text-[10px] font-bold text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full">
+                <p className="text-sm font-bold text-foreground">{employableName(r.employable)}</p>
+                <span className="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">
                   {DISCIPLINARY_TYPE_LABEL[r.type]}
                 </span>
               </div>
@@ -431,19 +410,19 @@ export default function HrPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#060A14]">
-      <header className="h-14 border-b border-slate-800/60 bg-[#080D1A] flex items-center px-4 sm:px-6">
+    <div className="min-h-screen bg-background">
+      <header className="h-14 border-b border-border bg-card flex items-center px-4 sm:px-6">
         <div className="min-w-0">
-          <h1 className="text-sm font-bold text-white tracking-widest uppercase font-[family-name:var(--font-syne)]">Ressources Humaines</h1>
+          <h1 className="text-sm font-bold text-foreground tracking-widest uppercase font-[family-name:var(--font-syne)]">Ressources Humaines</h1>
           <p className="text-xs text-ink-secondary truncate hidden sm:block">Personnel, congés et suivi disciplinaire</p>
         </div>
       </header>
 
-      <div className="flex gap-1 px-4 sm:px-6 pt-4 border-b border-slate-800/60 bg-[#060A14] overflow-x-auto">
+      <div className="flex gap-1 px-4 sm:px-6 pt-4 border-b border-border bg-background overflow-x-auto">
         {tabs.map(t => (
           <button key={t.id} onClick={() => setTab(t.id)}
             className={`px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 transition-all font-[family-name:var(--font-syne)] whitespace-nowrap
-              ${tab === t.id ? 'border-indigo-400 text-indigo-400' : 'border-transparent text-ink-secondary hover:text-slate-300'}`}>
+              ${tab === t.id ? 'border-primary text-primary' : 'border-transparent text-ink-secondary hover:text-foreground'}`}>
             {t.label}
           </button>
         ))}

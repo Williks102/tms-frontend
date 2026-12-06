@@ -6,6 +6,7 @@ import { useRoutes, useDepartures } from '@/hooks/usePlanning';
 import { useTicketManifest, Ticket } from '@/hooks/useTickets';
 import { PrintTicketButton } from './PrintTicketButton';
 import { Field } from '@/components/ui/Field';
+import { Button } from '@/components/ui/button';
 
 interface FormProps {
   onSuccess?: () => void;
@@ -112,9 +113,9 @@ function TrajetDepartSiegeFields({
       </div>
 
       {selectedDeparture && (
-        <div className="flex items-center justify-between text-[11px] text-ink-secondary bg-slate-900/40 rounded-lg px-3 py-2">
+        <div className="flex items-center justify-between text-[11px] text-ink-secondary bg-secondary/60 rounded-lg px-3 py-2">
           <span>Départ #{selectedDeparture.id} · Quai {selectedDeparture.boarding_gate ?? '—'}</span>
-          <span className="text-emerald-400 font-[family-name:var(--font-mono)]">
+          <span className="text-emerald-700 font-[family-name:var(--font-mono)]">
             {new Intl.NumberFormat('fr-FR').format(selectedDeparture.route.base_fare)} F
           </span>
         </div>
@@ -208,16 +209,16 @@ export function FormSellPhysicalTicket({ onSuccess }: FormProps) {
   if (soldTicket) {
     return (
       <div className="space-y-3">
-        <p className="text-xs text-emerald-400">Billet {soldTicket.reference} vendu — {soldTicket.passenger_name}</p>
+        <p className="text-xs text-emerald-700">Billet {soldTicket.reference} vendu — {soldTicket.passenger_name}</p>
         <div className="flex gap-2">
-          <PrintTicketButton ticket={soldTicket} label="🖨 Imprimer le billet" className="rounded-lg bg-emerald-600 hover:bg-emerald-500 px-3 py-2 text-sm font-semibold text-white" />
-          <button
-            type="button"
-            onClick={() => { setSoldTicket(null); onSuccess?.(); }}
-            className="rounded-lg bg-slate-700 hover:bg-slate-600 px-3 py-2 text-sm font-semibold text-white"
-          >
+          <PrintTicketButton
+            ticket={soldTicket}
+            label="Imprimer le billet"
+            className="rounded-lg h-11 px-4 text-sm font-semibold bg-primary text-primary-foreground hover:bg-primary-hover"
+          />
+          <Button type="button" variant="outline" onClick={() => { setSoldTicket(null); onSuccess?.(); }}>
             Terminer
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -225,7 +226,7 @@ export function FormSellPhysicalTicket({ onSuccess }: FormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
 
       <TrajetDepartSiegeFields
         departureId={form.departure_id}
@@ -252,13 +253,9 @@ export function FormSellPhysicalTicket({ onSuccess }: FormProps) {
           <input type="number" className="input" placeholder="4500" value={form.price_fcfa} onChange={(e) => setForm({ ...form, price_fcfa: e.target.value })} />
         </Field>
       </div>
-      <button
-        type="submit"
-        disabled={loading || !form.departure_id}
-        className="w-full rounded-lg bg-emerald-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50"
-      >
+      <Button type="submit" disabled={loading || !form.departure_id} className="w-full">
         {loading ? 'Vente...' : 'Vendre le billet'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -307,7 +304,7 @@ export function FormUpdateTicketStatus({ ticketId, currentStatus, onSuccess }: {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
       <Field label="Action">
         <select className="input" value={status} onChange={(e) => setStatus(e.target.value)}>
           {options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
@@ -316,9 +313,9 @@ export function FormUpdateTicketStatus({ ticketId, currentStatus, onSuccess }: {
       <Field label="Motif" description="Obligatoire pour annuler ou rembourser">
         <textarea className="input min-h-[80px]" placeholder="Raison de l'annulation ou du remboursement..." value={reason} onChange={(e) => setReason(e.target.value)} />
       </Field>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-slate-700 px-3 py-2 text-sm font-semibold text-white">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Mise à jour...' : 'Confirmer'}
-      </button>
+      </Button>
     </form>
   );
 }

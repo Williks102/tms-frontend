@@ -5,6 +5,9 @@ import { useVehicles, useVehicleDetail, Vehicle } from '@/hooks/useVehicles';
 import { FormCreateVehicle, FormEditVehicle, FormUploadVehicleDocument } from '@/components/vehicles/VehicleForms';
 import { usePermissions } from '@/lib/permissions';
 import { ExportCsvButton } from '@/components/ui/ExportCsvButton';
+import { Button } from '@/components/ui/button';
+import { FormDialog } from '@/components/ui/dialog';
+import { Bus, TriangleAlert, ChevronLeft, Plus } from 'lucide-react';
 
 function formatFCFA(n: number): string {
   return new Intl.NumberFormat('fr-FR').format(Math.round(n)) + ' F';
@@ -18,33 +21,37 @@ function formatKm(n: number): string {
   return new Intl.NumberFormat('fr-FR').format(Math.round(n)) + ' km';
 }
 
+// ── Statuts — fonds/bordures pastel + texte -700 (contraste AA sur fond clair ;
+// les teintes -400/-500 d'origine étaient calibrées pour un fond sombre et
+// tombent sous le seuil 4,5:1 sur blanc). "on_trip" utilise les jetons
+// primary plutôt qu'un bleu littéral : le bleu est réservé à la marque. ──
 const STATUS_CFG: Record<string, { label: string; dot: string; text: string; bg: string; border: string }> = {
-  available:   { label: 'Disponible',    dot: 'bg-emerald-400', text: 'text-emerald-400', bg: 'bg-emerald-500/10', border: 'border-emerald-500/20' },
-  on_trip:     { label: 'En route',      dot: 'bg-blue-400',    text: 'text-blue-400',    bg: 'bg-blue-500/10',    border: 'border-blue-500/20'    },
-  boarding:    { label: 'Embarquement',  dot: 'bg-amber-400',   text: 'text-amber-400',   bg: 'bg-amber-500/10',   border: 'border-amber-500/20'   },
-  maintenance: { label: 'Maintenance',   dot: 'bg-orange-400',  text: 'text-orange-400',  bg: 'bg-orange-500/10',  border: 'border-orange-500/20'  },
-  inactive:    { label: 'Inactif',       dot: 'bg-slate-500',   text: 'text-ink-secondary',   bg: 'bg-slate-800/40',   border: 'border-slate-700'      },
+  available:   { label: 'Disponible',    dot: 'bg-emerald-400', text: 'text-emerald-700',   bg: 'bg-emerald-50', border: 'border-emerald-200' },
+  on_trip:     { label: 'En route',      dot: 'bg-primary',     text: 'text-primary',       bg: 'bg-primary/10', border: 'border-primary/20'  },
+  boarding:    { label: 'Embarquement',  dot: 'bg-amber-400',   text: 'text-amber-700',     bg: 'bg-amber-50',   border: 'border-amber-200'    },
+  maintenance: { label: 'Maintenance',   dot: 'bg-orange-400',  text: 'text-orange-700',    bg: 'bg-orange-50',  border: 'border-orange-200'   },
+  inactive:    { label: 'Inactif',       dot: 'bg-slate-400',   text: 'text-ink-secondary', bg: 'bg-secondary',  border: 'border-border'       },
 };
 
 const SEVERITY_CFG: Record<string, string> = {
-  low: 'text-slate-400 bg-slate-800/40 border-slate-700',
-  medium: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
-  high: 'text-orange-400 bg-orange-500/10 border-orange-500/20',
-  critical: 'text-red-400 bg-red-500/10 border-red-500/20',
+  low: 'text-ink-secondary bg-secondary border-border',
+  medium: 'text-amber-700 bg-amber-50 border-amber-200',
+  high: 'text-orange-700 bg-orange-50 border-orange-200',
+  critical: 'text-red-700 bg-red-50 border-red-200',
 };
 
 function Sk({ className = '' }: { className?: string }) {
-  return <div className={`animate-pulse bg-slate-800/50 rounded-lg ${className}`} />;
+  return <div className={`animate-pulse bg-secondary rounded-lg ${className}`} />;
 }
 
 function VehicleCard({ vehicle, selected, onClick }: { vehicle: Vehicle; selected: boolean; onClick: () => void }) {
   const cfg = STATUS_CFG[vehicle.status] || STATUS_CFG.available;
   return (
-    <button onClick={onClick} className={`w-full text-left p-4 rounded-xl border transition-all
-      ${selected ? 'bg-blue-500/10 border-blue-500/30' : 'bg-[#080D1A] border-slate-800/60 hover:border-slate-700 hover:bg-slate-800/20'}`}>
+    <button onClick={onClick} className={`w-full text-left p-4 rounded-xl border transition-all hover:border-slate-300
+      ${selected ? 'bg-primary/10 border-primary/30' : 'bg-card border-border hover:bg-secondary'}`}>
       <div className="flex items-start justify-between gap-2 mb-2">
         <div>
-          <p className="text-sm font-bold text-white font-[family-name:var(--font-syne)] font-[family-name:var(--font-mono)]">{vehicle.plate_number}</p>
+          <p className="text-sm font-bold text-foreground font-[family-name:var(--font-syne)] font-[family-name:var(--font-mono)]">{vehicle.plate_number}</p>
           <p className="text-[11px] text-ink-secondary mt-0.5">{vehicle.model}</p>
         </div>
         <span className={`inline-flex items-center gap-1.5 text-[10px] font-semibold px-2 py-0.5 rounded-full border ${cfg.bg} ${cfg.text} ${cfg.border}`}>
@@ -73,41 +80,39 @@ function VehiclePanel({ vehicleId, canWrite, onEdit }: { vehicleId: number; canW
 
   return (
     <div className="h-full overflow-y-auto">
-      <div className="p-6 border-b border-slate-800/60">
+      <div className="p-6 border-b border-border">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 className="text-xl font-bold text-white font-[family-name:var(--font-syne)] mb-1 font-[family-name:var(--font-mono)]">{vehicle.plate_number}</h2>
-            <p className="text-sm text-slate-400 mb-2">{vehicle.model}</p>
+            <h2 className="text-xl font-bold text-foreground font-[family-name:var(--font-syne)] mb-1 font-[family-name:var(--font-mono)]">{vehicle.plate_number}</h2>
+            <p className="text-sm text-ink-secondary mb-2">{vehicle.model}</p>
             <div className="flex flex-wrap items-center gap-2">
               <span className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full border ${cfg.bg} ${cfg.text} ${cfg.border}`}>
                 <span className={`w-2 h-2 rounded-full ${cfg.dot}`} />{cfg.label}
               </span>
-              <span className="text-xs bg-slate-800 text-slate-400 border border-slate-700 px-2 py-0.5 rounded-full font-bold">{vehicle.capacity} places</span>
+              <span className="text-xs bg-secondary text-ink-secondary border border-border px-2 py-0.5 rounded-full font-bold">{vehicle.capacity} places</span>
               {needs_maintenance && (
-                <span className="text-xs bg-red-500/10 text-red-400 border border-red-500/20 px-2 py-0.5 rounded-full font-bold">⚠ Maintenance proche</span>
+                <span className="inline-flex items-center gap-1 text-xs bg-red-50 text-red-700 border border-red-200 px-2 py-0.5 rounded-full font-bold">
+                  <TriangleAlert className="w-3 h-3" /> Maintenance proche
+                </span>
               )}
             </div>
           </div>
           {canWrite && (
             <div className="flex gap-2 flex-shrink-0">
-              <button onClick={() => setShowDocForm(true)} className="rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-300">
-                Documents
-              </button>
-              <button onClick={() => onEdit(vehicle)} className="rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-300">
-                Modifier
-              </button>
+              <Button size="sm" variant="outline" onClick={() => setShowDocForm(true)}>Documents</Button>
+              <Button size="sm" variant="outline" onClick={() => onEdit(vehicle)}>Modifier</Button>
             </div>
           )}
         </div>
         {(vehicle.insurance_expires_at || vehicle.controle_technique_expires_at) && (
           <div className="flex flex-wrap gap-2 mt-3">
             {vehicle.insurance_expires_at && (
-              <span className={`text-[10px] px-2 py-0.5 rounded-full border ${new Date(vehicle.insurance_expires_at) < new Date() ? 'bg-red-500/10 text-red-400 border-red-500/20' : 'bg-slate-800 text-slate-400 border-slate-700'}`}>
+              <span className={`text-[10px] px-2 py-0.5 rounded-full border ${new Date(vehicle.insurance_expires_at) < new Date() ? 'bg-red-50 text-red-700 border-red-200' : 'bg-secondary text-ink-secondary border-border'}`}>
                 Assurance: {formatDate(vehicle.insurance_expires_at)}
               </span>
             )}
             {vehicle.controle_technique_expires_at && (
-              <span className={`text-[10px] px-2 py-0.5 rounded-full border ${new Date(vehicle.controle_technique_expires_at) < new Date() ? 'bg-red-500/10 text-red-400 border-red-500/20' : 'bg-slate-800 text-slate-400 border-slate-700'}`}>
+              <span className={`text-[10px] px-2 py-0.5 rounded-full border ${new Date(vehicle.controle_technique_expires_at) < new Date() ? 'bg-red-50 text-red-700 border-red-200' : 'bg-secondary text-ink-secondary border-border'}`}>
                 Contrôle technique: {formatDate(vehicle.controle_technique_expires_at)}
               </span>
             )}
@@ -115,19 +120,11 @@ function VehiclePanel({ vehicleId, canWrite, onEdit }: { vehicleId: number; canW
         )}
       </div>
 
-      {showDocForm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="w-full max-w-lg rounded-2xl border border-slate-800 bg-[#080D1A] p-5">
-            <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-white">Ajouter un document — {vehicle.plate_number}</h3>
-              <button onClick={() => setShowDocForm(false)} className="text-sm text-slate-400">✕</button>
-            </div>
-            <FormUploadVehicleDocument vehicleId={vehicle.id} onSuccess={() => { setShowDocForm(false); mutate(); }} />
-          </div>
-        </div>
-      )}
+      <FormDialog open={showDocForm} onOpenChange={setShowDocForm} title={`Ajouter un document — ${vehicle.plate_number}`}>
+        <FormUploadVehicleDocument vehicleId={vehicle.id} onSuccess={() => { setShowDocForm(false); mutate(); }} />
+      </FormDialog>
 
-      <div className="flex gap-1 px-4 sm:px-6 pt-4 border-b border-slate-800/40">
+      <div className="flex gap-1 px-4 sm:px-6 pt-4 border-b border-border">
         {[
           { id: 'overview', label: 'Aperçu' },
           { id: 'maintenance', label: 'Maintenance' },
@@ -136,7 +133,7 @@ function VehiclePanel({ vehicleId, canWrite, onEdit }: { vehicleId: number; canW
         ].map(t => (
           <button key={t.id} onClick={() => setTab(t.id as any)}
             className={`px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 transition-all font-[family-name:var(--font-syne)]
-              ${tab === t.id ? 'border-blue-400 text-blue-400' : 'border-transparent text-ink-secondary hover:text-slate-300'}`}>
+              ${tab === t.id ? 'border-primary text-primary' : 'border-transparent text-ink-secondary hover:text-foreground'}`}>
             {t.label}
           </button>
         ))}
@@ -145,7 +142,7 @@ function VehiclePanel({ vehicleId, canWrite, onEdit }: { vehicleId: number; canW
       <div className="p-6">
         {tab === 'overview' && (
           <div className="space-y-4">
-            <div className="bg-[#0A1020] border border-slate-800/60 rounded-xl p-4">
+            <div className="bg-secondary/60 border border-border rounded-xl p-4">
               <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">Informations</p>
               <div className="grid grid-cols-2 gap-4 text-xs">
                 {[
@@ -156,21 +153,21 @@ function VehiclePanel({ vehicleId, canWrite, onEdit }: { vehicleId: number; canW
                 ].map(item => (
                   <div key={item.label}>
                     <p className="text-ink-secondary mb-0.5">{item.label}</p>
-                    <p className="text-slate-300 font-[family-name:var(--font-mono)]">{item.value}</p>
+                    <p className="text-foreground font-[family-name:var(--font-mono)]">{item.value}</p>
                   </div>
                 ))}
               </div>
             </div>
-            <div className={`rounded-xl p-4 border ${needs_maintenance ? 'bg-red-500/10 border-red-500/20' : 'bg-slate-900/40 border-slate-800/60'}`}>
+            <div className={`rounded-xl p-4 border ${needs_maintenance ? 'bg-red-50 border-red-200' : 'bg-secondary/60 border-border'}`}>
               <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-2 font-[family-name:var(--font-syne)]">Prochaine maintenance</p>
-              <p className={`text-lg font-bold font-[family-name:var(--font-syne)] ${needs_maintenance ? 'text-red-400' : 'text-slate-300'}`}>
+              <p className={`text-lg font-bold font-[family-name:var(--font-syne)] ${needs_maintenance ? 'text-red-700' : 'text-foreground'}`}>
                 {formatKm(km_before_maintenance)} restants
               </p>
             </div>
             {vehicle.notes && (
-              <div className="bg-slate-900/40 border border-slate-800/60 rounded-xl p-4">
+              <div className="bg-secondary/60 border border-border rounded-xl p-4">
                 <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-2 font-[family-name:var(--font-syne)]">Notes</p>
-                <p className="text-xs text-slate-300">{vehicle.notes}</p>
+                <p className="text-xs text-foreground">{vehicle.notes}</p>
               </div>
             )}
           </div>
@@ -185,17 +182,17 @@ function VehiclePanel({ vehicleId, canWrite, onEdit }: { vehicleId: number; canW
               ) : (
                 <div className="space-y-2">
                   {vehicle.maintenance_plans.map(plan => (
-                    <div key={plan.id} className="bg-[#0A1020] border border-slate-800/60 rounded-lg p-3 flex items-center justify-between text-xs">
+                    <div key={plan.id} className="bg-secondary/60 border border-border rounded-lg p-3 flex items-center justify-between text-xs">
                       <div>
-                        <p className="text-slate-300 font-semibold">{plan.type}</p>
+                        <p className="text-foreground font-semibold">{plan.type}</p>
                         <p className="text-ink-secondary text-[10px] mt-0.5">
                           {plan.trigger_km ? `Déclenché à ${formatKm(plan.trigger_km)}` : plan.trigger_date ? `Prévu le ${formatDate(plan.trigger_date)}` : '—'}
                         </p>
                       </div>
                       <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
-                        plan.status === 'overdue' ? 'text-red-400 bg-red-500/10 border-red-500/20' :
-                        plan.status === 'due' ? 'text-amber-400 bg-amber-500/10 border-amber-500/20' :
-                        'text-slate-400 bg-slate-800/40 border-slate-700'
+                        plan.status === 'overdue' ? 'text-red-700 bg-red-50 border-red-200' :
+                        plan.status === 'due' ? 'text-amber-700 bg-amber-50 border-amber-200' :
+                        'text-ink-secondary bg-secondary border-border'
                       }`}>{plan.status}</span>
                     </div>
                   ))}
@@ -209,10 +206,10 @@ function VehiclePanel({ vehicleId, canWrite, onEdit }: { vehicleId: number; canW
               ) : (
                 <div className="space-y-2">
                   {vehicle.maintenance_records.map(rec => (
-                    <div key={rec.id} className="bg-[#0A1020] border border-slate-800/60 rounded-lg p-3 text-xs">
+                    <div key={rec.id} className="bg-secondary/60 border border-border rounded-lg p-3 text-xs">
                       <div className="flex items-center justify-between">
-                        <p className="text-slate-300 font-semibold">{rec.type} · {rec.garage_name}</p>
-                        <p className="text-emerald-400 font-[family-name:var(--font-mono)]">{formatFCFA(rec.cost_fcfa)}</p>
+                        <p className="text-foreground font-semibold">{rec.type} · {rec.garage_name}</p>
+                        <p className="text-emerald-700 font-[family-name:var(--font-mono)]">{formatFCFA(rec.cost_fcfa)}</p>
                       </div>
                       <p className="text-ink-secondary text-[10px] mt-0.5">{formatDate(rec.performed_at)} · {formatKm(rec.mileage_at_service)}</p>
                     </div>
@@ -228,9 +225,9 @@ function VehiclePanel({ vehicleId, canWrite, onEdit }: { vehicleId: number; canW
             {!vehicle.incidents?.length ? (
               <p className="text-ink-secondary text-xs py-4">Aucun incident enregistré</p>
             ) : vehicle.incidents.map(inc => (
-              <div key={inc.id} className="bg-[#0A1020] border border-slate-800/60 rounded-lg p-3 text-xs">
+              <div key={inc.id} className="bg-secondary/60 border border-border rounded-lg p-3 text-xs">
                 <div className="flex items-center justify-between mb-1">
-                  <p className="text-slate-300 font-semibold">{inc.title}</p>
+                  <p className="text-foreground font-semibold">{inc.title}</p>
                   <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${SEVERITY_CFG[inc.severity]}`}>{inc.severity}</span>
                 </div>
                 <p className="text-ink-secondary text-[10px] font-[family-name:var(--font-mono)]">{inc.reference} · {formatDate(inc.occurred_at)} · {inc.status}</p>
@@ -244,12 +241,12 @@ function VehiclePanel({ vehicleId, canWrite, onEdit }: { vehicleId: number; canW
             {!vehicle.fuel_consumption_logs?.length ? (
               <p className="text-ink-secondary text-xs py-4">Aucune consommation enregistrée</p>
             ) : vehicle.fuel_consumption_logs.map(log => (
-              <div key={log.id} className="bg-[#0A1020] border border-slate-800/60 rounded-lg p-3 flex items-center justify-between text-xs">
+              <div key={log.id} className="bg-secondary/60 border border-border rounded-lg p-3 flex items-center justify-between text-xs">
                 <div>
-                  <p className="text-slate-300 font-semibold">{log.liters_consumed} L · {log.distance_km} km</p>
+                  <p className="text-foreground font-semibold">{log.liters_consumed} L · {log.distance_km} km</p>
                   <p className="text-ink-secondary text-[10px] mt-0.5">{formatDate(log.recorded_at)}</p>
                 </div>
-                <p className="text-slate-400 font-[family-name:var(--font-mono)]">{log.consumption_per_100km} L/100km</p>
+                <p className="text-ink-secondary font-[family-name:var(--font-mono)]">{log.consumption_per_100km} L/100km</p>
               </div>
             ))}
           </div>
@@ -289,20 +286,20 @@ export default function VehiclesPage() {
   }), [vehicles]);
 
   return (
-    <div className="min-h-screen bg-[#060A14]">
-      <header className="h-14 border-b border-slate-800/60 bg-[#080D1A] flex items-center px-4 sm:px-6 gap-4">
+    <div className="min-h-screen bg-background">
+      <header className="h-14 border-b border-border bg-card flex items-center px-4 sm:px-6 gap-4">
         <div className="min-w-0">
-          <h1 className="text-sm font-bold text-white tracking-widest uppercase font-[family-name:var(--font-syne)]">Véhicules</h1>
+          <h1 className="text-sm font-bold text-foreground tracking-widest uppercase font-[family-name:var(--font-syne)]">Véhicules</h1>
           <p className="text-xs text-ink-secondary truncate hidden sm:block">Parc de véhicules — maintenance, incidents, carburant</p>
         </div>
         <div className="ml-auto hidden lg:flex items-center gap-1">
           {[
-            { label: 'Disponibles', value: stats.available,   color: 'text-emerald-400' },
-            { label: 'En route',    value: stats.on_trip,     color: 'text-blue-400'    },
-            { label: 'Maintenance', value: stats.maintenance, color: 'text-orange-400'  },
-            { label: 'Inactifs',    value: stats.inactive,    color: 'text-ink-secondary'   },
+            { label: 'Disponibles', value: stats.available,   color: 'text-emerald-700' },
+            { label: 'En route',    value: stats.on_trip,     color: 'text-primary'     },
+            { label: 'Maintenance', value: stats.maintenance, color: 'text-orange-700'  },
+            { label: 'Inactifs',    value: stats.inactive,    color: 'text-ink-secondary' },
           ].map(s => (
-            <div key={s.label} className="text-center px-4 border-l border-slate-800 first:border-0">
+            <div key={s.label} className="text-center px-4 border-l border-border first:border-0">
               <p className={`text-xl font-bold font-[family-name:var(--font-syne)] ${s.color}`}>{s.value}</p>
               <p className="text-[10px] text-ink-secondary uppercase tracking-wider">{s.label}</p>
             </div>
@@ -310,22 +307,25 @@ export default function VehiclesPage() {
         </div>
       </header>
 
-      <div className="border-b border-slate-800/60 bg-[#080D1A] p-4 flex flex-wrap items-center gap-2">
+      <div className="border-b border-border bg-card p-4 flex flex-wrap items-center gap-2">
         {canWrite && (
-          <button onClick={() => setShowCreate(true)} className="rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white">
-            + Nouveau véhicule
-          </button>
+          <Button size="sm" onClick={() => setShowCreate(true)}><Plus className="w-3.5 h-3.5" /> Nouveau véhicule</Button>
         )}
-        <ExportCsvButton endpoint="/vehicles/export" fallbackFilename="vehicules.csv" label="⬇ Exporter" className="ml-auto rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-1.5 text-[11px] font-semibold text-slate-300" />
+        <ExportCsvButton
+          endpoint="/vehicles/export"
+          fallbackFilename="vehicules.csv"
+          label="Exporter CSV"
+          className="ml-auto rounded-lg border border-border bg-transparent hover:bg-secondary px-3 py-1.5 text-[11px] font-semibold text-foreground"
+        />
       </div>
 
       <div className="flex flex-col lg:flex-row lg:h-[calc(100vh-3.5rem)]">
-        <div className={`${mobileShowList ? 'flex' : 'hidden'} lg:flex flex-col w-full lg:w-80 flex-shrink-0 border-r border-slate-800/60 bg-[#080D1A]`}>
-          <div className="p-4 border-b border-slate-800/60 space-y-2">
+        <div className={`${mobileShowList ? 'flex' : 'hidden'} lg:flex flex-col w-full lg:w-80 flex-shrink-0 border-r border-border bg-card`}>
+          <div className="p-4 border-b border-border space-y-2">
             <input type="text" placeholder="Rechercher plaque ou modèle..." value={searchQuery} onChange={e => setSearchQuery(e.target.value)}
-              className="w-full bg-slate-800/60 border border-slate-700 text-slate-300 text-xs rounded-lg px-3 py-2 placeholder-slate-600 font-[family-name:var(--font-syne)] focus:outline-none focus:border-blue-500/50" />
+              className="input w-full text-xs py-2 font-[family-name:var(--font-syne)]" />
             <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)}
-              className="w-full bg-slate-800/60 border border-slate-700 text-slate-300 text-xs rounded-lg px-3 py-2 font-[family-name:var(--font-syne)] focus:outline-none focus:border-blue-500/50">
+              className="input w-full text-xs py-2 font-[family-name:var(--font-syne)]">
               <option value="">Tous les statuts</option>
               <option value="available">Disponible</option>
               <option value="on_trip">En route</option>
@@ -344,7 +344,7 @@ export default function VehiclesPage() {
                 ))
             }
           </div>
-          <div className="p-3 border-t border-slate-800/60">
+          <div className="p-3 border-t border-border">
             <p className="text-[11px] text-ink-secondary text-center font-[family-name:var(--font-mono)]">
               {vehicles.length} véhicule{vehicles.length > 1 ? 's' : ''}
             </p>
@@ -354,16 +354,16 @@ export default function VehiclesPage() {
         <div className={`${mobileShowList ? 'hidden' : 'block'} lg:block flex-1 overflow-hidden`}>
           <button
             onClick={() => setMobileShowList(true)}
-            className="lg:hidden w-full flex items-center gap-1.5 px-4 py-2.5 border-b border-slate-800/60 bg-[#080D1A] text-xs text-slate-400 hover:text-white"
+            className="lg:hidden w-full flex items-center gap-1.5 px-4 py-2.5 border-b border-border bg-card text-xs text-ink-secondary hover:text-foreground"
           >
-            ← Retour à la liste
+            <ChevronLeft className="w-3.5 h-3.5" /> Retour à la liste
           </button>
           {selectedId ? (
             <VehiclePanel vehicleId={selectedId} canWrite={canWrite} onEdit={setEditingVehicle} />
           ) : (
             <div className="flex items-center justify-center h-full">
               <div className="text-center">
-                <p className="text-4xl mb-3">🚌</p>
+                <Bus className="w-10 h-10 mx-auto mb-3 text-ink-secondary" strokeWidth={1.5} />
                 <p className="text-ink-secondary text-sm font-[family-name:var(--font-syne)]">Sélectionner un véhicule</p>
               </div>
             </div>
@@ -371,35 +371,13 @@ export default function VehiclesPage() {
         </div>
       </div>
 
-      {showCreate && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="w-full max-w-2xl rounded-2xl border border-slate-800 bg-[#080D1A] p-5">
-            <div className="mb-4 flex items-center justify-between">
-              <div>
-                <h3 className="text-sm font-semibold text-white">Nouveau véhicule</h3>
-                <p className="text-xs text-ink-secondary">Ajoutez un bus au parc</p>
-              </div>
-              <button onClick={() => setShowCreate(false)} className="text-sm text-slate-400">✕</button>
-            </div>
-            <FormCreateVehicle onSuccess={() => { setShowCreate(false); mutate(); }} />
-          </div>
-        </div>
-      )}
+      <FormDialog open={showCreate} onOpenChange={setShowCreate} title="Nouveau véhicule" description="Ajoutez un bus au parc" wide>
+        <FormCreateVehicle onSuccess={() => { setShowCreate(false); mutate(); }} />
+      </FormDialog>
 
-      {editingVehicle && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="w-full max-w-2xl rounded-2xl border border-slate-800 bg-[#080D1A] p-5">
-            <div className="mb-4 flex items-center justify-between">
-              <div>
-                <h3 className="text-sm font-semibold text-white">Modifier le véhicule</h3>
-                <p className="text-xs text-ink-secondary">{editingVehicle.plate_number}</p>
-              </div>
-              <button onClick={() => setEditingVehicle(null)} className="text-sm text-slate-400">✕</button>
-            </div>
-            <FormEditVehicle vehicle={editingVehicle} onSuccess={() => { setEditingVehicle(null); mutate(); }} />
-          </div>
-        </div>
-      )}
+      <FormDialog open={!!editingVehicle} onOpenChange={(v) => !v && setEditingVehicle(null)} title="Modifier le véhicule" description={editingVehicle?.plate_number} wide>
+        {editingVehicle && <FormEditVehicle vehicle={editingVehicle} onSuccess={() => { setEditingVehicle(null); mutate(); }} />}
+      </FormDialog>
     </div>
   );
 }

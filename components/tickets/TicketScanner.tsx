@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import jsQR from 'jsqr';
+import { Button } from '@/components/ui/button';
 
 // Scanner de billet — caméra (QR) en priorité, avec repli sur un champ de
 // saisie toujours visible (douchette USB/Bluetooth qui tape comme un clavier,
@@ -89,7 +90,7 @@ export function TicketScanner({ onDetect, disabled, placeholder }: {
 
   return (
     <div className="space-y-3">
-      <div className="relative rounded-xl overflow-hidden bg-slate-900/60 border border-slate-800/60 aspect-video">
+      <div className="relative rounded-xl overflow-hidden bg-secondary border border-border aspect-video">
         <video ref={videoRef} className="w-full h-full object-cover" muted playsInline />
         <canvas ref={canvasRef} className="hidden" />
         {!cameraReady && !cameraError && (
@@ -98,12 +99,12 @@ export function TicketScanner({ onDetect, disabled, placeholder }: {
           </div>
         )}
         {cameraError && (
-          <div className="absolute inset-0 flex items-center justify-center text-center text-xs text-amber-400 p-4">
+          <div className="absolute inset-0 flex items-center justify-center text-center text-xs text-amber-700 p-4">
             {cameraError}
           </div>
         )}
         {cameraReady && (
-          <div className="absolute inset-0 border-2 border-blue-500/40 m-8 rounded-xl pointer-events-none" />
+          <div className="absolute inset-0 border-2 border-primary/40 m-8 rounded-xl pointer-events-none" />
         )}
       </div>
 
@@ -117,13 +118,9 @@ export function TicketScanner({ onDetect, disabled, placeholder }: {
           placeholder={placeholder ?? "Référence du billet (douchette ou saisie manuelle)"}
           className="input flex-1 font-[family-name:var(--font-mono)]"
         />
-        <button
-          type="submit"
-          disabled={disabled || !manualRef.trim()}
-          className="rounded-lg bg-blue-600 hover:bg-blue-500 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
-        >
+        <Button type="submit" disabled={disabled || !manualRef.trim()}>
           Valider
-        </button>
+        </Button>
       </form>
     </div>
   );

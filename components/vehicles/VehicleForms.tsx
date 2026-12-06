@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { apiFetch } from '@/lib/api';
 import { Field } from '@/components/ui/Field';
+import { Button } from '@/components/ui/button';
 import { Vehicle } from '@/hooks/useVehicles';
 
 interface FormProps {
@@ -51,7 +52,7 @@ export function FormCreateVehicle({ onSuccess }: FormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
       <div className="grid grid-cols-2 gap-3">
         <Field label="Type de véhicule" description="Camion = module Fret">
           <select className="input" value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value as 'bus' | 'truck' })}>
@@ -83,9 +84,9 @@ export function FormCreateVehicle({ onSuccess }: FormProps) {
           <input type="number" className="input" placeholder="500" value={form.cargo_capacity_kg} onChange={(e) => setForm({ ...form, cargo_capacity_kg: e.target.value })} />
         </Field>
       </div>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Création...' : 'Créer le véhicule'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -133,7 +134,7 @@ export function FormEditVehicle({ vehicle, onSuccess }: { vehicle: Vehicle; onSu
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
       <div className="grid grid-cols-2 gap-3">
         <Field label="Type de véhicule" description="Camion = module Fret">
           <select className="input" value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value as 'bus' | 'truck' })}>
@@ -175,9 +176,9 @@ export function FormEditVehicle({ vehicle, onSuccess }: { vehicle: Vehicle; onSu
       <Field label="Notes" description="Optionnel">
         <textarea className="input min-h-[80px]" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} />
       </Field>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Enregistrement...' : 'Enregistrer les modifications'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -219,7 +220,7 @@ export function FormUploadVehicleDocument({ vehicleId, onSuccess }: { vehicleId:
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
       <Field label="Type de document">
         <select className="input" value={type} onChange={(e) => setType(e.target.value)}>
           <option value="assurance">Assurance</option>
@@ -239,9 +240,9 @@ export function FormUploadVehicleDocument({ vehicleId, onSuccess }: { vehicleId:
       <Field label="Date d'expiration" description="Assurance/contrôle technique : bloque le véhicule pour de nouveaux départs une fois dépassée">
         <input type="date" className="input" value={expiresAt} onChange={(e) => setExpiresAt(e.target.value)} />
       </Field>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Envoi...' : 'Enregistrer le document'}
-      </button>
+      </Button>
     </form>
   );
 }

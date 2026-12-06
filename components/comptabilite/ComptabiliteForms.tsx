@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { apiFetch } from '@/lib/api';
 import { Field } from '@/components/ui/Field';
+import { Button } from '@/components/ui/button';
+import { Plus, Trash2 } from 'lucide-react';
 import { AccountingAccount, Payslip } from '@/hooks/useComptabilite';
 
 interface ComptaFormsProps {
@@ -51,21 +53,17 @@ export function FormCreateCashVoucher({ accounts, onSuccess }: ComptaFormsProps 
   if (created) {
     return (
       <div className="space-y-3">
-        <p className="text-xs text-emerald-400">Bon {created.reference} créé — en attente d&apos;approbation</p>
-        <button
-          type="button"
-          onClick={() => { setCreated(null); onSuccess?.(); }}
-          className="w-full rounded-lg bg-slate-700 hover:bg-slate-600 px-3 py-2 text-sm font-semibold text-white"
-        >
+        <p className="text-xs text-emerald-700">Bon {created.reference} créé — en attente d&apos;approbation</p>
+        <Button type="button" variant="outline" onClick={() => { setCreated(null); onSuccess?.(); }} className="w-full">
           Terminer
-        </button>
+        </Button>
       </div>
     );
   }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-red-400">{message}</p>}
+      {message && <p className="text-xs text-red-700">{message}</p>}
       <Field label="Type de bon">
         <select className="input" value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>
           <option value="sortie">Sortie de caisse</option>
@@ -86,9 +84,9 @@ export function FormCreateCashVoucher({ accounts, onSuccess }: ComptaFormsProps 
       <Field label="Bénéficiaire" description="Optionnel">
         <input className="input" value={form.beneficiary_name} onChange={(e) => setForm({ ...form, beneficiary_name: e.target.value })} />
       </Field>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Création...' : 'Créer le bon'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -118,13 +116,13 @@ export function FormRejectCashVoucher({ voucherId, onSuccess }: ComptaFormsProps
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-red-400">{message}</p>}
+      {message && <p className="text-xs text-red-700">{message}</p>}
       <Field label="Motif du refus" description="Obligatoire — minimum 5 caractères">
         <textarea required minLength={5} className="input" rows={2} value={reason} onChange={(e) => setReason(e.target.value)} />
       </Field>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-red-600 hover:bg-red-500 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Envoi...' : 'Refuser le bon'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -177,7 +175,7 @@ export function FormManualJournalEntry({ accounts, onSuccess }: ComptaFormsProps
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-red-400">{message}</p>}
+      {message && <p className="text-xs text-red-700">{message}</p>}
       <Field label="Libellé de l'écriture">
         <input required className="input" value={label} onChange={(e) => setLabel(e.target.value)} />
       </Field>
@@ -200,34 +198,33 @@ export function FormManualJournalEntry({ accounts, onSuccess }: ComptaFormsProps
               type="number" placeholder="Crédit" className="input col-span-3 text-xs"
               value={line.credit} onChange={(e) => updateLine(i, { credit: e.target.value, debit: e.target.value ? '' : line.debit })}
             />
-            <button
+            <Button
               type="button"
+              size="compact"
+              variant="ghost"
               onClick={() => setLines(lines.filter((_, idx) => idx !== i))}
               disabled={lines.length <= 2}
-              className="col-span-1 text-ink-secondary hover:text-red-400 disabled:opacity-30 text-xs"
+              aria-label={`Supprimer la ligne ${i + 1}`}
+              className="col-span-1"
             >
-              ✕
-            </button>
+              <Trash2 className="w-3 h-3" />
+            </Button>
           </div>
         ))}
       </div>
 
-      <button
-        type="button"
-        onClick={() => setLines([...lines, { account_id: accounts[0]?.id?.toString() ?? '', debit: '', credit: '', label: '' }])}
-        className="text-xs text-indigo-400 hover:text-indigo-300"
-      >
-        + Ajouter une ligne
-      </button>
+      <Button type="button" variant="link" size="sm" onClick={() => setLines([...lines, { account_id: accounts[0]?.id?.toString() ?? '', debit: '', credit: '', label: '' }])}>
+        <Plus className="w-3.5 h-3.5" /> Ajouter une ligne
+      </Button>
 
-      <div className={`text-xs rounded-lg px-3 py-2 ${isBalanced ? 'bg-emerald-500/10 text-emerald-400' : 'bg-amber-500/10 text-amber-400'}`}>
+      <div className={`text-xs rounded-lg px-3 py-2 ${isBalanced ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}`}>
         Débit: {totalDebit.toLocaleString('fr-FR')} — Crédit: {totalCredit.toLocaleString('fr-FR')}
         {!isBalanced && ' — l\'écriture doit être équilibrée'}
       </div>
 
-      <button type="submit" disabled={loading || !isBalanced} className="w-full rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">
+      <Button type="submit" disabled={loading || !isBalanced} className="w-full">
         {loading ? 'Enregistrement...' : 'Enregistrer l\'écriture'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -261,27 +258,23 @@ export function FormGeneratePayslips({ onSuccess }: ComptaFormsProps) {
   if (result) {
     return (
       <div className="space-y-3">
-        <p className="text-xs text-emerald-400">{result.created} bulletin(s) créé(s), {result.skipped} déjà existant(s) pour {period}</p>
-        <button
-          type="button"
-          onClick={() => { setResult(null); onSuccess?.(); }}
-          className="w-full rounded-lg bg-slate-700 hover:bg-slate-600 px-3 py-2 text-sm font-semibold text-white"
-        >
+        <p className="text-xs text-emerald-700">{result.created} bulletin(s) créé(s), {result.skipped} déjà existant(s) pour {period}</p>
+        <Button type="button" variant="outline" onClick={() => { setResult(null); onSuccess?.(); }} className="w-full">
           Terminer
-        </button>
+        </Button>
       </div>
     );
   }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-red-400">{message}</p>}
+      {message && <p className="text-xs text-red-700">{message}</p>}
       <Field label="Période" description="Un bulletin brouillon est créé pour chaque employé actif ayant un salaire de base renseigné, sauf s'il en existe déjà un pour cette période">
         <input required type="month" className="input" value={period} onChange={(e) => setPeriod(e.target.value)} />
       </Field>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Génération...' : 'Générer les bulletins'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -334,7 +327,7 @@ export function FormEditPayslipLines({ payslip, accounts, onSuccess }: ComptaFor
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-red-400">{message}</p>}
+      {message && <p className="text-xs text-red-700">{message}</p>}
 
       <div className="space-y-2">
         {lines.map((line, i) => (
@@ -365,32 +358,31 @@ export function FormEditPayslipLines({ payslip, accounts, onSuccess }: ComptaFor
                 {accounts.map((a) => <option key={a.id} value={a.id}>{accountLabel(a)}</option>)}
               </select>
             ) : <div className="col-span-3" />}
-            <button
+            <Button
               type="button"
+              size="compact"
+              variant="ghost"
               onClick={() => setLines(lines.filter((_, idx) => idx !== i))}
-              className="col-span-1 text-ink-secondary hover:text-red-400 text-xs"
+              aria-label={`Supprimer la ligne ${i + 1}`}
+              className="col-span-1"
             >
-              ✕
-            </button>
+              <Trash2 className="w-3 h-3" />
+            </Button>
           </div>
         ))}
       </div>
 
-      <button
-        type="button"
-        onClick={() => setLines([...lines, { type: 'gain', label: '', amount_fcfa: '', account_id: '' }])}
-        className="text-xs text-indigo-400 hover:text-indigo-300"
-      >
-        + Ajouter une ligne
-      </button>
+      <Button type="button" variant="link" size="sm" onClick={() => setLines([...lines, { type: 'gain', label: '', amount_fcfa: '', account_id: '' }])}>
+        <Plus className="w-3.5 h-3.5" /> Ajouter une ligne
+      </Button>
 
-      <div className="text-xs rounded-lg px-3 py-2 bg-slate-800/60 text-slate-300">
+      <div className="text-xs rounded-lg px-3 py-2 bg-secondary text-foreground">
         Brut: {gross.toLocaleString('fr-FR')} FCFA — Retenues: {deductions.toLocaleString('fr-FR')} FCFA — Net: {(gross - deductions).toLocaleString('fr-FR')} FCFA
       </div>
 
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Enregistrement...' : 'Enregistrer les lignes'}
-      </button>
+      </Button>
     </form>
   );
 }

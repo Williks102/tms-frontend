@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { apiFetch } from '@/lib/api';
 import { Field } from '@/components/ui/Field';
+import { Button } from '@/components/ui/button';
 import { EmployableType } from '@/hooks/useHr';
 
 interface HrFormsProps {
@@ -43,7 +44,7 @@ export function FormRequestLeave({ employableType, employableId, onSuccess }: Hr
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
       <Field label="Type de congé">
         <select className="input" value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>
           <option value="conge_paye">Congé payé</option>
@@ -63,9 +64,9 @@ export function FormRequestLeave({ employableType, employableId, onSuccess }: Hr
       <Field label="Motif" description="Optionnel">
         <textarea className="input" rows={2} value={form.reason} onChange={(e) => setForm({ ...form, reason: e.target.value })} />
       </Field>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Envoi...' : 'Demander le congé'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -100,7 +101,7 @@ export function FormRequestMyLeave({ onSuccess }: HrFormsProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
       <Field label="Type de congé">
         <select className="input" value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>
           <option value="conge_paye">Congé payé</option>
@@ -120,9 +121,9 @@ export function FormRequestMyLeave({ onSuccess }: HrFormsProps) {
       <Field label="Motif" description="Optionnel">
         <textarea className="input" rows={2} value={form.reason} onChange={(e) => setForm({ ...form, reason: e.target.value })} />
       </Field>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Envoi...' : 'Demander mon congé'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -153,7 +154,7 @@ export function FormDecideLeave({ leaveId, onSuccess }: HrFormsProps & { leaveId
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
       <Field label="Décision">
         <select className="input" value={decision} onChange={(e) => setDecision(e.target.value as 'approve' | 'reject')}>
           <option value="approve">Approuver</option>
@@ -165,9 +166,9 @@ export function FormDecideLeave({ leaveId, onSuccess }: HrFormsProps & { leaveId
           <textarea required minLength={5} className="input" rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} />
         </Field>
       )}
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Envoi...' : decision === 'approve' ? 'Approuver le congé' : 'Refuser le congé'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -229,29 +230,30 @@ export function FormCreateEmployee({ onSuccess }: HrFormsProps) {
   if (created) {
     return (
       <div className="space-y-3">
-        <p className="text-xs text-emerald-400">{created.name} créé avec succès</p>
-        <div className="bg-amber-500/10 border border-amber-500/20 rounded-lg p-3">
-          <p className="text-[11px] text-amber-400 mb-1">
+        <p className="text-xs text-emerald-700">{created.name} créé avec succès</p>
+        <div className="bg-amber-50 border border-amber-200 rounded-lg p-3">
+          <p className="text-[11px] text-amber-700 mb-1">
             Mot de passe temporaire — communiquez-le à {created.name}, il ne sera plus jamais affiché :
           </p>
-          <p className="text-sm font-bold text-white font-[family-name:var(--font-mono)] select-all">
+          <p className="text-sm font-bold text-foreground font-[family-name:var(--font-mono)] select-all">
             {created.generated_password}
           </p>
         </div>
-        <button
+        <Button
           type="button"
+          variant="outline"
           onClick={() => { setCreated(null); onSuccess?.(); }}
-          className="w-full rounded-lg bg-slate-700 hover:bg-slate-600 px-3 py-2 text-sm font-semibold text-white"
+          className="w-full"
         >
           Terminer
-        </button>
+        </Button>
       </div>
     );
   }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-red-400">{message}</p>}
+      {message && <p className="text-xs text-red-700">{message}</p>}
       <Field label="Nom complet">
         <input required className="input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
       </Field>
@@ -264,7 +266,7 @@ export function FormCreateEmployee({ onSuccess }: HrFormsProps) {
         </select>
       </Field>
       {form.role === 'driver' && (
-        <p className="text-[11px] text-amber-500 bg-amber-500/10 border border-amber-500/20 rounded-lg px-3 py-2">
+        <p className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
           Ce compte ne sera lié à aucune fiche chauffeur (permis, visite médicale...) — créez-la séparément dans le module Chauffeurs si nécessaire.
         </p>
       )}
@@ -296,9 +298,9 @@ export function FormCreateEmployee({ onSuccess }: HrFormsProps) {
       <Field label="Parts fiscales (ITS)" description="Quotient familial — 1 = célibataire sans enfant (défaut). Sert au calcul automatique de l'ITS.">
         <input type="number" step="0.5" min="1" className="input" value={form.parts_fiscales} onChange={(e) => setForm({ ...form, parts_fiscales: e.target.value })} placeholder="1" />
       </Field>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Création...' : 'Créer le compte'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -336,15 +338,15 @@ export function FormImportEmployeesCsv({ onSuccess }: HrFormsProps) {
   if (result) {
     return (
       <div className="space-y-3">
-        <p className="text-xs text-emerald-400">
+        <p className="text-xs text-emerald-700">
           {result.created.length} créé(s), {result.failed.length} échec(s)
         </p>
         {result.created.length > 0 && (
           <div className="space-y-1.5 max-h-48 overflow-y-auto">
             {result.created.map(c => (
-              <div key={c.email} className="bg-amber-500/10 border border-amber-500/20 rounded-lg px-3 py-2 text-[11px]">
-                <p className="text-slate-300">{c.name} — {c.email}</p>
-                <p className="text-white font-bold font-[family-name:var(--font-mono)]">{c.generated_password}</p>
+              <div key={c.email} className="bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 text-[11px]">
+                <p className="text-foreground">{c.name} — {c.email}</p>
+                <p className="text-foreground font-bold font-[family-name:var(--font-mono)]">{c.generated_password}</p>
               </div>
             ))}
           </div>
@@ -352,26 +354,27 @@ export function FormImportEmployeesCsv({ onSuccess }: HrFormsProps) {
         {result.failed.length > 0 && (
           <div className="space-y-1">
             {result.failed.map((f, i) => (
-              <p key={i} className="text-[11px] text-red-400">
+              <p key={i} className="text-[11px] text-red-700">
                 Ligne {f.row}{f.email ? ` (${f.email})` : ''} : {f.reason}
               </p>
             ))}
           </div>
         )}
-        <button
+        <Button
           type="button"
+          variant="outline"
           onClick={() => { setResult(null); setFile(null); onSuccess?.(); }}
-          className="w-full rounded-lg bg-slate-700 hover:bg-slate-600 px-3 py-2 text-sm font-semibold text-white"
+          className="w-full"
         >
           Terminer
-        </button>
+        </Button>
       </div>
     );
   }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-red-400">{message}</p>}
+      {message && <p className="text-xs text-red-700">{message}</p>}
       <p className="text-[11px] text-ink-secondary">
         Colonnes attendues (première ligne) : <span className="font-[family-name:var(--font-mono)]">name, email, role</span> (obligatoires),
         puis <span className="font-[family-name:var(--font-mono)]">phone, hired_at, contract_type, contract_end_date, base_salary_fcfa</span> (optionnelles).
@@ -385,9 +388,9 @@ export function FormImportEmployeesCsv({ onSuccess }: HrFormsProps) {
           onChange={(e) => setFile(e.target.files?.[0] ?? null)}
         />
       </Field>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Import...' : 'Importer'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -424,7 +427,7 @@ export function FormCreateDisciplinaryRecord({ employableType, employableId, onS
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
       <Field label="Type">
         <select className="input" value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>
           <option value="avertissement_verbal">Avertissement verbal</option>
@@ -436,9 +439,9 @@ export function FormCreateDisciplinaryRecord({ employableType, employableId, onS
       <Field label="Description" description="Faits reprochés, contexte">
         <textarea required className="input" rows={3} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
       </Field>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Création...' : 'Créer l’enregistrement'}
-      </button>
+      </Button>
     </form>
   );
 }

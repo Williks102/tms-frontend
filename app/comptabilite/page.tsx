@@ -17,6 +17,9 @@ import { PrintReportButton } from '@/components/exports/PrintReportButton';
 import { ExportCsvButton } from '@/components/ui/ExportCsvButton';
 import { apiFetch } from '@/lib/api';
 import { usePermissions } from '@/lib/permissions';
+import { Button } from '@/components/ui/button';
+import { FormDialog } from '@/components/ui/dialog';
+import { Plus, Check, X, TriangleAlert } from 'lucide-react';
 
 type Tab = 'journals' | 'ledger' | 'balance' | 'states' | 'vouchers' | 'payroll' | 'tax-brackets';
 
@@ -33,31 +36,14 @@ function accountLabel(a: AccountingAccount): string {
 }
 
 function Sk({ className = '' }: { className?: string }) {
-  return <div className={`animate-pulse bg-slate-800/50 rounded-lg ${className}`} />;
+  return <div className={`animate-pulse bg-secondary rounded-lg ${className}`} />;
 }
 
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="bg-[#0A1020] border border-slate-800/60 rounded-xl p-4">
+    <div className="bg-card border border-border rounded-xl p-4">
       <p className="text-[10px] text-ink-secondary uppercase tracking-widest mb-3 font-[family-name:var(--font-syne)]">{title}</p>
       {children}
-    </div>
-  );
-}
-
-function Modal({ title, subtitle, onClose, children }: { title: string; subtitle?: string; onClose: () => void; children: React.ReactNode }) {
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-      <div className="w-full max-w-lg rounded-2xl border border-slate-800 bg-[#080D1A] p-5 max-h-[90vh] overflow-y-auto">
-        <div className="mb-4 flex items-center justify-between">
-          <div>
-            <h3 className="text-sm font-semibold text-white">{title}</h3>
-            {subtitle && <p className="text-xs text-ink-secondary">{subtitle}</p>}
-          </div>
-          <button onClick={onClose} className="text-sm text-slate-400">✕</button>
-        </div>
-        {children}
-      </div>
     </div>
   );
 }
@@ -73,9 +59,9 @@ function JournalsTab({ canWrite }: { canWrite: boolean }) {
   return (
     <div className="p-6 space-y-4">
       {canWrite && (
-        <button onClick={() => setShowManual(true)} className="rounded-lg bg-indigo-600 px-3 py-1.5 text-[11px] font-semibold text-white">
-          + Nouvelle écriture (opération diverse)
-        </button>
+        <Button size="sm" onClick={() => setShowManual(true)}>
+          <Plus className="w-3.5 h-3.5" /> Nouvelle écriture (opération diverse)
+        </Button>
       )}
       {isLoading ? (
         <div className="space-y-2">{Array.from({ length: 5 }).map((_, i) => <Sk key={i} className="h-16" />)}</div>
@@ -84,12 +70,12 @@ function JournalsTab({ canWrite }: { canWrite: boolean }) {
       ) : (
         <div className="space-y-2">
           {entries.map((e) => (
-            <div key={e.id} className="p-3 rounded-lg bg-[#080D1A] border border-slate-800/60">
+            <div key={e.id} className="p-3 rounded-lg bg-card border border-border">
               <div className="flex items-center justify-between">
-                <p className="text-xs font-mono font-bold text-indigo-400">{e.reference}</p>
+                <p className="text-xs font-mono font-bold text-primary">{e.reference}</p>
                 <p className="text-[11px] text-ink-secondary">{formatDate(e.entry_date)}</p>
               </div>
-              <p className="text-xs text-slate-300 mt-1">{e.label}</p>
+              <p className="text-xs text-foreground mt-1">{e.label}</p>
               <div className="mt-2 space-y-1">
                 {e.lines?.map((l) => (
                   <div key={l.id} className="flex justify-between text-[11px] text-ink-secondary">
@@ -103,11 +89,9 @@ function JournalsTab({ canWrite }: { canWrite: boolean }) {
         </div>
       )}
 
-      {showManual && (
-        <Modal title="Nouvelle écriture" subtitle="Opération diverse (journal OD)" onClose={() => setShowManual(false)}>
-          <FormManualJournalEntry accounts={accounts} onSuccess={() => { setShowManual(false); mutate(); }} />
-        </Modal>
-      )}
+      <FormDialog open={showManual} onOpenChange={setShowManual} title="Nouvelle écriture" description="Opération diverse (journal OD)">
+        <FormManualJournalEntry accounts={accounts} onSuccess={() => { setShowManual(false); mutate(); }} />
+      </FormDialog>
     </div>
   );
 }
@@ -124,7 +108,7 @@ function LedgerTab() {
       <select
         value={accountId ?? ''}
         onChange={(e) => setAccountId(e.target.value ? Number(e.target.value) : null)}
-        className="bg-slate-800/60 border border-slate-700 text-slate-300 text-xs rounded-lg px-3 py-2 focus:outline-none focus:border-indigo-500/50"
+        className="input w-auto text-xs"
       >
         <option value="">Sélectionner un compte</option>
         {accounts.map((a) => <option key={a.id} value={a.id}>{accountLabel(a)}</option>)}
@@ -140,7 +124,7 @@ function LedgerTab() {
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
-              <tr className="text-ink-secondary border-b border-slate-800/60">
+              <tr className="text-ink-secondary border-b border-border">
                 <th className="text-left py-2">Date</th>
                 <th className="text-left py-2">Référence</th>
                 <th className="text-left py-2">Libellé</th>
@@ -151,9 +135,9 @@ function LedgerTab() {
             </thead>
             <tbody>
               {data.movements.map((m) => (
-                <tr key={`${m.entry_id}-${m.date}`} className="border-b border-slate-800/40 text-slate-300">
+                <tr key={`${m.entry_id}-${m.date}`} className="border-b border-border text-foreground">
                   <td className="py-2">{formatDate(m.date)}</td>
-                  <td className="py-2 font-mono text-indigo-400">{m.reference}</td>
+                  <td className="py-2 font-mono text-primary">{m.reference}</td>
                   <td className="py-2">{m.label}</td>
                   <td className="py-2 text-right">{m.debit > 0 ? formatFCFA(m.debit) : ''}</td>
                   <td className="py-2 text-right">{m.credit > 0 ? formatFCFA(m.credit) : ''}</td>
@@ -162,7 +146,7 @@ function LedgerTab() {
               ))}
             </tbody>
           </table>
-          <p className="text-right text-sm font-bold text-white mt-3">Solde final: {formatFCFA(data.balance)}</p>
+          <p className="text-right text-sm font-bold text-foreground mt-3">Solde final: {formatFCFA(data.balance)}</p>
         </div>
       )}
     </div>
@@ -179,15 +163,16 @@ function BalanceTab() {
   return (
     <div className="p-6 space-y-4">
       <div className="flex flex-wrap items-center gap-2">
-        <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold border ${data.is_balanced ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 'bg-red-500/10 text-red-400 border-red-500/20'}`}>
-          {data.is_balanced ? '✓ Balance équilibrée' : '✕ Balance déséquilibrée'} — débit {formatFCFA(data.total_debit)} / crédit {formatFCFA(data.total_credit)}
+        <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold border ${data.is_balanced ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-red-50 text-red-700 border-red-200'}`}>
+          {data.is_balanced ? <Check className="w-3.5 h-3.5" /> : <X className="w-3.5 h-3.5" />}
+          Balance {data.is_balanced ? 'équilibrée' : 'déséquilibrée'} — débit {formatFCFA(data.total_debit)} / crédit {formatFCFA(data.total_credit)}
         </div>
         <ExportCsvButton endpoint="/comptabilite/balance/export" fallbackFilename="balance.csv" />
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-xs">
           <thead>
-            <tr className="text-ink-secondary border-b border-slate-800/60">
+            <tr className="text-ink-secondary border-b border-border">
               <th className="text-left py-2">Compte</th>
               <th className="text-right py-2">Débit</th>
               <th className="text-right py-2">Crédit</th>
@@ -196,7 +181,7 @@ function BalanceTab() {
           </thead>
           <tbody>
             {data.rows.map((row) => (
-              <tr key={row.account.id} className="border-b border-slate-800/40 text-slate-300">
+              <tr key={row.account.id} className="border-b border-border text-foreground">
                 <td className="py-2">{accountLabel(row.account)}</td>
                 <td className="py-2 text-right">{formatFCFA(row.debit)}</td>
                 <td className="py-2 text-right">{formatFCFA(row.credit)}</td>
@@ -235,26 +220,26 @@ function FinancialStatesTab() {
               <p className="text-[11px] text-ink-secondary mb-2">Charges (classe 6)</p>
               <div className="space-y-1">
                 {income.charges.lines.map((l) => (
-                  <div key={l.account.id} className="flex justify-between text-xs text-slate-300">
+                  <div key={l.account.id} className="flex justify-between text-xs text-foreground">
                     <span>{accountLabel(l.account)}</span><span>{formatFCFA(l.montant)}</span>
                   </div>
                 ))}
               </div>
-              <p className="text-xs font-bold text-white mt-2 pt-2 border-t border-slate-800/60">Total: {formatFCFA(income.charges.total)}</p>
+              <p className="text-xs font-bold text-foreground mt-2 pt-2 border-t border-border">Total: {formatFCFA(income.charges.total)}</p>
             </div>
             <div>
               <p className="text-[11px] text-ink-secondary mb-2">Produits (classe 7)</p>
               <div className="space-y-1">
                 {income.produits.lines.map((l) => (
-                  <div key={l.account.id} className="flex justify-between text-xs text-slate-300">
+                  <div key={l.account.id} className="flex justify-between text-xs text-foreground">
                     <span>{accountLabel(l.account)}</span><span>{formatFCFA(l.montant)}</span>
                   </div>
                 ))}
               </div>
-              <p className="text-xs font-bold text-white mt-2 pt-2 border-t border-slate-800/60">Total: {formatFCFA(income.produits.total)}</p>
+              <p className="text-xs font-bold text-foreground mt-2 pt-2 border-t border-border">Total: {formatFCFA(income.produits.total)}</p>
             </div>
-            <div className="md:col-span-2 pt-2 border-t border-slate-800/60">
-              <p className={`text-sm font-black ${income.resultat_net >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+            <div className="md:col-span-2 pt-2 border-t border-border">
+              <p className={`text-sm font-black ${income.resultat_net >= 0 ? 'text-emerald-700' : 'text-red-700'}`}>
                 Résultat net: {formatFCFA(income.resultat_net)}
               </p>
             </div>
@@ -263,7 +248,7 @@ function FinancialStatesTab() {
       </Panel>
 
       <Panel title="Bilan simplifié">
-        <p className="text-[11px] text-amber-400 bg-amber-500/10 border border-amber-500/20 rounded-lg px-3 py-2 mb-3">
+        <p className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 mb-3">
           Bilan simplifié — trésorerie et tiers uniquement, pas d&apos;immobilisations ni d&apos;amortissements modélisés. À faire compléter par un expert-comptable avant tout dépôt officiel.
         </p>
         {bilanLoading || !bilan ? <Sk className="h-32" /> : (
@@ -283,7 +268,7 @@ function FinancialStatesTab() {
               <p className="text-[11px] text-ink-secondary mb-2">Trésorerie (classe 5)</p>
               <div className="space-y-1">
                 {bilan.tresorerie.map((l) => (
-                  <div key={l.account.id} className="flex justify-between text-xs text-slate-300">
+                  <div key={l.account.id} className="flex justify-between text-xs text-foreground">
                     <span>{accountLabel(l.account)}</span><span>{formatFCFA(l.solde)}</span>
                   </div>
                 ))}
@@ -293,14 +278,14 @@ function FinancialStatesTab() {
               <p className="text-[11px] text-ink-secondary mb-2">Tiers (classe 4)</p>
               <div className="space-y-1">
                 {bilan.tiers.map((l) => (
-                  <div key={l.account.id} className="flex justify-between text-xs text-slate-300">
+                  <div key={l.account.id} className="flex justify-between text-xs text-foreground">
                     <span>{accountLabel(l.account)}</span><span>{formatFCFA(l.solde)}</span>
                   </div>
                 ))}
               </div>
             </div>
-            <div className="md:col-span-2 pt-2 border-t border-slate-800/60">
-              <p className="text-sm font-black text-white">Résultat de l&apos;exercice: {formatFCFA(bilan.resultat_net)}</p>
+            <div className="md:col-span-2 pt-2 border-t border-border">
+              <p className="text-sm font-black text-foreground">Résultat de l&apos;exercice: {formatFCFA(bilan.resultat_net)}</p>
             </div>
           </div>
         )}
@@ -311,9 +296,9 @@ function FinancialStatesTab() {
 
 // ── Bons de caisse ───────────────────────────────────────────────────────
 const CV_STATUS_CFG: Record<string, { label: string; color: string; bg: string; border: string }> = {
-  pending:  { label: 'En attente', color: 'text-amber-400',   bg: 'bg-amber-500/10',   border: 'border-amber-500/20'   },
-  approved: { label: 'Approuvé',   color: 'text-emerald-400', bg: 'bg-emerald-500/10', border: 'border-emerald-500/20' },
-  rejected: { label: 'Refusé',     color: 'text-red-400',     bg: 'bg-red-500/10',     border: 'border-red-500/20'     },
+  pending:  { label: 'En attente', color: 'text-amber-700',   bg: 'bg-amber-50',   border: 'border-amber-200'   },
+  approved: { label: 'Approuvé',   color: 'text-emerald-700', bg: 'bg-emerald-50', border: 'border-emerald-200' },
+  rejected: { label: 'Refusé',     color: 'text-red-700',     bg: 'bg-red-50',     border: 'border-red-200'     },
 };
 
 function CashVoucherRow({ voucher, canWrite, onChanged }: { voucher: CashVoucher; canWrite: boolean; onChanged: () => void }) {
@@ -334,11 +319,11 @@ function CashVoucherRow({ voucher, canWrite, onChanged }: { voucher: CashVoucher
   };
 
   return (
-    <div className="p-3 rounded-lg bg-[#080D1A] border border-slate-800/60">
+    <div className="p-3 rounded-lg bg-card border border-border">
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0">
-          <p className="text-xs font-mono font-bold text-indigo-400">{voucher.reference}</p>
-          <p className="text-xs text-slate-300 mt-0.5 truncate">{voucher.label}</p>
+          <p className="text-xs font-mono font-bold text-primary">{voucher.reference}</p>
+          <p className="text-xs text-foreground mt-0.5 truncate">{voucher.label}</p>
           <p className="text-[11px] text-ink-secondary mt-0.5">
             {voucher.type === 'sortie' ? 'Sortie' : 'Entrée'} · {formatFCFA(voucher.amount_fcfa)}
             {voucher.beneficiary_name ? ` · ${voucher.beneficiary_name}` : ''}
@@ -348,16 +333,16 @@ function CashVoucherRow({ voucher, canWrite, onChanged }: { voucher: CashVoucher
           {cfg.label}
         </span>
       </div>
-      {voucher.rejection_reason && <p className="text-[11px] text-red-400/80 mt-2">Motif refus: {voucher.rejection_reason}</p>}
+      {voucher.rejection_reason && <p className="text-[11px] text-red-700 mt-2">Motif refus: {voucher.rejection_reason}</p>}
 
       {canWrite && voucher.status === 'pending' && (
         <div className="mt-2 flex gap-2">
-          <button onClick={handleApprove} disabled={approving} className="rounded-lg bg-emerald-600 hover:bg-emerald-500 px-3 py-1.5 text-[11px] font-semibold text-white disabled:opacity-50">
+          <Button size="sm" onClick={handleApprove} disabled={approving}>
             {approving ? 'Approbation...' : 'Approuver'}
-          </button>
-          <button onClick={() => setShowReject(true)} className="rounded-lg bg-red-600/80 hover:bg-red-500 px-3 py-1.5 text-[11px] font-semibold text-white">
+          </Button>
+          <Button size="sm" variant="outline" onClick={() => setShowReject(true)}>
             Refuser
-          </button>
+          </Button>
         </div>
       )}
       {voucher.status === 'approved' && (
@@ -375,11 +360,9 @@ function CashVoucherRow({ voucher, canWrite, onChanged }: { voucher: CashVoucher
         </div>
       )}
 
-      {showReject && (
-        <Modal title="Refuser le bon" onClose={() => setShowReject(false)}>
-          <FormRejectCashVoucher voucherId={voucher.id} onSuccess={() => { setShowReject(false); onChanged(); }} />
-        </Modal>
-      )}
+      <FormDialog open={showReject} onOpenChange={setShowReject} title="Refuser le bon">
+        <FormRejectCashVoucher voucherId={voucher.id} onSuccess={() => { setShowReject(false); onChanged(); }} />
+      </FormDialog>
     </div>
   );
 }
@@ -398,12 +381,11 @@ function CashVouchersTab({ canWrite }: { canWrite: boolean }) {
     <div className="p-6 space-y-4">
       <div className="flex flex-wrap items-center gap-2">
         {canWrite && (
-          <button onClick={() => setShowCreate(true)} className="rounded-lg bg-indigo-600 px-3 py-1.5 text-[11px] font-semibold text-white">
-            + Nouveau bon de caisse
-          </button>
+          <Button size="sm" onClick={() => setShowCreate(true)}>
+            <Plus className="w-3.5 h-3.5" /> Nouveau bon de caisse
+          </Button>
         )}
-        <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}
-          className="bg-slate-800/60 border border-slate-700 text-slate-300 text-xs rounded-lg px-3 py-2 focus:outline-none focus:border-indigo-500/50">
+        <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="input w-auto text-xs">
           <option value="">Tous les statuts</option>
           <option value="pending">En attente</option>
           <option value="approved">Approuvé</option>
@@ -421,20 +403,18 @@ function CashVouchersTab({ canWrite }: { canWrite: boolean }) {
         </div>
       )}
 
-      {showCreate && (
-        <Modal title="Nouveau bon de caisse" onClose={() => setShowCreate(false)}>
-          <FormCreateCashVoucher accounts={accounts} onSuccess={() => { setShowCreate(false); mutate(); }} />
-        </Modal>
-      )}
+      <FormDialog open={showCreate} onOpenChange={setShowCreate} title="Nouveau bon de caisse">
+        <FormCreateCashVoucher accounts={accounts} onSuccess={() => { setShowCreate(false); mutate(); }} />
+      </FormDialog>
     </div>
   );
 }
 
 // ── Paie ─────────────────────────────────────────────────────────────────
 const PAYSLIP_STATUS_CFG: Record<string, { label: string; color: string; bg: string; border: string }> = {
-  draft:     { label: 'Brouillon', color: 'text-slate-400',   bg: 'bg-slate-800/40',   border: 'border-slate-700'      },
-  validated: { label: 'Validé',    color: 'text-amber-400',   bg: 'bg-amber-500/10',   border: 'border-amber-500/20'   },
-  paid:      { label: 'Payé',      color: 'text-emerald-400', bg: 'bg-emerald-500/10', border: 'border-emerald-500/20' },
+  draft:     { label: 'Brouillon', color: 'text-ink-secondary', bg: 'bg-slate-100',   border: 'border-slate-200'   },
+  validated: { label: 'Validé',    color: 'text-amber-700',     bg: 'bg-amber-50',    border: 'border-amber-200'   },
+  paid:      { label: 'Payé',      color: 'text-emerald-700',   bg: 'bg-emerald-50',  border: 'border-emerald-200' },
 };
 
 function employableName(e: Payslip['employable']): string {
@@ -474,10 +454,10 @@ function PayslipRow({ payslip, canWrite, accounts, onChanged }: {
   };
 
   return (
-    <div className="p-3 rounded-lg bg-[#080D1A] border border-slate-800/60">
+    <div className="p-3 rounded-lg bg-card border border-border">
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0">
-          <p className="text-xs font-bold text-white truncate">{employableName(payslip.employable)}</p>
+          <p className="text-xs font-bold text-foreground truncate">{employableName(payslip.employable)}</p>
           <p className="text-[11px] text-ink-secondary mt-0.5">
             {payslip.period} · Net: {formatFCFA(payslip.net_amount_fcfa)}
           </p>
@@ -489,19 +469,19 @@ function PayslipRow({ payslip, canWrite, accounts, onChanged }: {
 
       {canWrite && payslip.status === 'draft' && (
         <div className="mt-2 flex flex-wrap gap-2">
-          <button onClick={() => setEditing(!editing)} className="rounded-lg bg-slate-700 hover:bg-slate-600 px-3 py-1.5 text-[11px] font-semibold text-white">
+          <Button size="sm" variant="outline" onClick={() => setEditing(!editing)}>
             {editing ? 'Fermer' : 'Modifier les lignes'}
-          </button>
-          <button onClick={handleValidate} disabled={busy} className="rounded-lg bg-indigo-600 px-3 py-1.5 text-[11px] font-semibold text-white disabled:opacity-50">
+          </Button>
+          <Button size="sm" onClick={handleValidate} disabled={busy}>
             {busy ? 'Validation...' : 'Valider'}
-          </button>
+          </Button>
         </div>
       )}
       {canWrite && payslip.status === 'validated' && (
         <div className="mt-2">
-          <button onClick={handlePay} disabled={busy} className="rounded-lg bg-emerald-600 hover:bg-emerald-500 px-3 py-1.5 text-[11px] font-semibold text-white disabled:opacity-50">
+          <Button size="sm" onClick={handlePay} disabled={busy}>
             {busy ? 'Paiement...' : 'Marquer payé'}
-          </button>
+          </Button>
         </div>
       )}
       {payslip.status === 'paid' && (
@@ -511,7 +491,7 @@ function PayslipRow({ payslip, canWrite, accounts, onChanged }: {
       )}
 
       {editing && (
-        <div className="mt-3 pt-3 border-t border-slate-800/60">
+        <div className="mt-3 pt-3 border-t border-border">
           <FormEditPayslipLines payslip={payslip} accounts={accounts} onSuccess={() => { setEditing(false); onChanged(); }} />
         </div>
       )}
@@ -533,12 +513,11 @@ function PayrollTab({ canWrite }: { canWrite: boolean }) {
     <div className="p-6 space-y-4">
       <div className="flex flex-wrap items-center gap-2">
         {canWrite && (
-          <button onClick={() => setShowGenerate(true)} className="rounded-lg bg-indigo-600 px-3 py-1.5 text-[11px] font-semibold text-white">
-            + Générer les bulletins du mois
-          </button>
+          <Button size="sm" onClick={() => setShowGenerate(true)}>
+            <Plus className="w-3.5 h-3.5" /> Générer les bulletins du mois
+          </Button>
         )}
-        <input type="month" value={period} onChange={(e) => setPeriod(e.target.value)}
-          className="bg-slate-800/60 border border-slate-700 text-slate-300 text-xs rounded-lg px-3 py-2 focus:outline-none focus:border-indigo-500/50" />
+        <input type="month" value={period} onChange={(e) => setPeriod(e.target.value)} className="input w-auto text-xs" />
       </div>
 
       {isLoading ? (
@@ -553,11 +532,9 @@ function PayrollTab({ canWrite }: { canWrite: boolean }) {
         </div>
       )}
 
-      {showGenerate && (
-        <Modal title="Générer les bulletins" onClose={() => setShowGenerate(false)}>
-          <FormGeneratePayslips onSuccess={() => { setShowGenerate(false); mutate(); }} />
-        </Modal>
-      )}
+      <FormDialog open={showGenerate} onOpenChange={setShowGenerate} title="Générer les bulletins">
+        <FormGeneratePayslips onSuccess={() => { setShowGenerate(false); mutate(); }} />
+      </FormDialog>
     </div>
   );
 }
@@ -591,31 +568,31 @@ function BracketRow({ bracket, canWrite, onChanged }: { bracket: PayrollTaxBrack
   };
 
   return (
-    <tr className="border-b border-slate-800/40 text-slate-300">
+    <tr className="border-b border-border text-foreground">
       <td className="py-2">{bracket.label}</td>
       <td className="py-2 text-right font-mono">{formatFCFA(bracket.min_fcfa)}</td>
       <td className="py-2 text-right font-mono">
         {editing ? (
           <input type="number" value={maxFcfa} onChange={(e) => setMaxFcfa(e.target.value)} placeholder="illimité"
-            className="w-28 bg-slate-900/60 border border-slate-700 rounded px-2 py-1 text-right text-xs" />
+            className="input w-28 text-right text-xs" />
         ) : bracket.max_fcfa !== null ? formatFCFA(bracket.max_fcfa) : 'illimité'}
       </td>
       <td className="py-2 text-right font-mono">
         {editing ? (
           <input type="number" step="0.1" value={rate} onChange={(e) => setRate(e.target.value)}
-            className="w-16 bg-slate-900/60 border border-slate-700 rounded px-2 py-1 text-right text-xs" />
+            className="input w-16 text-right text-xs" />
         ) : `${bracket.rate_percent}%`}
       </td>
       {canWrite && (
         <td className="py-2 text-right">
           {editing ? (
             <div className="flex items-center justify-end gap-1">
-              {error && <span className="text-red-400 text-[10px] mr-2">{error}</span>}
-              <button onClick={handleSave} disabled={saving} className="rounded bg-emerald-600 hover:bg-emerald-500 px-2 py-1 text-[10px] font-semibold text-white disabled:opacity-50">OK</button>
-              <button onClick={() => setEditing(false)} className="rounded bg-slate-800 hover:bg-slate-700 px-2 py-1 text-[10px] text-slate-400">Annuler</button>
+              {error && <span className="text-red-700 text-[10px] mr-2">{error}</span>}
+              <Button size="sm" onClick={handleSave} disabled={saving}>OK</Button>
+              <Button size="sm" variant="ghost" onClick={() => setEditing(false)}>Annuler</Button>
             </div>
           ) : (
-            <button onClick={() => setEditing(true)} className="rounded bg-slate-800 hover:bg-slate-700 px-2 py-1 text-[10px] text-slate-400">Modifier</button>
+            <Button size="sm" variant="outline" onClick={() => setEditing(true)}>Modifier</Button>
           )}
         </td>
       )}
@@ -631,7 +608,7 @@ function PayrollTaxBracketsTab({ canWrite }: { canWrite: boolean }) {
     <div className="overflow-x-auto">
       <table className="w-full text-xs">
         <thead>
-          <tr className="text-ink-secondary border-b border-slate-800/60">
+          <tr className="text-ink-secondary border-b border-border">
             <th className="text-left py-2">Tranche</th>
             <th className="text-right py-2">Min</th>
             <th className="text-right py-2">Max</th>
@@ -648,8 +625,11 @@ function PayrollTaxBracketsTab({ canWrite }: { canWrite: boolean }) {
 
   return (
     <div className="p-6 space-y-6">
-      <div className="bg-amber-500/10 border border-amber-500/20 rounded-xl p-4 text-xs text-amber-300 leading-relaxed">
-        ⚠️⚠️⚠️ <strong>Taux et tranches illustratifs, non confirmés par une source officielle</strong> — à faire valider par un expert-comptable avant tout usage réel (déclarations CNPS, retenues ITS). La Côte d'Ivoire a réformé l'ITS en 2024 ; les tranches exactes post-réforme n'ont pas pu être confirmées. Ce barème est appliqué automatiquement à chaque génération de bulletin de paie — corrigez-le ici dès que vous avez une source fiable, sans attendre un déploiement.
+      <div className="flex items-start gap-2 bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-700 leading-relaxed">
+        <TriangleAlert className="w-4 h-4 flex-shrink-0 mt-0.5" />
+        <span>
+          <strong>Taux et tranches illustratifs, non confirmés par une source officielle</strong> — à faire valider par un expert-comptable avant tout usage réel (déclarations CNPS, retenues ITS). La Côte d'Ivoire a réformé l'ITS en 2024 ; les tranches exactes post-réforme n'ont pas pu être confirmées. Ce barème est appliqué automatiquement à chaque génération de bulletin de paie — corrigez-le ici dès que vous avez une source fiable, sans attendre un déploiement.
+        </span>
       </div>
 
       <div>
@@ -681,19 +661,19 @@ export default function ComptabilitePage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#060A14]">
-      <header className="h-14 border-b border-slate-800/60 bg-[#080D1A] flex items-center px-4 sm:px-6">
+    <div className="min-h-screen bg-background">
+      <header className="h-14 border-b border-border bg-card flex items-center px-4 sm:px-6">
         <div className="min-w-0">
-          <h1 className="text-sm font-bold text-white tracking-widest uppercase font-[family-name:var(--font-syne)]">Comptabilité</h1>
+          <h1 className="text-sm font-bold text-foreground tracking-widest uppercase font-[family-name:var(--font-syne)]">Comptabilité</h1>
           <p className="text-xs text-ink-secondary truncate hidden sm:block">Plan comptable OHADA — écritures, bons de caisse, paie</p>
         </div>
       </header>
 
-      <div className="flex gap-1 px-4 sm:px-6 pt-4 border-b border-slate-800/60 bg-[#060A14] overflow-x-auto">
+      <div className="flex gap-1 px-4 sm:px-6 pt-4 border-b border-border bg-background overflow-x-auto">
         {tabs.map((t) => (
           <button key={t.id} onClick={() => setTab(t.id)}
             className={`px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 transition-all font-[family-name:var(--font-syne)] whitespace-nowrap
-              ${tab === t.id ? 'border-indigo-400 text-indigo-400' : 'border-transparent text-ink-secondary hover:text-slate-300'}`}>
+              ${tab === t.id ? 'border-primary text-primary' : 'border-transparent text-ink-secondary hover:text-foreground'}`}>
             {t.label}
           </button>
         ))}

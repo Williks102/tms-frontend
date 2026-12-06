@@ -83,6 +83,32 @@ const DialogDescription = React.forwardRef<
 ));
 DialogDescription.displayName = DialogPrimitive.Description.displayName;
 
+// Wrapper générique pour les modales de formulaire (créer/éditer X) — remplace
+// le bloc dupliqué `fixed inset-0 ... bg-black/70 ... bg-card ... bouton ✕`
+// répété dans chaque page avant la migration vers shadcn/ui. Un seul
+// composant partagé plutôt qu'un wrapper local par page (voir
+// app/planning/page.tsx pour l'origine du pattern).
+function FormDialog({ open, onOpenChange, title, description, children, wide }: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  title: string;
+  description?: string;
+  children: React.ReactNode;
+  wide?: boolean;
+}) {
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className={wide ? 'max-w-2xl' : 'max-w-xl'}>
+        <DialogHeader>
+          <DialogTitle>{title}</DialogTitle>
+          {description && <DialogDescription>{description}</DialogDescription>}
+        </DialogHeader>
+        {children}
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 export {
   Dialog,
   DialogTrigger,
@@ -92,4 +118,5 @@ export {
   DialogFooter,
   DialogTitle,
   DialogDescription,
+  FormDialog,
 };

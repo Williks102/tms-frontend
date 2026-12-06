@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { apiFetch } from '@/lib/api';
 import { Field } from '@/components/ui/Field';
+import { Button } from '@/components/ui/button';
 import { useRoutes, useDepartures } from '@/hooks/usePlanning';
 
 interface FormProps {
@@ -121,7 +122,7 @@ export function FormCreateIncident({ onSuccess }: FormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
       <TrajetDepartFields
         departureId={form.departure_id}
         onChange={(fields) => setForm({ ...form, ...fields, vehicle_id: fields.vehicle_id ?? form.vehicle_id, driver_id: fields.driver_id ?? form.driver_id })}
@@ -167,9 +168,9 @@ export function FormCreateIncident({ onSuccess }: FormProps) {
       <Field label="Date et heure de l'incident">
         <input type="datetime-local" className="input" value={form.occurred_at} onChange={(e) => setForm({ ...form, occurred_at: e.target.value })} />
       </Field>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-red-600 px-3 py-2 text-sm font-semibold text-white">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Envoi...' : 'Déclarer l’incident'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -206,7 +207,7 @@ export function FormAddIncidentAction({ incidentId, onSuccess }: { incidentId: n
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
       <Field label="Type d'action">
         <select className="input" value={form.action_type} onChange={(e) => setForm({ ...form, action_type: e.target.value })}>
           <option value="repair">Réparation</option>
@@ -224,9 +225,9 @@ export function FormAddIncidentAction({ incidentId, onSuccess }: { incidentId: n
       <Field label="Coût (FCFA)" description="Optionnel">
         <input type="number" className="input" placeholder="85000" value={form.cost_fcfa} onChange={(e) => setForm({ ...form, cost_fcfa: e.target.value })} />
       </Field>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-orange-600 px-3 py-2 text-sm font-semibold text-white">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Enregistrement...' : 'Enregistrer l’action'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -260,7 +261,7 @@ export function FormUpdateIncidentStatus({ incidentId, onSuccess }: { incidentId
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
       <Field label="Nouveau statut">
         <select className="input" value={status} onChange={(e) => setStatus(e.target.value)}>
           <option value="investigating">Investigation</option>
@@ -273,9 +274,9 @@ export function FormUpdateIncidentStatus({ incidentId, onSuccess }: { incidentId
           <textarea className="input min-h-[90px]" placeholder="Comment l'incident a-t-il été résolu ?" value={resolutionNotes} onChange={(e) => setResolutionNotes(e.target.value)} />
         </Field>
       )}
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-slate-700 px-3 py-2 text-sm font-semibold text-white">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Mise à jour...' : 'Mettre à jour'}
-      </button>
+      </Button>
     </form>
   );
 }

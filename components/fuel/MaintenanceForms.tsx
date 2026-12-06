@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { apiFetch } from '@/lib/api';
 import { Field } from '@/components/ui/Field';
+import { Button } from '@/components/ui/button';
 
 interface MaintenanceFormProps {
   onSuccess?: () => void;
@@ -40,7 +41,7 @@ export function FormCreateMaintenancePlan({ onSuccess }: MaintenanceFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
       <Field label="ID véhicule">
         <input className="input" placeholder="Ex: 3" value={form.vehicle_id} onChange={(e) => setForm({ ...form, vehicle_id: e.target.value })} />
       </Field>
@@ -67,9 +68,9 @@ export function FormCreateMaintenancePlan({ onSuccess }: MaintenanceFormProps) {
       <Field label="Notes" description="Optionnel">
         <textarea className="input min-h-[90px]" placeholder="Remarques diverses..." value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} />
       </Field>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-orange-600 px-3 py-2 text-sm font-semibold text-white">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Création...' : 'Créer le plan'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -106,7 +107,7 @@ export function FormRecordMaintenance({ onSuccess }: MaintenanceFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
       <Field label="ID véhicule">
         <input className="input" placeholder="Ex: 3" value={form.vehicle_id} onChange={(e) => setForm({ ...form, vehicle_id: e.target.value })} />
       </Field>
@@ -133,9 +134,9 @@ export function FormRecordMaintenance({ onSuccess }: MaintenanceFormProps) {
       <Field label="Pièces remplacées" description="Séparez les pièces par des virgules">
         <input className="input" placeholder="Plaquettes, disques" value={form.parts_replaced} onChange={(e) => setForm({ ...form, parts_replaced: e.target.value })} />
       </Field>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-orange-600 px-3 py-2 text-sm font-semibold text-white">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Enregistrement...' : 'Enregistrer l’intervention'}
-      </button>
+      </Button>
     </form>
   );
 }

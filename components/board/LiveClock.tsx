@@ -12,7 +12,7 @@ export function LiveClock() {
 
   return (
     <div className="text-right font-[family-name:var(--font-mono)]">
-      <div className="text-4xl text-slate-100 tabular-nums">
+      <div className="text-4xl text-foreground tabular-nums">
         {now ? now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '--:--:--'}
       </div>
       <div className="text-sm text-ink-secondary capitalize">

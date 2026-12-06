@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { apiFetch } from '@/lib/api';
 import { Field } from '@/components/ui/Field';
+import { Button } from '@/components/ui/button';
 import { useRoutes, useDepartures } from '@/hooks/usePlanning';
 import { useFuelVouchers } from '@/hooks/useFuel';
 
@@ -80,9 +81,9 @@ function TrajetDepartFields({ departureId, onChange }: {
       </div>
 
       {selectedDeparture && (
-        <div className="text-[11px] text-ink-secondary bg-slate-900/40 rounded-lg px-3 py-2">
-          Véhicule <span className="text-slate-300 font-[family-name:var(--font-mono)]">{selectedDeparture.vehicle?.plate_number}</span>
-          {' · '}Chauffeur <span className="text-slate-300">{selectedDeparture.driver?.full_name}</span>
+        <div className="text-[11px] text-ink-secondary bg-secondary/60 rounded-lg px-3 py-2">
+          Véhicule <span className="text-foreground font-[family-name:var(--font-mono)]">{selectedDeparture.vehicle?.plate_number}</span>
+          {' · '}Chauffeur <span className="text-foreground">{selectedDeparture.driver?.full_name}</span>
         </div>
       )}
     </div>
@@ -121,7 +122,7 @@ export function FormRequestFuelVoucher({ onSuccess }: FuelFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
       <TrajetDepartFields
         departureId={form.departure_id}
         onChange={(fields) => setForm({ ...form, ...fields })}
@@ -140,13 +141,9 @@ export function FormRequestFuelVoucher({ onSuccess }: FuelFormProps) {
       <Field label="Station">
         <input className="input" placeholder="Total Adjamé" value={form.station_name} onChange={(e) => setForm({ ...form, station_name: e.target.value })} />
       </Field>
-      <button
-        type="submit"
-        disabled={loading || !form.departure_id}
-        className="w-full rounded-lg bg-orange-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50"
-      >
+      <Button type="submit" disabled={loading || !form.departure_id} className="w-full">
         {loading ? 'Soumission...' : 'Demander le bon'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -190,8 +187,8 @@ export function FormApproveFuelVoucher({ voucherId, onSuccess }: { voucherId: nu
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
-      {error && <p className="text-xs text-red-400">{error}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
+      {error && <p className="text-xs text-red-700">{error}</p>}
       <Field label="Litres approuvés" description="Entre 1 et 300 litres">
         <input
           className="input"
@@ -204,9 +201,9 @@ export function FormApproveFuelVoucher({ voucherId, onSuccess }: { voucherId: nu
           onChange={(e) => setApprovedLiters(e.target.value)}
         />
       </Field>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-orange-600 px-3 py-2 text-sm font-semibold text-white">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Approbation...' : 'Approuver'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -246,8 +243,8 @@ export function FormRejectFuelVoucher({ voucherId, onSuccess }: { voucherId: num
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
-      {error && <p className="text-xs text-red-400">{error}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
+      {error && <p className="text-xs text-red-700">{error}</p>}
       <Field label="Motif du refus" description="Minimum 10 caractères">
         <textarea
           className="input min-h-[90px]"
@@ -257,9 +254,9 @@ export function FormRejectFuelVoucher({ voucherId, onSuccess }: { voucherId: num
           minLength={10}
         />
       </Field>
-      <button type="submit" disabled={loading} className="w-full rounded-lg bg-orange-600 px-3 py-2 text-sm font-semibold text-white">
+      <Button type="submit" disabled={loading} className="w-full">
         {loading ? 'Refus...' : 'Refuser'}
-      </button>
+      </Button>
     </form>
   );
 }
@@ -333,8 +330,8 @@ function TrajetDepartVehicleFields({ departureId, onChange }: {
       </div>
 
       {selectedDeparture && (
-        <div className="text-[11px] text-ink-secondary bg-slate-900/40 rounded-lg px-3 py-2">
-          Véhicule <span className="text-slate-300 font-[family-name:var(--font-mono)]">{selectedDeparture.vehicle?.plate_number}</span> · {selectedDeparture.vehicle?.model}
+        <div className="text-[11px] text-ink-secondary bg-secondary/60 rounded-lg px-3 py-2">
+          Véhicule <span className="text-foreground font-[family-name:var(--font-mono)]">{selectedDeparture.vehicle?.plate_number}</span> · {selectedDeparture.vehicle?.model}
         </div>
       )}
     </div>
@@ -380,7 +377,7 @@ export function FormRecordFuelConsumption({ onSuccess }: FuelFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {message && <p className="text-xs text-emerald-400">{message}</p>}
+      {message && <p className="text-xs text-emerald-700">{message}</p>}
       <TrajetDepartVehicleFields
         departureId={form.departure_id}
         onChange={(fields) => setForm({ ...form, ...fields, fuel_voucher_id: '' })}
@@ -407,13 +404,9 @@ export function FormRecordFuelConsumption({ onSuccess }: FuelFormProps) {
       <Field label="Compteur après (km)">
         <input className="input" placeholder="45540" value={form.mileage_after} onChange={(e) => setForm({ ...form, mileage_after: e.target.value })} />
       </Field>
-      <button
-        type="submit"
-        disabled={loading || !form.departure_id}
-        className="w-full rounded-lg bg-orange-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50"
-      >
+      <Button type="submit" disabled={loading || !form.departure_id} className="w-full">
         {loading ? 'Enregistrement...' : 'Enregistrer la consommation'}
-      </button>
+      </Button>
     </form>
   );
 }

@@ -16,10 +16,10 @@ function formatTime(iso: string | null): string {
 
 // ── Status config (repris de app/planning/page.tsx, palette figée) ─────────
 const STATUS_CFG: Record<string, { label: string; dot: string; text: string; bg: string; border: string }> = {
-  scheduled: { label: 'Programmé',    dot: 'bg-sky-400',     text: 'text-sky-400',     bg: 'bg-sky-500/10',     border: 'border-sky-500/20'    },
-  boarding:  { label: 'Embarquement', dot: 'bg-amber-400',   text: 'text-amber-400',   bg: 'bg-amber-500/10',   border: 'border-amber-500/20'  },
-  departed:  { label: 'En route',     dot: 'bg-emerald-400', text: 'text-emerald-400', bg: 'bg-emerald-500/10', border: 'border-emerald-500/20'},
-  arrived:   { label: 'Arrivé',       dot: 'bg-slate-500',   text: 'text-ink-secondary',   bg: 'bg-slate-500/10',   border: 'border-slate-700'     },
+  scheduled: { label: 'Programmé',    dot: 'bg-sky-400',     text: 'text-sky-700',     bg: 'bg-sky-50',     border: 'border-sky-200'    },
+  boarding:  { label: 'Embarquement', dot: 'bg-amber-400',   text: 'text-amber-700',   bg: 'bg-amber-50',   border: 'border-amber-200'  },
+  departed:  { label: 'En route',     dot: 'bg-emerald-400', text: 'text-emerald-700', bg: 'bg-emerald-50', border: 'border-emerald-200'},
+  arrived:   { label: 'Arrivé',       dot: 'bg-slate-500',   text: 'text-ink-secondary',   bg: 'bg-slate-100',   border: 'border-slate-200'     },
 };
 
 function StatusBadge({ status }: { status: string }) {
@@ -35,14 +35,14 @@ function StatusBadge({ status }: { status: string }) {
 // ── Panneau (départs ou arrivées) ────────────────────────────────────────
 function BoardPanel({ title, rows, mode }: { title: string; rows: BoardDeparture[]; mode: 'departures' | 'arrivals' }) {
   return (
-    <div className="bg-[#080D1A] border border-slate-800/60 rounded-2xl overflow-hidden flex-1 min-w-0">
-      <div className="px-6 py-4 border-b border-slate-800/60">
-        <h2 className="text-2xl font-bold text-white font-[family-name:var(--font-syne)] uppercase tracking-wide">
+    <div className="bg-card border border-border rounded-2xl overflow-hidden flex-1 min-w-0">
+      <div className="px-6 py-4 border-b border-border">
+        <h2 className="text-2xl font-bold text-foreground font-[family-name:var(--font-syne)] uppercase tracking-wide">
           {title}
         </h2>
       </div>
 
-      <div className="divide-y divide-slate-800/60">
+      <div className="divide-y divide-border">
         <div className="grid grid-cols-[100px_1fr_100px_180px] gap-4 px-6 py-3 text-xs uppercase tracking-wider text-ink-secondary font-[family-name:var(--font-syne)]">
           <span>Heure</span>
           <span>Ligne</span>
@@ -58,21 +58,21 @@ function BoardPanel({ title, rows, mode }: { title: string; rows: BoardDeparture
 
         {rows.map((d) => (
           <div key={d.id} className="grid grid-cols-[100px_1fr_100px_180px] gap-4 px-6 py-4 items-center">
-            <span className="text-3xl font-[family-name:var(--font-mono)] text-slate-100 tabular-nums">
+            <span className="text-3xl font-[family-name:var(--font-mono)] text-foreground tabular-nums">
               {formatTime(mode === 'departures' ? d.departure_datetime : d.estimated_arrival)}
             </span>
             <div>
-              <div className="text-xl font-bold text-white font-[family-name:var(--font-syne)]">
+              <div className="text-xl font-bold text-foreground font-[family-name:var(--font-syne)]">
                 {mode === 'departures' ? d.route.destination_city : d.route.origin_city}
               </div>
               <div className="text-sm text-ink-secondary font-[family-name:var(--font-mono)]">
                 {d.route.code}
                 {d.delay_minutes !== null && d.delay_minutes > 0 && (
-                  <span className="ml-2 text-amber-400">+{d.delay_minutes}min</span>
+                  <span className="ml-2 text-amber-700">+{d.delay_minutes}min</span>
                 )}
               </div>
             </div>
-            <span className="text-xl font-[family-name:var(--font-mono)] text-slate-300">
+            <span className="text-xl font-[family-name:var(--font-mono)] text-foreground">
               {d.boarding_gate ?? '—'}
             </span>
             <StatusBadge status={d.status} />
@@ -93,12 +93,12 @@ function BoardContent() {
   const stations = stationsData?.data ?? [];
 
   return (
-    <div className="min-h-screen bg-[#060A14] p-8 flex flex-col gap-8">
+    <div className="min-h-screen bg-background p-8 flex flex-col gap-8">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
           <div className="text-sm text-ink-secondary uppercase tracking-widest font-[family-name:var(--font-syne)]">{APP_FULL_NAME}</div>
-          <h1 className="text-4xl font-bold text-white font-[family-name:var(--font-syne)] mt-1">
+          <h1 className="text-4xl font-bold text-foreground font-[family-name:var(--font-syne)] mt-1">
             {data?.station?.name ?? 'Toutes les gares'}
           </h1>
 
@@ -106,7 +106,7 @@ function BoardContent() {
             <Link
               href="/board"
               className={`px-3 py-1.5 rounded-full text-sm font-semibold border transition-all
-                ${!stationId ? 'bg-blue-500/10 border-blue-500/30 text-blue-400' : 'border-slate-800 text-ink-secondary hover:text-slate-300'}`}
+                ${!stationId ? 'bg-primary/10 border-primary/30 text-primary' : 'border-border text-ink-secondary hover:text-foreground'}`}
             >
               Toutes
             </Link>
@@ -115,7 +115,7 @@ function BoardContent() {
                 key={s.id}
                 href={`/board?station_id=${s.id}`}
                 className={`px-3 py-1.5 rounded-full text-sm font-semibold border transition-all
-                  ${stationId === s.id ? 'bg-blue-500/10 border-blue-500/30 text-blue-400' : 'border-slate-800 text-ink-secondary hover:text-slate-300'}`}
+                  ${stationId === s.id ? 'bg-primary/10 border-primary/30 text-primary' : 'border-border text-ink-secondary hover:text-foreground'}`}
               >
                 {s.name}
               </Link>
@@ -141,7 +141,7 @@ function BoardContent() {
 
 export default function BoardPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#060A14]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-background" />}>
       <BoardContent />
     </Suspense>
   );
