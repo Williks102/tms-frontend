@@ -66,10 +66,13 @@ code, pre, .mono {
     background-color: rgba(30, 41, 59, 0.6); /* slate-800/60 */
     border: 1px solid #334155; /* slate-700 */
     color: #cbd5e1; /* slate-300 */
-    font-size: 0.75rem;
-    line-height: 1.25rem;
+    /* 16px (pas 12px) : sous ce seuil, Safari iOS zoome l'écran au focus du
+       champ — gênant sur mobile. Padding ajusté pour une hauteur totale
+       ≥44px (24+20+2px de bordure = 46px), cible tactile minimale. */
+    font-size: 1rem;
+    line-height: 1.5rem;
     border-radius: 0.5rem;
-    padding: 0.5rem 0.75rem;
+    padding: 0.625rem 0.875rem;
     transition: border-color 0.15s ease, background-color 0.15s ease;
   }
   .input::placeholder { color: #475569; } /* slate-600 */
@@ -80,4 +83,22 @@ code, pre, .mono {
   }
   .input:disabled { opacity: 0.5; cursor: not-allowed; }
   select.input { cursor: pointer; }
+}
+
+/* UX étape 2 (zones tactiles) — 44px par défaut sur tout bouton, cible
+   recommandée pour un usage tactile confortable (voir docs/audit-interface.md
+   d'amanistore). Exception volontaire : .btn-compact (24×24px, le minimum
+   réel de la norme, WCAG 2.5.8) pour les icônes d'édition/suppression
+   imbriquées dans des lignes de tableau denses (arrêts, gares, quais —
+   planning) — passer ces boutons-là à 44px gonflerait la hauteur de chaque
+   ligne de tableau, un changement de mise en page bien plus lourd qu'un
+   ajustement de bouton. Ne pas étendre .btn-compact sans y réfléchir : par
+   défaut, un bouton doit rester à 44px. */
+@layer base {
+  button {
+    min-height: 2.75rem;
+  }
+  button.btn-compact {
+    min-height: 1.5rem;
+  }
 }
