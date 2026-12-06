@@ -794,8 +794,8 @@ export default function PlanningPage() {
                                   </div>
                                   {canWrite && (
                                     <div className="flex gap-1 flex-shrink-0">
-                                      <button onClick={() => setEditingStop({ routeId: route.id, stop })} className="text-[10px] text-ink-secondary hover:text-blue-400 px-1.5">✎</button>
-                                      <button onClick={() => handleDeleteStop(route.id, stop)} className="text-[10px] text-ink-secondary hover:text-red-400 px-1.5">✕</button>
+                                      <button onClick={() => setEditingStop({ routeId: route.id, stop })} className="btn-compact text-[10px] text-ink-secondary hover:text-blue-400 px-1.5">✎</button>
+                                      <button onClick={() => handleDeleteStop(route.id, stop)} className="btn-compact text-[10px] text-ink-secondary hover:text-red-400 px-1.5">✕</button>
                                     </div>
                                   )}
                                 </div>
@@ -848,8 +848,8 @@ export default function PlanningPage() {
                         </div>
                         {canWrite && (
                           <div className="flex gap-2">
-                            <button onClick={() => setEditingStation(station)} className="text-[10px] text-ink-secondary hover:text-blue-400 px-1">✎</button>
-                            <button onClick={() => handleDeleteStation(station)} className="text-[10px] text-ink-secondary hover:text-red-400 px-1">✕</button>
+                            <button onClick={() => setEditingStation(station)} className="btn-compact text-[10px] text-ink-secondary hover:text-blue-400 px-1">✎</button>
+                            <button onClick={() => handleDeleteStation(station)} className="btn-compact text-[10px] text-ink-secondary hover:text-red-400 px-1">✕</button>
                           </div>
                         )}
                       </div>
@@ -870,8 +870,8 @@ export default function PlanningPage() {
                               )}
                               {canWrite && (
                                 <div className="flex gap-1 ml-1">
-                                  <button onClick={() => setEditingGate(gate)} className="text-[10px] text-ink-secondary hover:text-blue-400 px-1">✎</button>
-                                  <button onClick={() => handleDeleteGate(gate)} className="text-[10px] text-ink-secondary hover:text-red-400 px-1">✕</button>
+                                  <button onClick={() => setEditingGate(gate)} className="btn-compact text-[10px] text-ink-secondary hover:text-blue-400 px-1">✎</button>
+                                  <button onClick={() => handleDeleteGate(gate)} className="btn-compact text-[10px] text-ink-secondary hover:text-red-400 px-1">✕</button>
                                 </div>
                               )}
                             </div>
