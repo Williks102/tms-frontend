@@ -4,6 +4,8 @@ import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { usePaymentStatus } from '@/hooks/usePublicTickets';
 import { PrintTicketButton } from '@/components/tickets/PrintTicketButton';
+import { Button } from '@/components/ui/button';
+import { X, Check, Hourglass } from 'lucide-react';
 
 function formatTime(iso: string): string {
   return new Date(iso).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
@@ -29,7 +31,7 @@ function BilletsRetourContent() {
   if (!ref) {
     return (
       <Shell>
-        <p className="text-red-400 text-sm text-center">Référence de paiement manquante.</p>
+        <p className="text-destructive text-sm text-center">Référence de paiement manquante.</p>
       </Shell>
     );
   }
@@ -37,8 +39,8 @@ function BilletsRetourContent() {
   if (error || data?.status === 'unknown') {
     return (
       <Shell>
-        <Icon color="red">✕</Icon>
-        <h1 className="text-lg font-bold text-white font-[family-name:var(--font-syne)] mb-1 text-center">
+        <Icon color="red"><X className="w-6 h-6" /></Icon>
+        <h1 className="text-lg font-bold text-foreground font-[family-name:var(--font-syne)] mb-1 text-center">
           Paiement introuvable
         </h1>
         <p className="text-sm text-ink-secondary text-center">
@@ -51,16 +53,16 @@ function BilletsRetourContent() {
   if (data?.status === 'cancelled' || data?.status === 'refunded') {
     return (
       <Shell>
-        <Icon color="red">✕</Icon>
-        <h1 className="text-lg font-bold text-white font-[family-name:var(--font-syne)] mb-1 text-center">
+        <Icon color="red"><X className="w-6 h-6" /></Icon>
+        <h1 className="text-lg font-bold text-foreground font-[family-name:var(--font-syne)] mb-1 text-center">
           Paiement non confirmé
         </h1>
         <p className="text-sm text-ink-secondary text-center mb-6">
           Le paiement n&apos;a pas abouti et la réservation a été libérée. Vous pouvez retenter votre achat.
         </p>
-        <a href="/billets" className="w-full rounded-lg bg-blue-600 hover:bg-blue-500 px-4 py-2.5 text-sm font-semibold text-white text-center block">
-          Retour à la billetterie
-        </a>
+        <Button asChild className="w-full">
+          <a href="/billets">Retour à la billetterie</a>
+        </Button>
       </Shell>
     );
   }
@@ -69,20 +71,20 @@ function BilletsRetourContent() {
     const ticket = data.ticket!;
     return (
       <Shell>
-        <Icon color="emerald">✓</Icon>
-        <h1 className="text-lg font-bold text-white font-[family-name:var(--font-syne)] mb-1 text-center">
+        <Icon color="emerald"><Check className="w-6 h-6" /></Icon>
+        <h1 className="text-lg font-bold text-foreground font-[family-name:var(--font-syne)] mb-1 text-center">
           Billet confirmé
         </h1>
-        <p className="text-sm text-slate-400 mb-1 text-center">
-          Référence <span className="font-[family-name:var(--font-mono)] text-emerald-400">{ticket.reference}</span>
+        <p className="text-sm text-ink-secondary mb-1 text-center">
+          Référence <span className="font-[family-name:var(--font-mono)] text-emerald-700">{ticket.reference}</span>
         </p>
         <p className="text-xs text-ink-secondary mb-6 text-center">
           {ticket.departure?.route.name} · {ticket.departure && formatTime(ticket.departure.departure_datetime)}
         </p>
         <PrintTicketButton
           ticket={ticket}
-          label="🖨 Imprimer / enregistrer mon billet"
-          className="w-full rounded-lg bg-blue-600 hover:bg-blue-500 px-4 py-2.5 text-sm font-semibold text-white"
+          label="Imprimer / enregistrer mon billet"
+          className="w-full rounded-lg h-11 px-4 text-sm font-semibold bg-primary text-primary-foreground hover:bg-primary-hover"
         />
       </Shell>
     );
@@ -92,12 +94,12 @@ function BilletsRetourContent() {
   if (waitedTooLong) {
     return (
       <Shell>
-        <Icon color="amber">⏳</Icon>
-        <h1 className="text-lg font-bold text-white font-[family-name:var(--font-syne)] mb-1 text-center">
+        <Icon color="amber"><Hourglass className="w-6 h-6" /></Icon>
+        <h1 className="text-lg font-bold text-foreground font-[family-name:var(--font-syne)] mb-1 text-center">
           Confirmation plus longue que prévu
         </h1>
         <p className="text-sm text-ink-secondary text-center">
-          Votre paiement est peut-être passé mais la confirmation tarde. Conservez votre référence <span className="font-[family-name:var(--font-mono)] text-slate-300">{ref}</span> et consultez <a href="/mes-achats" className="text-blue-400 underline">Mes achats</a> dans quelques minutes.
+          Votre paiement est peut-être passé mais la confirmation tarde. Conservez votre référence <span className="font-[family-name:var(--font-mono)] text-foreground">{ref}</span> et consultez <a href="/mes-achats" className="text-primary underline">Mes achats</a> dans quelques minutes.
         </p>
       </Shell>
     );
@@ -105,8 +107,8 @@ function BilletsRetourContent() {
 
   return (
     <Shell>
-      <div className="w-10 h-10 border-2 border-slate-700 border-t-blue-400 rounded-full animate-spin mx-auto mb-4" />
-      <h1 className="text-lg font-bold text-white font-[family-name:var(--font-syne)] mb-1 text-center">
+      <div className="w-10 h-10 border-2 border-border border-t-primary rounded-full animate-spin mx-auto mb-4" />
+      <h1 className="text-lg font-bold text-foreground font-[family-name:var(--font-syne)] mb-1 text-center">
         Confirmation du paiement...
       </h1>
       <p className="text-sm text-ink-secondary text-center">Merci de patienter, ne fermez pas cette page.</p>
@@ -116,7 +118,7 @@ function BilletsRetourContent() {
 
 export default function BilletsRetourPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#060A14]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-background" />}>
       <BilletsRetourContent />
     </Suspense>
   );
@@ -124,8 +126,8 @@ export default function BilletsRetourPage() {
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-[#060A14] flex items-center justify-center p-6">
-      <div className="w-full max-w-md bg-[#080D1A] border border-slate-800/60 rounded-2xl p-6 flex flex-col items-center">
+    <div className="min-h-screen bg-background flex items-center justify-center p-6">
+      <div className="w-full max-w-md bg-card border border-border rounded-2xl p-6 flex flex-col items-center">
         {children}
       </div>
     </div>
@@ -134,13 +136,13 @@ function Shell({ children }: { children: React.ReactNode }) {
 
 function Icon({ children, color }: { children: React.ReactNode; color: 'emerald' | 'red' | 'amber' }) {
   const cfg = {
-    emerald: 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400',
-    red:     'bg-red-500/10 border-red-500/20 text-red-400',
-    amber:   'bg-amber-500/10 border-amber-500/20 text-amber-400',
+    emerald: 'bg-emerald-50 border-emerald-200 text-emerald-700',
+    red:     'bg-red-50 border-red-200 text-red-700',
+    amber:   'bg-amber-50 border-amber-200 text-amber-700',
   }[color];
 
   return (
-    <div className={`w-14 h-14 rounded-2xl border flex items-center justify-center text-2xl mx-auto mb-4 ${cfg}`}>
+    <div className={`w-14 h-14 rounded-2xl border flex items-center justify-center mx-auto mb-4 ${cfg}`}>
       {children}
     </div>
   );

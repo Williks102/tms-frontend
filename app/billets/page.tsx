@@ -4,8 +4,10 @@ import { useState, useMemo } from 'react';
 import { usePublicRoutes, usePublicDepartures, PAYMENT_CHANNELS } from '@/hooks/usePublicTickets';
 import { apiFetchPublic, formatFCFA, PublicRoute } from '@/lib/api';
 import { Field } from '@/components/ui/Field';
+import { Button } from '@/components/ui/button';
 import { Ticket } from '@/hooks/useTickets';
 import { APP_FULL_NAME } from '@/lib/branding';
+import { ArrowRight } from 'lucide-react';
 
 function todayStr(): string {
   return new Date().toISOString().slice(0, 10);
@@ -84,11 +86,11 @@ export default function BilletsPage() {
 
   // ── Flux d'achat ──────────────────────────────────────────────────────
   return (
-    <div className="min-h-screen bg-[#060A14] p-4 sm:p-6">
+    <div className="min-h-screen bg-background p-4 sm:p-6">
       <div className="max-w-2xl mx-auto">
         <div className="text-center mb-8 pt-4">
           <p className="text-xs text-ink-secondary uppercase tracking-widest font-[family-name:var(--font-syne)]">{APP_FULL_NAME}</p>
-          <h1 className="text-2xl font-bold text-white font-[family-name:var(--font-syne)] mt-1">
+          <h1 className="text-2xl font-bold text-foreground font-[family-name:var(--font-syne)] mt-1">
             Achetez votre billet en ligne
           </h1>
         </div>
@@ -100,7 +102,7 @@ export default function BilletsPage() {
           </p>
           {routesLoading ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-24 rounded-xl bg-slate-800/40 animate-pulse" />)}
+              {Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-24 rounded-xl bg-secondary animate-pulse" />)}
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -110,18 +112,18 @@ export default function BilletsPage() {
                   onClick={() => handleSelectRoute(r.id)}
                   className={`text-left p-4 rounded-xl border transition-all
                     ${selectedRouteId === r.id
-                      ? 'bg-blue-500/10 border-blue-500/30'
-                      : 'bg-[#080D1A] border-slate-800/60 hover:border-slate-700'}`}
+                      ? 'bg-primary/10 border-primary/30'
+                      : 'bg-card border-border hover:border-slate-300'}`}
                 >
                   <div className="flex items-center gap-1.5 mb-1">
-                    <span className="text-sm font-bold text-white font-[family-name:var(--font-syne)]">{r.origin_city}</span>
-                    <span className="text-ink-secondary text-xs">→</span>
-                    <span className="text-sm font-bold text-white font-[family-name:var(--font-syne)]">{r.destination_city}</span>
+                    <span className="text-sm font-bold text-foreground font-[family-name:var(--font-syne)]">{r.origin_city}</span>
+                    <ArrowRight className="w-3 h-3 text-ink-secondary" />
+                    <span className="text-sm font-bold text-foreground font-[family-name:var(--font-syne)]">{r.destination_city}</span>
                   </div>
                   <div className="flex items-center gap-3 text-[11px] text-ink-secondary">
                     <span>{durationLabel(r.estimated_duration_min)}</span>
                     <span>·</span>
-                    <span className="text-emerald-400 font-[family-name:var(--font-mono)]">{formatFCFA(r.base_fare)}</span>
+                    <span className="text-emerald-700 font-[family-name:var(--font-mono)]">{formatFCFA(r.base_fare)}</span>
                   </div>
                 </button>
               ))}
@@ -143,7 +145,7 @@ export default function BilletsPage() {
               className="input mb-3"
             />
             {departuresLoading ? (
-              <div className="space-y-2">{Array.from({ length: 3 }).map((_, i) => <div key={i} className="h-14 rounded-xl bg-slate-800/40 animate-pulse" />)}</div>
+              <div className="space-y-2">{Array.from({ length: 3 }).map((_, i) => <div key={i} className="h-14 rounded-xl bg-secondary animate-pulse" />)}</div>
             ) : departures.length === 0 ? (
               <p className="text-ink-secondary text-sm text-center py-6">Aucun départ disponible à cette date pour cette ligne</p>
             ) : (
@@ -154,12 +156,12 @@ export default function BilletsPage() {
                     onClick={() => setSelectedDepartureId(d.id)}
                     className={`w-full flex items-center justify-between p-3 rounded-xl border transition-all
                       ${selectedDepartureId === d.id
-                        ? 'bg-blue-500/10 border-blue-500/30'
-                        : 'bg-[#080D1A] border-slate-800/60 hover:border-slate-700'}`}
+                        ? 'bg-primary/10 border-primary/30'
+                        : 'bg-card border-border hover:border-slate-300'}`}
                   >
-                    <span className="text-base font-bold text-white font-[family-name:var(--font-mono)]">{formatTime(d.departure_datetime)}</span>
+                    <span className="text-base font-bold text-foreground font-[family-name:var(--font-mono)]">{formatTime(d.departure_datetime)}</span>
                     <span className="text-xs text-ink-secondary">{d.seats_available} place{d.seats_available > 1 ? 's' : ''} restante{d.seats_available > 1 ? 's' : ''}</span>
-                    {d.boarding_gate && <span className="text-[11px] text-blue-400 font-[family-name:var(--font-mono)]">{d.boarding_gate}</span>}
+                    {d.boarding_gate && <span className="text-[11px] text-primary font-[family-name:var(--font-mono)]">{d.boarding_gate}</span>}
                   </button>
                 ))}
               </div>
@@ -184,11 +186,11 @@ export default function BilletsPage() {
 
         {/* Étape 4 — Informations passager */}
         {selectedDepartureId && (
-          <section className="bg-[#080D1A] border border-slate-800/60 rounded-xl p-4 space-y-3">
+          <section className="bg-card border border-border rounded-xl p-4 space-y-3">
             <p className="text-[11px] text-ink-secondary uppercase tracking-widest mb-1 font-[family-name:var(--font-syne)]">
               4. Vos informations
             </p>
-            {error && <p className="text-xs text-red-400">{error}</p>}
+            {error && <p className="text-xs text-destructive">{error}</p>}
             <Field label="Nom complet">
               <input className="input" placeholder="Koffi N'Guessan" value={passengerName} onChange={(e) => setPassengerName(e.target.value)} />
             </Field>
@@ -207,28 +209,29 @@ export default function BilletsPage() {
                     onClick={() => setPaymentChannel(c.value)}
                     className={`flex flex-col items-center gap-1 rounded-lg border px-2 py-2.5 text-center transition-all
                       ${paymentChannel === c.value
-                        ? 'bg-blue-500/10 border-blue-500/30'
-                        : 'bg-slate-900/40 border-slate-800 hover:border-slate-700'}`}
+                        ? 'bg-primary/10 border-primary/30'
+                        : 'bg-secondary/60 border-border hover:border-slate-300'}`}
                   >
+                    {/* c.icon vient de hooks/usePublicTickets (hors périmètre de cette migration) */}
                     <span className="text-lg">{c.icon}</span>
-                    <span className="text-[10px] text-slate-400 leading-tight">{c.label}</span>
+                    <span className="text-[10px] text-ink-secondary leading-tight">{c.label}</span>
                   </button>
                 ))}
               </div>
             </Field>
 
-            <div className="flex items-center justify-between pt-2 border-t border-slate-800/60">
+            <div className="flex items-center justify-between pt-2 border-t border-border">
               <span className="text-xs text-ink-secondary">Total à payer</span>
-              <span className="text-xl font-bold text-emerald-400 font-[family-name:var(--font-syne)]">{formatFCFA(price)}</span>
+              <span className="text-xl font-bold text-emerald-700 font-[family-name:var(--font-syne)]">{formatFCFA(price)}</span>
             </div>
 
-            <button
+            <Button
               onClick={handleSubmit}
               disabled={submitting || !passengerName.trim() || !passengerPhone.trim() || !passengerEmail.trim()}
-              className="w-full rounded-lg bg-emerald-600 hover:bg-emerald-500 px-4 py-3 text-sm font-semibold text-white disabled:opacity-50"
+              className="w-full"
             >
               {submitting ? 'Redirection vers le paiement...' : `Payer ${formatFCFA(price)}`}
-            </button>
+            </Button>
           </section>
         )}
       </div>
